@@ -363,8 +363,8 @@ def clothing_details(style):
     shell('Cloth_Gambeson' if hunter else 'Cloth_RobeTorso',[
         (.83,0,0,.205*w,.155*m),(.93,0,0,.206*w,.163*m),
         (1.02,0,0,.184*w,.151*m),(1.12,0,0,.182*w,.148*m),
-        (1.23,0,0,.218*w,.167*m),(1.34,0,.006,.254*w,.182*m),
-        (1.43,0,.006,.255*w,.168*m),(1.49,0,.006,.205*w,.139*m),
+        (1.23,0,-.005,.230*w,.182*m),(1.34,0,-.006,.263*w,.200*m),
+        (1.43,0,-.005,.265*w,.190*m),(1.49,0,.002,.215*w,.155*m),
         (1.56,0,.006,.095*m,.096*m)],cloth,folds=14 if hunter else 8,amp=.032 if hunter else .021)
     shell('Cloth_Belt',[(.99,0,0,.193*w,.164*m),(1.035,0,0,.193*w,.163*m)],trim,folds=0,n=48)
     solid('Cloth_BeltClasp',(0,-.17*m,1.012),(.033,.013,.025),metal)
@@ -372,9 +372,9 @@ def clothing_details(style):
         # Long sleeves and trousers follow the original A-pose centres.
         shell('Cloth_Sleeve_'+side,[
             (.96,s*.465*w,-.012,.044*m,.045*m),(1.00,s*.445*w,-.010,.055*m,.055*m),
-            (1.10,s*.397*w,0,.067*m,.066*m),(1.17,s*.365*w,0,.071*m,.072*m),
-            (1.29,s*.30*w,0,.082*m,.080*m),(1.39,s*.245*w,0,.105*m,.106*m),
-            (1.46,s*.222*w,0,.105*m,.107*m)],cloth,folds=9,amp=.035,n=48)
+            (1.10,s*.397*w,-.003,.074*m,.081*m),(1.17,s*.365*w,-.003,.079*m,.086*m),
+            (1.29,s*.30*w,-.003,.094*m,.104*m),(1.39,s*.245*w,-.003,.113*m,.123*m),
+            (1.46,s*.222*w,-.003,.113*m,.121*m)],cloth,folds=9,amp=.025,n=48)
         shell('Cloth_Cuff_'+side,[(.96,s*.465*w,-.012,.049*m,.050*m),(1.005,s*.443*w,-.009,.059*m,.060*m)],trim,n=40)
         shell('Cloth_Trouser_'+side,[
             (.20,s*.105*w,.01,.063*m,.065*m),(.32,s*.105*w,.013,.093*m,.094*m),
@@ -390,7 +390,7 @@ def clothing_details(style):
             # Raised quilting rows on the front of a padded gambeson.
             for i in range(4):
                 x=s*(.035+i*.045)*w
-                front=-.181*m*math.sqrt(max(.25,1-(x/(.257*w))**2))
+                front=-.202*m*math.sqrt(max(.25,1-(x/(.263*w))**2))
                 seam(f'Cloth_Quilt_{side}_{i}',(x,front,1.30),(x*.90,front*.87,1.075),.006,.008,trim if i==3 else cloth)
             solid('Cloth_Pouch_'+side,(s*.16*w,-.12*m,.965),(.048,.033,.071),trim)
             solid('Cloth_PouchStud_'+side,(s*.16*w,-.154*m,.983),(.011,.006,.009),metal)
@@ -463,7 +463,7 @@ def armor_details(style):
             rivet(f'Helm_Rivet_{side}_{j}',(.139*w*math.sin(theta),.012-.138*math.cos(theta),1.768),(.004,.004,.004))
     rivet('Helm_Crest',(0,-.126,1.799),(.018,.011,.027),edge)
     # Layered torso: steel breastplate for hunter, segmented martial cuirass for Murim.
-    for i,(lo,hi,rx,ry) in enumerate([(1.30,1.46,.270,.191),(1.19,1.32,.243,.183),(1.08,1.21,.208,.170)]):
+    for i,(lo,hi,rx,ry) in enumerate([(1.30,1.46,.290,.224),(1.19,1.32,.261,.209),(1.08,1.21,.218,.184)]):
         rings=[(lo,0,.004,rx*w*.95,ry*mass*.95),((lo+hi)/2,0,.004,rx*w,ry*mass),(hi,0,.006,rx*w*.94,ry*mass*.95)]
         patch(f'Armor_Chest_{i}',rings,-1.40,1.40,plate,n=64)
         patch(f'Armor_Back_{i}',[(z,x,y,r,depth*.97) for z,x,y,r,depth in rings],1.63,4.65,plate,n=48)
@@ -476,8 +476,8 @@ def armor_details(style):
         # Overlapping shoulder lames, bracers and greaves remain separate for future rig.
         for i in range(3):
             x=s*(.234+.032*i)*w;z=1.43-.052*i
-            patch(f'Armor_Pauldron_{side}_{i}',[(z-.04,x,0,.112*mass,.115*mass),(z,x,0,.118*mass,.119*mass),(z+.045,x,0,.077*mass,.081*mass)],-1.58,1.58,plate,n=36)
-        patch('Armor_Bracer_'+side,[(1.00,s*.447*w,-.009,.060*mass,.062*mass),(1.085,s*.407*w,0,.077*mass,.078*mass),(1.145,s*.378*w,0,.076*mass,.079*mass)],-1.57,1.57,plate,n=40)
+            patch(f'Armor_Pauldron_{side}_{i}',[(z-.04,x,0,.127*mass,.141*mass),(z,x,0,.133*mass,.145*mass),(z+.045,x,0,.087*mass,.095*mass)],-1.58,1.58,plate,n=36)
+        patch('Armor_Bracer_'+side,[(1.00,s*.447*w,-.009,.060*mass,.062*mass),(1.085,s*.407*w,0,.085*mass,.095*mass),(1.145,s*.378*w,0,.090*mass,.099*mass)],-1.57,1.57,plate,n=40)
         patch('Armor_BracerRim_'+side,[(1.005,s*.444*w,-.008,.063*mass,.065*mass),(1.025,s*.435*w,-.006,.068*mass,.070*mass)],-1.62,1.62,edge,n=28)
         patch('Armor_Greave_'+side,[(.33,s*.105*w,.01,.103*mass,.110*mass),(.43,s*.106*w,-.005,.092*mass,.101*mass),(.53,s*.107*w,-.010,.095*mass,.101*mass)],-1.45,1.45,plate,n=36)
         rivet('Armor_Knee_'+side,(s*.107*w,-.113*mass,.53),(.075*mass,.024,.049),edge)

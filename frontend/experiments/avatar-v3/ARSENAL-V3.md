@@ -32,12 +32,12 @@ A meta de cinco lendários por slot exige revisar alguns itens antigos: não red
 - [x] Decisão de estrutura, raridades e direção artística.
 - [x] Mapeamento dos 104 IDs existentes, em arsenal-v3-plan.json.
 - [x] Criar 172 IDs principais adicionais, sem recriar os 78 principais existentes.
-- [ ] Preservar os 26 IDs de capas como cosméticos separados; definir compatibilidade dos bônus e conjuntos legados sem perda.
-- [ ] Definir raridades, aquisição, bônus e balanceamento dos 250 itens; testar todos os requisitos.
-- [ ] Atualizar contratos FastAPI e TypeScript, persistência e migração Alembic reversível, quando necessária.
-- [ ] Adicionar cinco slots no Arsenal e compatibilidade cruzada, validar todos os inventários e conjuntos anteriores.
-- [ ] Integrar modelos modulares, sockets, calças e botas, com testes de encaixe em ambos os personagens.
-- [ ] Carregar apenas os modelos equipados; Ultra 350 mil (corpo 200 mil, detalhes 150 mil), Alto 200 mil como padrão, Médio 100 mil, Econômico 50 mil. Perfis e adaptação gráfica ainda não implementados.
+- [x] Preservar os 26 IDs de capas como cosméticos separados; modo legado reversível para preservar bônus.
+- [x] Definir raridades, aquisição, bônus e balanceamento experimental dos 250 itens; testes de requisitos aprovados.
+- [x] Atualizar contratos FastAPI e TypeScript, persistência e migrações Alembic com proteção contra perda de dados.
+- [x] Adicionar cinco slots no Arsenal e compatibilidade cruzada; validar preservação dos IDs, inventários e conjuntos em testes descartáveis.
+- [x] Integrar protótipos modulares, sockets, calças e botas; testes de integração nos dois estilos. Encaixe artístico ainda pendente.
+- [x] Perfis Ultra 350 mil, Alto 200 mil padrão, Médio 100 mil, Econômico 50 mil e adaptação gráfica aprovados. Carregamento sob demanda por estilo/perfil; GLB compartilhado ainda inclui peças ocultas, acessórios procedurais apenas quando equipados.
 - [ ] Testar em hardware real e homologar antes da main e do deploy.
 
 Referência Murim: Log-in Murim. Caçador: mercenário medieval europeu, pele marrom média quente. Arte original, não reproduções de ilustrações.
@@ -110,9 +110,12 @@ PBR aprovado em 7cf553b (CI Avatar 46192193033, 12 testes integração + dois pr
 LOD aprovado no commit 20190ac: CI Avatar 46194096965 (14 integração + dois previews), aplicação 46194096952 (201 Python, 32 Playwright, Android). Manifesto comprimido medido: Murim Ultra 279.732/2.829.864 bytes, Alto 178.926/2.040.452, Médio 80.822/1.185.972, Econômico 35.890/748.660; Caçador Ultra 286.336/2.920.580, Alto 178.856/2.072.364, Médio 80.870/1.204.320, Econômico 35.850/768.800. Todos os níveis mantêm 21 ossos e 12 malhas faciais com morphs. Novo teste de catálogo percorre todos os 276 itens por estilo, com geometria procedural isolada, mede teto conservador de acessórios por slot e verifica eventos de descarte de geometria, materiais e texturas; não é medição de VRAM ou colisão. Outro teste usa PostgreSQL descartável, compras reais e seis slots mistos, ambos os avatares no Econômico com aura intensa, persistência, carregamento sob demanda e capturas desktop/mobile. Correção de material de madeira para bastões/cajados. Nova CI pendente.
 
 ### Gates para lançamento
-- [ ] CI final com auditoria e conjunto misto aprovados no mesmo SHA.
+- [x] CI de auditoria e conjunto misto aprovada no SHA f3a4c60; revisão visual posterior exige nova CI.
 - [ ] Inspecionar capturas de frente, costas, perfil, guarda e ataque nos dois estilos; validar clipping, visores, empunhadura, capas, calças e botas.
 - [ ] Hardware físico: Chrome/Edge PC e navegador móvel; registrar dispositivo/GPU, resolução, perfil, FPS mediano e p95 de tempo de quadro em 30s de respiração, consumo de memória antes/depois de cinco trocas, responsividade e ausência de perda de contexto. Não inferir FPS real do SwiftShader.
 - [ ] Verificar acabamento artístico dos modelos procedurais; 60 famílias são protótipos, não 250 esculturas individuais.
 - [ ] Confirmar pacote runtime de oito GLBs no build de deploy, migrações com backup e opção de retorno ao modo clássico; flag desligada até autorização.
 A aprovação automatizada não substitui as etapas físicas/artísticas. Não publicar main ou Vercel nesta homologação.
+
+## Auditoria aprovada e ajuste de encaixe visual
+No commit f3a4c60, CI Avatar 46195233638 passou 17 testes de integração e 2 previews; CI aplicação 46195233603 passou 201 testes Python, 32 Playwright e Android. Auditoria de 276 itens por estilo, 552 pares item/estilo, teto adicional conservador 7.994 triângulos com aura intensa (elmo 962, peitoral 720, calça 2.048, botas 2.048, arma 488, capa 0 adicional ao GLB, aura 1.728). Por estilo, eventos de descarte confirmados para 680 geometrias, 338 materiais e 288 texturas no teste isolado; não é medição de VRAM física. Artefato web runtime 15283039560; capturas 15283940614 foram abertas e inspecionadas: screenshots de página não enquadram o corpo inteiro e há áreas aparentes de pele atravessando mangas e tórax. Aumentadas as folgas de roupa no tórax e braço, com ajustes correspondentes em ombreiras, placas, braçadeiras e costuras; capturas agora focam canvas completo em guarda, frente, perfil e costas. Isso não certifica ausência de clipping, nem resolve toda a qualidade artística; nova CI e inspeção necessárias. Main observada em 20181d09, nenhuma alteração de produção.
