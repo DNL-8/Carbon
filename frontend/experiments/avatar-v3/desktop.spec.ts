@@ -17,6 +17,14 @@ test('GLB Meshopt desktop: decode, orçamento e vistas',async({page},info)=>{
     await page.locator('canvas').screenshot({path:info.outputPath(name+'.png')});
   }
   expect(metrics.expressions).toEqual(['Blink','Focus','Smile']);
+  expect(metrics.hairParts).toBeGreaterThanOrEqual(20);
+  await page.evaluate(()=> (window as any).hairView(Math.PI/2));
+  await page.locator('canvas').screenshot({path:info.outputPath('hair-profile.png')});
+  await page.evaluate(()=> (window as any).hairView(Math.PI));
+  await page.locator('canvas').screenshot({path:info.outputPath('hair-back.png')});
+  expect(await page.evaluate(()=> (window as any).hairVisible(false))).toBe(0);
+  await page.locator('canvas').screenshot({path:info.outputPath('hair-hidden.png')});
+  expect(await page.evaluate(()=> (window as any).hairVisible(true))).toBe(metrics.hairParts);
   await page.evaluate(()=> (window as any).face());
   await page.locator('canvas').screenshot({path:info.outputPath('face-neutral.png')});
   for(const expression of ['Blink','Focus','Smile']){

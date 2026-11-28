@@ -21,7 +21,9 @@ Escultura inicial >=300 mil triângulos, candidato PC 100–200 mil, GLB <=20 MB
 - [x] CI anatômica aprovada em fa2ea38: 150.000 triângulos desktop por personagem, fontes de 2.435.944 e 2.723.400 triângulos, zero erros geométricos.
 - [ ] Revisão visual das capturas e aprovação da fase facial.
 - [x] Protótipos de olhos, íris, pupilas, pálpebras, sobrancelhas, lábios e morph targets Blink/Focus/Smile implementados.
-- [ ] Confirmar CI facial, nomes de morph targets após Meshoptimizer e capturas faciais no Chromium.
+- [x] CI facial aprovada em 1883655: 164.720 triângulos em ambos, 12 partes faciais, zero erros e três morph targets preservados.
+- [x] Protótipo de cabelos modulares implementado, estilos distintos.
+- [ ] CI de cabelos e revisão visual; compatibilidade física com elmos fica para a fase de equipamentos.
 - [ ] Anatomia artística, retopologia, rig, materiais, expressões e equipamentos.
 - [ ] Drei, pós-processamento, HDRI, texturas WebP/KTX2 quando houver ativos apropriados.
 - [ ] Testes de regressão visual com baselines aprovados e PC físico.
@@ -30,3 +32,6 @@ Não executar prepare.mjs do V2 na main. Nenhuma alteração de inventário, pro
 
 ## Fase 2: rosto
 A anatomia recebe recessos orbitais e proporções de mandíbula diferenciadas; o GLB recebe malhas faciais fechadas e três morph targets iniciais. O teste desktop verifica nomes e acionamento após compressão, com capturas de rosto neutro e expressões. Os morphs são deformações locais simples, não rig facial completo ou anatomia ocular certificada. A escultura .blend contém a base facial fundida; os detalhes são gerados de forma reproduzível no GLB. Ainda não há cabelo, UV, texturas ou aprovação artística.
+
+## Fase 3: cabelos
+Cabelos procedurais com coroa, mechas fechadas curvas e afuniladas, franja acima dos olhos, estilo curto penteado para Caçador e comprido com amarração para Murim. Malhas Hair_ independentes permitem ocultação futura com elmos. O teste Chromium verifica presença, visibilidade e capturas; não certifica colisões, dinâmica, cabelo por fios ou qualidade artística. Total de até 200 mil triângulos. Sem dependências novas.

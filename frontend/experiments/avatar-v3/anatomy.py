@@ -210,6 +210,91 @@ def face_details(style, skin):
         shape(obj,'Smile',lambda v:(v.x*1.08,v.y,v.z+.006*(abs(v.x)/.026)**2))
     return parts
 
+def hair_details(style):
+    """Closed sculpted locks with custom tapered profiles; separate modular hair meshes."""
+    hunter=style=='cacador'
+    width=1.10 if hunter else .97
+    parts=[]
+    def material(name,color):
+        mat=bpy.data.materials.new(name)
+        mat.diffuse_color=(*color,1)
+        mat.use_nodes=True
+        shader=mat.node_tree.nodes.get('Principled BSDF')
+        shader.inputs['Base Color'].default_value=(*color,1)
+        shader.inputs['Roughness'].default_value=.48
+        return mat
+    base=material('Hair base',(.022,.019,.028) if hunter else (.035,.024,.025))
+    sheen=material('Hair lock',(.043,.044,.064) if hunter else (.066,.037,.028))
+    def attach(obj,mat):
+        obj.data.materials.append(mat)
+        for f in obj.data.polygons:f.use_smooth=True
+        parts.append(obj)
+        return obj
+    # Cap follows the upper cranium. A closed, flattened lower surface avoids open hair cards.
+    attach(ellipsoid('Hair_Crown',(0,.017,1.801),(.105*width,.107,.065),segments=40,rings=24),base)
+    def lock(name,points,radii,mat):
+        # Catmull-Rom centreline, elliptical cross sections and closed end caps.
+        # Build in metres with the local frame transported against the prior tangent.
+        ps=[Vector(p) for p in points]
+        samples=[];rs=[]
+        for i in range(len(ps)-1):
+            a,b,c,d=ps[max(0,i-1)],ps[i],ps[i+1],ps[min(len(ps)-1,i+2)]
+            for j in range(8):
+                t=j/8
+                samples.append(.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t))
+                rs.append((1-t)*radii[i]+t*radii[i+1])
+        samples.append(ps[-1]);rs.append(radii[-1])
+        verts=[];faces=[];sides=10;axis=None
+        for i,(point,r) in enumerate(zip(samples,rs)):
+            tangent=(samples[min(len(samples)-1,i+1)]-samples[max(0,i-1)]).normalized()
+            if axis is None: axis=Vector((0,1,0))
+            axis=axis-tangent*axis.dot(tangent)
+            if axis.length<1e-6: axis=tangent.cross(Vector((1,0,0)))
+            axis.normalize()
+            other=tangent.cross(axis).normalized()
+            for j in range(sides):
+                t=2*math.pi*j/sides
+                verts.append(tuple(point+axis*(r*.70*math.cos(t))+other*(r*math.sin(t))))
+        for i in range(len(samples)-1):
+            for j in range(sides):
+                n=(j+1)%sides
+                faces.append((i*sides+j,i*sides+n,(i+1)*sides+n,(i+1)*sides+j))
+        faces.append(tuple(reversed(range(sides))))
+        faces.append(tuple(range((len(samples)-1)*sides,len(samples)*sides)))
+        mesh=bpy.data.meshes.new(name)
+        mesh.from_pydata(verts,[],faces);mesh.update()
+        bm=bmesh.new();bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        bm.to_mesh(mesh);bm.free()
+        obj=bpy.data.objects.new(name,mesh)
+        bpy.context.collection.objects.link(obj)
+        return attach(obj,mat)
+    for i in range(9):
+        t=2*math.pi*i/9
+        x=.065*width*math.cos(t);y=.060*math.sin(t)
+        if hunter:
+            # Swept, asymmetric crown spikes; leave eyes uncovered.
+            lock(f'Hair_Sweep_{i:02}',[(x,y,1.815),(x+.018,y+.014,1.867),(x+.043,y+.030,1.888-i*.001)], [.026,.019,.0018],sheen if i%3==0 else base)
+        else:
+            lock(f'Hair_Sweep_{i:02}',[(x,y,1.819),(x*.70,.047,1.872),(x*.20,.100,1.830)], [.023,.021,.002],sheen if i%3==0 else base)
+    for sign,side in [(-1,'L'),(1,'R')]:
+        for i in range(4):
+            x=sign*(.079+.006*i)*width
+            if hunter:
+                points=[(x,.006+i*.011,1.816),(x*1.10,-.015+i*.010,1.779),(x*.95,.002+i*.010,1.725+i*.008)]
+            else:
+                points=[(x,.020+i*.014,1.820),(x*1.10,.040+i*.012,1.725),(x*.90,.081+i*.014,1.615-i*.013),(x*.65,.115+i*.010,1.510-i*.012)]
+            lock(f'Hair_Side_{side}_{i:02}',points,[.019,.018,.002] if hunter else [.021,.020,.015,.002],sheen if i%2==0 else base)
+        for i in range(3):
+            # Forehead locks stop above the eye line.
+            lock(f'Hair_Fringe_{side}_{i:02}',[(sign*.025*width,-.047,1.847),(sign*(.039+.010*i)*width,-.088,1.809),(sign*(.073+.004*i)*width,-.093,1.772+i*.004)],[.021,.016,.0017],sheen if i==0 else base)
+    if not hunter:
+        attach(ellipsoid('Hair_Tie',(0,.108,1.802),(.038,.033,.031),segments=24,rings=16),sheen)
+        for i in range(6):
+            x=(i-2.5)*.012
+            lock(f'Hair_Tail_{i:02}',[(x,.110,1.811),(x*1.3,.152,1.723),(x*1.6,.163,1.585),(x*1.4,.151,1.447),(x,.178,1.375-i*.009)],[.017,.020,.018,.012,.0016],sheen if i%2==0 else base)
+    return parts
+
 def stats(obj):
     obj.data.calc_loop_triangles()
     bm=bmesh.new()
@@ -253,6 +338,13 @@ def render(body, style, folder):
     camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
     scene.render.filepath=str(folder/(style+'-face.png'))
     bpy.ops.render.render(write_still=True)
+    camera.data.ortho_scale=.70
+    target=Vector((0,0,1.64))
+    for label,pos in [('hair-profile',(1.5,0,1.64)),('hair-back',(0,1.5,1.64))]:
+        camera.location=pos
+        camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler()
+        scene.render.filepath=str(folder/(style+'-'+label+'.png'))
+        bpy.ops.render.render(write_still=True)
 
 reports=[]
 for style in STYLES:
@@ -285,7 +377,9 @@ for style in STYLES:
     reduced=stats(desktop)
     assert 100000<=reduced['triangles']<=200000, reduced
     assert reduced['non_manifold_edges']==0, reduced
-    details=face_details(style,desktop.data.materials[0])
+    facial=face_details(style,desktop.data.materials[0])
+    hair=hair_details(style)
+    details=facial+hair
     detail_stats=[stats(obj) for obj in details]
     assert all(d['non_manifold_edges']==0 for d in detail_stats),detail_stats
     total_triangles=reduced['triangles']+sum(d['triangles'] for d in detail_stats)
@@ -296,8 +390,8 @@ for style in STYLES:
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_materials='EXPORT',export_morph=True)
     assert path.stat().st_size<=20000000, path.stat().st_size
     result={'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
-            'total_triangles':total_triangles,'facial_parts':len(details),'expressions':['Blink','Focus','Smile'],
-            'stage':'procedural anatomy and facial prototype; no final artistic approval, facial rig or textures'}
+            'total_triangles':total_triangles,'facial_parts':len(facial),'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'expressions':['Blink','Focus','Smile'],
+            'stage':'procedural anatomy, face and modular hair prototype; no final artistic approval, rig or textures'}
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print('AVATAR_V3_ANATOMY',json.dumps(result),flush=True)
