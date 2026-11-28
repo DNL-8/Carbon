@@ -30,6 +30,18 @@ test('GLB Meshopt desktop: decode, orçamento e vistas',async({page},info)=>{
   await page.locator('canvas').screenshot({path:info.outputPath('armor-no-helmet.png')});
   expect(await page.evaluate(()=> (window as any).equip(false,false))).toEqual({helmet:0,armor:0,hair:metrics.hairParts});
   const hunter=process.env.STYLE==='cacador';
+  expect(metrics.weaponParts).toBeGreaterThanOrEqual(9);
+  expect(metrics.capeParts).toBeGreaterThanOrEqual(3);
+  expect(metrics.gearTriangles).toBeLessThanOrEqual(20000);
+  expect(metrics.weaponNames).toContain(hunter?'Weapon_LongswordBlade':'Weapon_MartialSaber');
+  expect(await page.evaluate(()=> (window as any).gear(true,true))).toEqual({weapon:metrics.weaponParts,cape:metrics.capeParts});
+  await page.evaluate(()=> (window as any).equip(true,true));
+  await page.evaluate(()=> (window as any).pose(Math.PI/4));
+  await page.locator('canvas').screenshot({path:info.outputPath('full-loadout.png')});
+  await page.evaluate(()=> (window as any).pose(Math.PI));
+  await page.locator('canvas').screenshot({path:info.outputPath('cape-back.png')});
+  expect(await page.evaluate(()=> (window as any).gear(false,false))).toEqual({weapon:0,cape:0});
+  await page.evaluate(()=> (window as any).equip(false,false));
   expect(metrics.beardParts).toBe(hunter?7:0);
   expect(metrics.garmentParts.length).toBeGreaterThanOrEqual(15);
   expect(metrics.garmentParts).toContain(hunter?'Cloth_Gambeson':'Cloth_RobeTorso');

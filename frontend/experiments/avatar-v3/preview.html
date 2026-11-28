@@ -32,7 +32,11 @@ try{
  const helmets=[],armor=[];model.scene.traverse(o=>{if(o.isMesh&&o.name.startsWith('Helm_'))helmets.push(o);if(o.isMesh&&o.name.startsWith('Armor_'))armor.push(o)});
  const partTriangles=o=>(o.geometry.index?.count??o.geometry.attributes.position.count)/3;
  const armorTriangles=[...helmets,...armor].reduce((sum,o)=>sum+partTriangles(o),0);
- window.avatarMetrics={triangles,dimensions:size.toArray(),expressions:[...expressions].sort(),hairParts:hair.length,beardParts,skinColors,garmentParts,garmentMaterials:[...garmentMaterials],helmetParts:helmets.length,armorParts:armor.length,armorTriangles};
+ const weapons=[],capes=[];model.scene.traverse(o=>{if(o.isMesh&&o.name.startsWith('Weapon_'))weapons.push(o);if(o.isMesh&&o.name.startsWith('Cape_'))capes.push(o)});
+ const gearTriangles=[...weapons,...capes].reduce((sum,o)=>sum+partTriangles(o),0);
+ window.avatarMetrics={triangles,dimensions:size.toArray(),expressions:[...expressions].sort(),hairParts:hair.length,beardParts,skinColors,garmentParts,garmentMaterials:[...garmentMaterials],helmetParts:helmets.length,armorParts:armor.length,armorTriangles,weaponParts:weapons.length,capeParts:capes.length,gearTriangles,weaponNames:weapons.map(o=>o.name)};
+ window.gear=(weapon,cape)=>{for(const o of weapons)o.visible=weapon;for(const o of capes)o.visible=cape;renderer.render(scene,camera);return {weapon:weapons.filter(o=>o.visible).length,cape:capes.filter(o=>o.visible).length}};
+ window.gear(false,false);
  window.equip=(helm,bodyArmor)=>{for(const o of helmets)o.visible=helm;for(const o of armor)o.visible=bodyArmor;for(const o of hair)o.visible=!helm;renderer.render(scene,camera);return {helmet:helmets.filter(o=>o.visible).length,armor:armor.filter(o=>o.visible).length,hair:hair.filter(o=>o.visible).length}};
  window.equip(false,false);
  window.garmentView=()=>{const target=new THREE.Vector3(center.x,1.20,center.z);camera.position.copy(target).add(new THREE.Vector3(0,0,1.75));camera.lookAt(target);renderer.render(scene,camera)};
