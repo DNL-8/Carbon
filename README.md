@@ -24,7 +24,7 @@ O projeto é de uso privado, feito para duas pessoas, com foco em simplicidade, 
 | --- | --- |
 | 🏋️ **Treinos** | Catálogo e treinos personalizados, séries, cargas, repetições, cronômetro de descanso e histórico. |
 | ⚔️ **Progressão RPG** | XP, Qi, níveis, atributos, batalhas contra chefes, missões, votos e conquistas. |
-| 🛡️ **Arsenal** | 104 equipamentos em dez conjuntos, com bônus, prévia interativa no avatar 3D e extrato de compras. |
+| 🛡️ **Arsenal** | 104 equipamentos no V2; V3 experimental integrado com 276 itens, prévia 3D e inventário compatível. |
 | ❤️ **Saúde** | Atividades, passos, sono, frequência cardíaca, calorias, peso, IMC e indicadores de carga e recuperação. |
 | 📈 **Relatórios** | Gráficos de evolução do peso e tendência de atividades, filtros por período e fonte e valores em texto. |
 | 📥 **Importação** | Arquivos do Apple Health e Samsung Health, GPX e CSV, além de integração OAuth com o Strava. |
@@ -117,11 +117,21 @@ Carbon/
 - Modelos atuais: Murim 733.532 bytes; Caçador 741.412 bytes; total 1.474.944 bytes (aprox. 1,47 MB). O orçamento de laboratório é de até 1,5 MB e 18.000 triângulos por GLB.
 - Sete clips: repouso, ataque, vitória, descanso, defesa, esquiva e canalização de Qi/Mana. Consulte [guia técnico](docs/avatar-3d.md) e [homologação do Avatar V2](docs/HOMOLOGACAO-AVATAR-V2.md).
 
+## Avatar/Arsenal V3 — integrado à main
+
+Em 28/11/2026, a main recebeu o commit `0bbab99` por fast-forward. V2 permanece disponível; V3 é experimental e `ENABLE_ARSENAL_V3=false` por padrão. A integração não constitui deploy nem ativação em produção.
+
+V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 capas cosméticas, com 104 IDs legados preservados, equipamento cruzado Murim/Caçador, rig de 21 ossos, morphs, animações procedurais e PBR. LOD real com limites totais Ultra 350 mil, Alto 200 mil (padrão), Médio 100 mil e Econômico 50 mil triângulos, incluindo acessórios e efeitos. Seleção manual e redução automática conservadora; carregamento sob demanda.
+
+Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
+
+[Plano e evidências V3](frontend/experiments/avatar-v3/ARSENAL-V3.md).
+
 ## Hospedagem
 
 A arquitetura utiliza Vercel (Next.js e FastAPI) e PostgreSQL Neon. [Aplicativo web](https://carbon-web-nine.vercel.app).
 
-**Publicações pausadas por solicitação do proprietário:** os arquivos `vercel.json` na raiz, em `frontend/` e em `backend/` desabilitam deploys automáticos de `main`, `feature/avatar-v2-glb` e `feature/avatar-v2-final-publish`. A configuração está versionada; sua aplicação pela Vercel deve ser confirmada antes de afirmar que o bloqueio está efetivo. Não solicitar deploy manual, remover o bloqueio ou criar release sem autorização. A versão disponível no endereço público pode ser anterior à main.
+**Publicações pausadas por solicitação do proprietário:** os arquivos `vercel.json` na raiz, em `frontend/` e em `backend/` desabilitam deploys automáticos de `main`, `feature/avatar-v2-glb` `feature/avatar-v2-final-publish` e `feature/avatar-v3-high-poly`. A configuração está versionada; sua aplicação pela Vercel deve ser confirmada antes de afirmar que o bloqueio está efetivo. Não solicitar deploy manual, remover o bloqueio ou criar release sem autorização. A versão disponível no endereço público pode ser anterior à main.
 
 ## Como rodar localmente
 
@@ -157,6 +167,7 @@ Preencha o `backend/.env`:
 | `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` | Cliente OAuth do Google. |
 | `PYTHON_AUTH_SECRET` | Segredo aleatório com pelo menos 32 caracteres. |
 | `GOOGLE_USERS` | JSON que liga o `sub` de cada conta Google a um ID interno distinto. |
+| `ENABLE_ARSENAL_V3` | `false` por padrão; habilitar somente em ambiente isolado preparado, com assets V3 e migrações validadas. |
 | `ENABLE_WRITES` | Vem como `false`. Use `true` em um ambiente preparado para registrar dados e usar o Oráculo. |
 | `GEMINI_API_KEY` e `GEMINI_MODEL` | Opcionais, para o Oráculo. |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` e `STRAVA_SESSION_SECRET` | Opcionais, para o Strava. Exigem `APP_ORIGIN` em HTTPS e segredo de sessão com 32 caracteres ou mais. |
@@ -294,5 +305,6 @@ Antes de usar dados reais, siga o [roteiro de homologação](docs/homologacao.md
 | Aplicações | [Frontend](frontend/README.md) · [Backend](backend/README.md) · [Android](android/README.md) |
 | Configuração e dados | [Autenticação Google](docs/python-auth-cutover.md) · [PostgreSQL / Neon](docs/neon-postgresql.md) · [Migração legada](docs/migracao-legado.md) |
 | Qualidade | [CI](docs/ci.md) · [Homologação](docs/homologacao.md) · [Auditoria](docs/auditoria.md) |
+| Avatar/Arsenal V3 | [Guia do laboratório](frontend/experiments/avatar-v3/README.md) · [Plano e homologação](frontend/experiments/avatar-v3/ARSENAL-V3.md) |
 | Produto e design | [Arsenal V2](docs/plano-arsenal.md) · [Avatar 3D](docs/avatar-3d.md) · [Checklist Avatar V2](docs/CHECKLIST-AVATAR-V2.md) · [Homologação Avatar V2](docs/HOMOLOGACAO-AVATAR-V2.md) · [Roteiro visual](docs/roteiro-visual-murim.md) · [Design system](DESIGN.md) |
 | Contribuição com agentes | [AGENTS.md](AGENTS.md) |

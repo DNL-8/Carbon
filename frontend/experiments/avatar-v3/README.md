@@ -1,6 +1,6 @@
 # Avatar V3 — anatomia e rosto PC
 
-Laboratório exclusivo da branch feature/avatar-v3-high-poly. Avatar V2 e produção intactos. Sem deploy ou release. Pipeline em avatar-v3-ci.yml substitui avatar-v3-anatomy.yml.
+Laboratório originado na branch feature/avatar-v3-high-poly, integrado à main em 0bbab99. Avatar V2 permanece disponível; V3 desabilitado por padrão. As fases abaixo são registros históricos; o estado atual consta ao final e em ARSENAL-V3.md. Sem deploy ou release. Pipeline em avatar-v3-ci.yml substitui avatar-v3-anatomy.yml.
 
 ## Fluxo
 Matrix Murim/Caçador, fail-fast e concurrency; caches de pacotes APT, pip, npm e Bun (instalação APT ainda necessária). Geração procedural Blender, validação independente Trimesh/NumPy, compressão glTF Transform Meshoptimizer, capturas Blender e teste Chromium desktop do GLB comprimido. Artefatos por sete dias; sem binários no Git. Não alterar branch protection. Não adicionar dependências ao aplicativo.
@@ -15,7 +15,7 @@ blender -b --factory-startup --python-exit-code 1 --python frontend/experiments/
 ```
 
 ## Orçamentos e limitações
-Escultura inicial >=300 mil triângulos; candidato Ultra PC com corpo de aproximadamente 200 mil e detalhes de até 150 mil, total máximo de 350 mil triângulos, GLB <=20 MB. Meta de 1–5 milhões para fonte artística. Perfis futuros: Alto <=200 mil, Médio <=100 mil e Econômico <=50 mil triângulos. Não reduzir a versão Ultra para 50 mil. A decimação não equivale a retopologia ou baking. Validação verifica índices, finitude, degeneração, orientação, volume, fechamento e orçamento; não certifica auto-interseções ou qualidade artística. Teste Chromium verifica decodificação, triângulos, altura e capturas, não comparação pixel-a-pixel nem FPS físico. Custo adicional zero é meta, não garantia de cobrança; monitorar armazenamento e cache do GitHub.
+Escultura inicial >=300 mil triângulos; candidato Ultra PC com corpo de aproximadamente 200 mil e detalhes de até 150 mil, total máximo de 350 mil triângulos, GLB <=20 MB. Meta de 1–5 milhões para fonte artística. Perfis previstos nesta fase histórica: Alto <=200 mil, Médio <=100 mil e Econômico <=50 mil triângulos. Não reduzir a versão Ultra para 50 mil. A decimação não equivale a retopologia ou baking. Validação verifica índices, finitude, degeneração, orientação, volume, fechamento e orçamento; não certifica auto-interseções ou qualidade artística. Teste Chromium verifica decodificação, triângulos, altura e capturas, não comparação pixel-a-pixel nem FPS físico. Custo adicional zero é meta, não garantia de cobrança; monitorar armazenamento e cache do GitHub.
 
 - [x] Pipeline implementado.
 - [x] CI anatômica aprovada em fa2ea38: 150.000 triângulos desktop por personagem, fontes de 2.435.944 e 2.723.400 triângulos, zero erros geométricos.
@@ -71,3 +71,13 @@ Murim Login inspira a direção marcial do sabre original e da capa vinho com ac
 
 ## Arsenal V3 — decisão de expansão
 Aprovados cinco slots (Elmo, Peitoral, Calça, Botas, Arma), 250 itens principais, 7 raridades, capas antigas como cosméticos adicionais. Ver [plano e checklist](ARSENAL-V3.md) e [mapeamento preparatório](arsenal-v3-plan.json). Substitui o antigo objetivo de 104 itens principais; nenhum item possuído é removido. A fase de armas e capas foi aprovada na CI 46183256314. A expansão do catálogo ainda não foi aplicada ao aplicativo.
+
+## Avatar/Arsenal V3 — integrado à main
+
+Em 28/11/2026, a main recebeu o commit `0bbab99` por fast-forward. V2 permanece disponível; V3 é experimental e `ENABLE_ARSENAL_V3=false` por padrão. A integração não constitui deploy nem ativação em produção.
+
+V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 capas cosméticas, com 104 IDs legados preservados, equipamento cruzado Murim/Caçador, rig de 21 ossos, morphs, animações procedurais e PBR. LOD real com limites totais Ultra 350 mil, Alto 200 mil (padrão), Médio 100 mil e Econômico 50 mil triângulos, incluindo acessórios e efeitos. Seleção manual e redução automática conservadora; carregamento sob demanda.
+
+Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
+
+[Checklist atualizado](ARSENAL-V3.md).

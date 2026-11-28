@@ -1,4 +1,4 @@
-# Avatar 3D — estado atual
+# Avatar 3D — V2 e V3
 
 Atualização: 28/11/2026. Revisão GLB `c36846f` aprovada no laboratório, incorporada à main em `e55aec8`. Este guia descreve o código integrado, não uma confirmação de deploy.
 
@@ -47,3 +47,13 @@ Cada GLB deve respeitar 1.500.000 bytes e 18.000 triângulos. Agrupamento das ma
 - Alterações futuras no laboratório devem preservar orçamento, acessibilidade, IDs, sockets, inventário e fallback. Não executar `prepare.mjs` na main integrada. Não acionar deploy ou criar release sem autorização; o bloqueio de deploy automático está versionado.
 
 A evolução histórica do WebGL procedural para GLB pode ser consultada no histórico Git e no checklist. Não é necessária infraestrutura Unreal/Unity ou renderização remota.
+
+## Avatar/Arsenal V3 — integrado à main
+
+Em 28/11/2026, a main recebeu o commit `0bbab99` por fast-forward. V2 permanece disponível; V3 é experimental e `ENABLE_ARSENAL_V3=false` por padrão. A integração não constitui deploy nem ativação em produção.
+
+V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 capas cosméticas, com 104 IDs legados preservados, equipamento cruzado Murim/Caçador, rig de 21 ossos, morphs, animações procedurais e PBR. LOD real com limites totais Ultra 350 mil, Alto 200 mil (padrão), Médio 100 mil e Econômico 50 mil triângulos, incluindo acessórios e efeitos. Seleção manual e redução automática conservadora; carregamento sob demanda.
+
+Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
+
+[Documentação V3](../frontend/experiments/avatar-v3/ARSENAL-V3.md).

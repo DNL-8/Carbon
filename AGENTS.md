@@ -134,3 +134,7 @@ Verifique a lista de skills disponíveis na sessão e os diretórios reais do am
 ## 10. Critério de conclusão
 
 Revise `git diff --check`, `git diff` e `git status --short`; confirme que apenas arquivos autorizados foram alterados. Para tarefas exclusivamente documentais, valide referências, comandos, coerência e escopo, sem executar builds desnecessários. Ao concluir, informe o que mudou, verificações realizadas, limitações e pendências fora do escopo. Não faça commit, push ou deploy sem autorização aplicável.
+
+### Avatar/Arsenal V3 integrado
+
+A main contém V3 desde `0bbab99`. As regras de 104 IDs, quatro slots e orçamento V2 acima continuam aplicáveis ao modo legado; V3 preserva esses IDs e acrescenta 172 peças, cinco slots principais e 26 capas cosméticas. Preserve flag desligada por padrão, modo de recompensa reversível, transações por proprietário, rig/morphs, PBR e limites totais 350/200/100/50 mil triângulos. Não confundir pacote runtime de CI com deploy. Consulte [ARSENAL-V3.md](frontend/experiments/avatar-v3/ARSENAL-V3.md) antes de alterar V3. Não declarar aprovação artística ou física com base na CI.

@@ -22,3 +22,13 @@ Testes em `tests/flow.spec.ts` cobrem navegação, comparação, resgate e equip
 ## Avatar V2 (GLB)
 
 O componente `components/avatar-glb-preview.tsx` carrega os modelos de `public/assets/avatar-v2/` sob demanda, com Three.js 0.186.0, React Three Fiber 9.8.2, GLTFLoader e SkeletonUtils. O Arsenal abre a prévia na engrenagem; `components/murim.tsx` e `components/training.tsx` oferecem a opção compacta. A prévia anterior (`warrior-avatar.tsx`) e seu fallback SVG continuam disponíveis. Modo compacto econômico, qualidade selecionável na prévia completa, sete animações, aparência e encaixes modulares. Não há mudança na API ou no inventário. Não executar `experiments/avatar-v2/prepare.mjs` na main já integrada; é um preparador exclusivo do laboratório. Consulte [guia técnico](../docs/avatar-3d.md) e [homologação](../docs/HOMOLOGACAO-AVATAR-V2.md). Deploy automático configurado como desativado; não publicar sem autorização.
+
+## Avatar/Arsenal V3 — integrado à main
+
+Em 28/11/2026, a main recebeu o commit `0bbab99` por fast-forward. V2 permanece disponível; V3 é experimental e `ENABLE_ARSENAL_V3=false` por padrão. A integração não constitui deploy nem ativação em produção.
+
+V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 capas cosméticas, com 104 IDs legados preservados, equipamento cruzado Murim/Caçador, rig de 21 ossos, morphs, animações procedurais e PBR. LOD real com limites totais Ultra 350 mil, Alto 200 mil (padrão), Médio 100 mil e Econômico 50 mil triângulos, incluindo acessórios e efeitos. Seleção manual e redução automática conservadora; carregamento sob demanda.
+
+Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
+
+O painel `components/arsenal-v3.tsx` depende da API V3 habilitada; `components/avatar-v3-preview.tsx` carrega os GLBs gerados e comprimidos pela CI. Os oito GLBs não estão versionados como binários; o build de publicação precisa incluir o pacote runtime validado. Consulte [homologação V3](experiments/avatar-v3/ARSENAL-V3.md).

@@ -24,3 +24,7 @@ uv run ruff check . e uv run pytest -q. Testes de integração exigem PostgreSQL
 `app/arsenal.py` usa autenticação, autorização de escrita e bloqueio `FOR UPDATE` no progresso do proprietário. O catálogo em `app/data/equipment.json` define os preços e requisitos; `app/equipment.py` calcula bônus. Compras debitam moedas e geram lançamento `armory_purchase`; recompensas não debitam nem geram lançamento de compra. Aquisição repetida devolve o ID sem nova cobrança. A operação de equipar é separada. O inventário e os conjuntos permanecem em JSONB no schema existente, sem migração de banco específica para V2.
 
 Os testes `tests/test_equipment.py` e `tests/test_arsenal_postgres.py` verificam paridade, posse, isolamento, aquisição repetida e simultânea em PostgreSQL descartável. Consulte [Arsenal V2](../docs/plano-arsenal.md).
+
+## Arsenal V3 (experimental)
+
+Integrado à main em `0bbab99`, desabilitado por padrão (`ENABLE_ARSENAL_V3=false`). GET/POST `/api/arsenal/v3` usam sessão, autorização de escrita e catálogo de servidor. Revisões Alembic `0002_arsenal_v3` e `0003_arsenal_v3_mode` adicionam persistência e modo de recompensa reversível por conta. Preservar inventário legado, bloqueio por proprietário, idempotência e débito transacional. Não executar migrações de produção sem backup e autorização. Consulte [plano e evidências](../frontend/experiments/avatar-v3/ARSENAL-V3.md).

@@ -143,3 +143,7 @@ SHA bae4f710775c489b4227bc6fee1ad3b02541f66a: [CI Avatar](https://github.com/DNL
 - [ ] Empacotamento para deploy autorizado, backup e migrações no destino, rollback e decisão de ativação. Pacote runtime de CI não equivale a publicação.
 
 Encerrar o ciclo automático nesta etapa: os gates restantes exigem hardware, avaliação artística ou autorização de publicação. Manter a flag desligada e não alterar main, Vercel, Neon de produção, contas ou secrets. Skills externas não verificadas como disponíveis neste ambiente; evidência de testes vem dos workflows do projeto. Este registro é exclusivamente documental e referencia o SHA efetivamente testado.
+
+## Integração à main — 28/11/2026
+
+Autorizada pelo proprietário: fast-forward de `20181d09` para `0bbab99`, 40 commits, sem reescrever histórico. Flag V3 permanece desligada por padrão e bloqueio de deploy automático permanece versionado. Nenhuma migração de produção ou release executada. CI da main após integração ainda não confirmada nesta revisão. Gates físicos, artísticos e de publicação continuam abertos; o encerramento automático anterior permanece válido.
