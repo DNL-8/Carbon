@@ -33,7 +33,9 @@
         "powerScore": 2,
         "setId": "viajante",
         "acquisition": "starter"
-      }
+      },
+      "setId": "viajante",
+      "familyId": "v3_family_elmo_capuz"
     },
     {
       "id": "elmo_faixa_taiyuan",
@@ -66,7 +68,9 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "reward"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_elmo_faixa"
     },
     {
       "id": "elmo_visor_rank_f",
@@ -99,7 +103,9 @@
         "powerScore": 8,
         "setId": "associacao_cacadores",
         "acquisition": "reward"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_elmo_visor"
     },
     {
       "id": "elmo_bandana_novico",
@@ -132,7 +138,9 @@
         "powerScore": 8,
         "setId": "guarda_aco",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "guarda_aco",
+      "familyId": "v3_family_elmo_faixa"
     },
     {
       "id": "elmo_mercador_vidente",
@@ -165,7 +173,9 @@
         "powerScore": 12,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_elmo_visor"
     },
     {
       "id": "elmo_tiara_qi_basico",
@@ -198,7 +208,9 @@
         "powerScore": 12,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "elmo_capacete_rank_d",
@@ -231,7 +243,9 @@
         "powerScore": 18,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_elmo_elmo"
     },
     {
       "id": "elmo_sabio_abissal",
@@ -264,7 +278,9 @@
         "powerScore": 28,
         "setId": "sabio_abissal",
         "acquisition": "reward"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "elmo_presa_carmesim",
@@ -297,7 +313,9 @@
         "powerScore": 24,
         "setId": "presa_carmesim",
         "acquisition": "reward"
-      }
+      },
+      "setId": "presa_carmesim",
+      "familyId": "v3_family_elmo_chifrudo"
     },
     {
       "id": "elmo_mascara_pico",
@@ -330,7 +348,9 @@
         "powerScore": 24,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "elmo_monarca",
@@ -363,7 +383,9 @@
         "powerScore": 38,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "elmo_coroa_rei_fogo",
@@ -396,7 +418,9 @@
         "powerScore": 34,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "elmo_diadema_vida_morte",
@@ -429,7 +453,9 @@
         "powerScore": 38,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "elmo_v2_visor_de_reconhecimento",
@@ -462,7 +488,9 @@
         "powerScore": 8,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_elmo_visor"
     },
     {
       "id": "elmo_v2_capacete_de_cerco",
@@ -495,7 +523,9 @@
         "powerScore": 18,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_elmo_cerco"
     },
     {
       "id": "elmo_v2_mascara_de_carbono",
@@ -528,7 +558,9 @@
         "powerScore": 24,
         "setId": "guarda_aco",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "guarda_aco",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "elmo_v2_lente_de_ambar",
@@ -561,7 +593,9 @@
         "powerScore": 18,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_elmo_visor"
     },
     {
       "id": "elmo_v2_diadema_de_circuitos",
@@ -594,7 +628,9 @@
         "powerScore": 24,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "elmo_v2_capacete_eclipse",
@@ -627,7 +663,9 @@
         "powerScore": 28,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_elmo_elmo"
     },
     {
       "id": "elmo_v2_visor_de_prisma",
@@ -660,7 +698,9 @@
         "powerScore": 34,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_elmo_visor"
     },
     {
       "id": "elmo_v2_mascara_do_horizonte_negro",
@@ -693,7 +733,9 @@
         "powerScore": 38,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "elmo_v2_faixa_das_folhas",
@@ -726,7 +768,9 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_elmo_faixa"
     },
     {
       "id": "elmo_v2_tiara_de_bronze_solar",
@@ -759,7 +803,9 @@
         "powerScore": 12,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "elmo_v2_mascara_da_garca_rubra",
@@ -792,7 +838,9 @@
         "powerScore": 24,
         "setId": "presa_carmesim",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "presa_carmesim",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "elmo_v2_coroa_do_patio_celeste",
@@ -825,7 +873,9 @@
         "powerScore": 34,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "elmo_v2_aureola_de_jade_branco",
@@ -858,7 +908,9 @@
         "powerScore": 44,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "v3_elmo_faixa_do_patio_de_bambu",
@@ -868,7 +920,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_elmo_faixa"
     },
     {
       "id": "v3_elmo_capuz_do_discipulo_errante",
@@ -878,7 +932,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_elmo_capuz"
     },
     {
       "id": "v3_elmo_chapeu_de_palha_da_montanha",
@@ -888,7 +944,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_elmo_chapeu"
     },
     {
       "id": "v3_elmo_tiara_do_lotus_de_ferro",
@@ -898,7 +956,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "v3_elmo_mascara_da_nevoa_matinal",
@@ -908,7 +968,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "v3_elmo_elmo_da_guarda_do_pinheiro",
@@ -918,7 +980,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_elmo_elmo"
     },
     {
       "id": "v3_elmo_coroa_do_tigre_de_jade",
@@ -928,7 +992,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_tigre",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "v3_elmo_mascara_da_lua_partida",
@@ -938,7 +1004,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "v3_elmo_diadema_da_chama_celeste",
@@ -948,7 +1016,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_elmo_tiara"
     },
     {
       "id": "v3_elmo_coroa_das_nove_montanhas",
@@ -958,7 +1028,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "v3_elmo_aureola_do_silencio_eterno",
@@ -968,7 +1040,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "v3_elmo_capuz_de_patrulheiro",
@@ -978,7 +1052,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_elmo_capuz"
     },
     {
       "id": "v3_elmo_touca_de_malha_do_mercenario",
@@ -988,7 +1064,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_elmo_capuz"
     },
     {
       "id": "v3_elmo_elmo_nasal_de_ferro",
@@ -998,7 +1076,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_elmo_nasal"
     },
     {
       "id": "v3_elmo_elmo_aberto_do_bastiao",
@@ -1008,7 +1088,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_elmo_aberto"
     },
     {
       "id": "v3_elmo_mascara_de_couro_do_batedor",
@@ -1018,7 +1100,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "v3_elmo_barbuta_do_cavaleiro_errante",
@@ -1028,7 +1112,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_elmo_aberto"
     },
     {
       "id": "v3_elmo_elmo_da_companhia_cinzenta",
@@ -1038,7 +1124,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_elmo_elmo"
     },
     {
       "id": "v3_elmo_elmo_de_aco_da_vigilia",
@@ -1048,7 +1136,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_elmo_elmo"
     },
     {
       "id": "v3_elmo_coroa_do_leao_de_prata",
@@ -1058,7 +1148,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_elmo_coroa"
     },
     {
       "id": "v3_elmo_elmo_do_guardiao_do_eclipse",
@@ -1068,7 +1160,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_elmo_elmo"
     },
     {
       "id": "v3_elmo_faixa_do_viajante_livre",
@@ -1078,7 +1172,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_elmo_faixa"
     },
     {
       "id": "v3_elmo_capuz_de_linho_cru",
@@ -1088,7 +1184,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_elmo_capuz"
     },
     {
       "id": "v3_elmo_mascara_do_peregrino",
@@ -1098,7 +1196,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_elmo_mascara"
     },
     {
       "id": "armadura_tunica_couro",
@@ -1131,7 +1231,9 @@
         "powerScore": 8,
         "setId": "viajante",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "viajante",
+      "familyId": "v3_family_peitoral_couro"
     },
     {
       "id": "armadura_dobok_jin",
@@ -1164,7 +1266,9 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_peitoral_dobok"
     },
     {
       "id": "armadura_colete_rank_e",
@@ -1197,7 +1301,9 @@
         "powerScore": 12,
         "setId": "associacao_cacadores",
         "acquisition": "reward"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_peitoral_colete"
     },
     {
       "id": "armadura_placa_aco",
@@ -1230,7 +1336,9 @@
         "powerScore": 18,
         "setId": "guarda_aco",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "guarda_aco",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_traje_2_classe",
@@ -1263,7 +1371,9 @@
         "powerScore": 12,
         "setId": "seita_rei_fogo",
         "acquisition": "reward"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_guarda_taiyuan",
@@ -1296,7 +1406,9 @@
         "powerScore": 18,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_liga_cacador_c",
@@ -1329,7 +1441,9 @@
         "powerScore": 24,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_couraca_rubra",
@@ -1362,7 +1476,9 @@
         "powerScore": 28,
         "setId": "presa_carmesim",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "presa_carmesim",
+      "familyId": "v3_family_peitoral_couraca"
     },
     {
       "id": "armadura_manto_alquimista",
@@ -1395,7 +1511,9 @@
         "powerScore": 24,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_manto_pico_supremo",
@@ -1428,7 +1546,9 @@
         "powerScore": 28,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_peitoral_manto"
     },
     {
       "id": "armadura_monarca",
@@ -1461,7 +1581,9 @@
         "powerScore": 34,
         "setId": "monarca_eternidade",
         "acquisition": "reward"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_dragao_rank_s",
@@ -1494,7 +1616,9 @@
         "powerScore": 38,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_celestial_vida_morte",
@@ -1527,7 +1651,9 @@
         "powerScore": 38,
         "setId": "espada_invisivel",
         "acquisition": "reward"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_v2_colete_de_patrulha",
@@ -1560,7 +1686,9 @@
         "powerScore": 8,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_peitoral_colete"
     },
     {
       "id": "armadura_v2_couraca_de_ambar",
@@ -1593,7 +1721,9 @@
         "powerScore": 12,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_peitoral_couraca"
     },
     {
       "id": "armadura_v2_peitoral_de_cerco",
@@ -1626,7 +1756,9 @@
         "powerScore": 18,
         "setId": "guarda_aco",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "guarda_aco",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_v2_casaco_de_runas",
@@ -1659,7 +1791,9 @@
         "powerScore": 24,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_peitoral_manto"
     },
     {
       "id": "armadura_v2_armadura_eclipse_de_campo",
@@ -1692,7 +1826,9 @@
         "powerScore": 28,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "armadura_v2_exotraje_de_ambar_negro",
@@ -1725,7 +1861,9 @@
         "powerScore": 38,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_v2_dobok_das_folhas",
@@ -1758,7 +1896,9 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_peitoral_dobok"
     },
     {
       "id": "armadura_v2_veste_de_cobre_solar",
@@ -1791,7 +1931,9 @@
         "powerScore": 12,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_v2_tunica_da_rota_de_seda",
@@ -1824,7 +1966,9 @@
         "powerScore": 18,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_peitoral_tunica"
     },
     {
       "id": "armadura_v2_couraca_da_garca_rubra",
@@ -1857,7 +2001,9 @@
         "powerScore": 24,
         "setId": "presa_carmesim",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "presa_carmesim",
+      "familyId": "v3_family_peitoral_couraca"
     },
     {
       "id": "armadura_v2_veste_do_ceu_de_jade",
@@ -1890,7 +2036,9 @@
         "powerScore": 28,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_v2_traje_do_sol_de_bronze",
@@ -1923,7 +2071,9 @@
         "powerScore": 34,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "armadura_v2_manto_de_jade_imortal",
@@ -1956,7 +2106,9 @@
         "powerScore": 44,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_peitoral_manto"
     },
     {
       "id": "v3_peitoral_veste_do_patio_de_bambu",
@@ -1966,7 +2118,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "v3_peitoral_dobok_da_nuvem_branca",
@@ -1976,7 +2130,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_peitoral_dobok"
     },
     {
       "id": "v3_peitoral_tunica_do_discipulo_errante",
@@ -1986,7 +2142,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_peitoral_tunica"
     },
     {
       "id": "v3_peitoral_colete_de_seda_reforcada",
@@ -1996,7 +2154,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_peitoral_colete"
     },
     {
       "id": "v3_peitoral_peitoral_laminado_do_pinheiro",
@@ -2006,7 +2166,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_peitoral_laminado"
     },
     {
       "id": "v3_peitoral_veste_da_nevoa_matinal",
@@ -2016,7 +2178,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "v3_peitoral_couraca_do_tigre_de_jade",
@@ -2026,7 +2190,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_tigre",
+      "familyId": "v3_family_peitoral_couraca"
     },
     {
       "id": "v3_peitoral_manto_da_lua_partida",
@@ -2036,7 +2202,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_peitoral_manto"
     },
     {
       "id": "v3_peitoral_traje_das_nove_montanhas",
@@ -2046,7 +2214,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "v3_peitoral_veste_da_chama_celeste",
@@ -2056,7 +2226,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "v3_peitoral_gambeson_do_recruta",
@@ -2066,7 +2238,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_peitoral_gambeson"
     },
     {
       "id": "v3_peitoral_colete_de_couro_curtido",
@@ -2076,7 +2250,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_peitoral_couro"
     },
     {
       "id": "v3_peitoral_cota_de_malha_do_errante",
@@ -2086,7 +2262,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_peitoral_malha"
     },
     {
       "id": "v3_peitoral_brigandina_do_mercenario",
@@ -2096,7 +2274,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_peitoral_brigandina"
     },
     {
       "id": "v3_peitoral_peitoral_do_bastiao",
@@ -2106,7 +2286,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "v3_peitoral_couraca_da_companhia_cinzenta",
@@ -2116,7 +2298,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_peitoral_couraca"
     },
     {
       "id": "v3_peitoral_armadura_da_vigilia",
@@ -2126,7 +2310,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "v3_peitoral_peitoral_do_leao_de_prata",
@@ -2136,7 +2322,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_peitoral_placa"
     },
     {
       "id": "v3_peitoral_couraca_do_eclipse",
@@ -2146,7 +2334,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_peitoral_couraca"
     },
     {
       "id": "v3_peitoral_veste_do_guardiao_de_prata",
@@ -2156,7 +2346,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "v3_peitoral_tunica_de_linho_cru",
@@ -2166,7 +2358,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_peitoral_tunica"
     },
     {
       "id": "v3_peitoral_colete_do_viajante_livre",
@@ -2176,7 +2370,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_peitoral_colete"
     },
     {
       "id": "v3_peitoral_peitoral_de_couro_do_peregrino",
@@ -2186,7 +2382,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_peitoral_couro"
     },
     {
       "id": "v3_peitoral_veste_da_estrada_antiga",
@@ -2196,7 +2394,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_peitoral_robe"
     },
     {
       "id": "v3_calca_calca_de_linho_do_novico",
@@ -2206,7 +2406,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_calca_linho"
     },
     {
       "id": "v3_calca_calca_do_patio_de_bambu",
@@ -2216,7 +2418,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_calca_marcial"
     },
     {
       "id": "v3_calca_calca_do_discipulo_errante",
@@ -2226,7 +2430,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_calca_marcial"
     },
     {
       "id": "v3_calca_calca_de_algodao_do_monge",
@@ -2236,7 +2442,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_calca_algodao"
     },
     {
       "id": "v3_calca_calca_de_treino_da_familia_jin",
@@ -2246,7 +2454,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_calca_marcial"
     },
     {
       "id": "v3_calca_calca_da_nuvem_branca",
@@ -2256,7 +2466,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_calca_marcial"
     },
     {
       "id": "v3_calca_calca_da_rota_de_seda",
@@ -2266,7 +2478,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_calca_marcial"
     },
     {
       "id": "v3_calca_calca_do_pinheiro_verde",
@@ -2276,7 +2490,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_lotus_de_ferro",
@@ -2286,7 +2502,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_nevoa_matinal",
@@ -2296,7 +2514,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_garca_cinzenta",
@@ -2306,7 +2526,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_laminada_de_taiyuan",
@@ -2316,7 +2538,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_calca_laminada"
     },
     {
       "id": "v3_calca_calca_da_guarda_do_vale",
@@ -2326,7 +2550,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_tigre_de_jade",
@@ -2336,7 +2562,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_tigre",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_da_lua_partida",
@@ -2346,7 +2574,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_das_brasas_do_sul",
@@ -2356,7 +2586,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_montanha_escarlate",
@@ -2366,7 +2598,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_do_pico_supremo",
@@ -2376,7 +2610,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_do_sol_de_bronze",
@@ -2386,7 +2622,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_das_nove_montanhas",
@@ -2396,7 +2634,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_da_chama_celeste",
@@ -2406,7 +2646,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_do_ceu_sem_limites",
@@ -2416,7 +2658,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_do_silencio_eterno",
@@ -2426,7 +2670,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_calca_cultivo"
     },
     {
       "id": "v3_calca_calca_de_linho_do_recruta",
@@ -2436,7 +2682,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_calca_linho"
     },
     {
       "id": "v3_calca_calca_do_patrulheiro",
@@ -2446,7 +2694,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_calca_patrulha"
     },
     {
       "id": "v3_calca_calca_de_la_do_batedor",
@@ -2456,7 +2706,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_calca_la"
     },
     {
       "id": "v3_calca_calca_de_couro_do_escudeiro",
@@ -2466,7 +2718,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_calca_couro"
     },
     {
       "id": "v3_calca_calca_do_ferreiro_errante",
@@ -2476,7 +2730,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_acolchoada_de_campo",
@@ -2486,7 +2742,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_calca_acolchoada"
     },
     {
       "id": "v3_calca_calca_de_couro_curtido",
@@ -2496,7 +2754,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_calca_couro"
     },
     {
       "id": "v3_calca_calca_da_companhia_cinzenta",
@@ -2506,7 +2766,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_de_malha_do_mercenario",
@@ -2516,7 +2778,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_calca_malha"
     },
     {
       "id": "v3_calca_calca_reforcada_do_bastiao",
@@ -2526,7 +2790,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_calca_placas"
     },
     {
       "id": "v3_calca_calca_do_vale_de_ferro",
@@ -2536,7 +2802,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_com_placas_de_cerco",
@@ -2546,7 +2814,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_calca_placas"
     },
     {
       "id": "v3_calca_calca_da_vigilia",
@@ -2556,7 +2826,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_cavaleiro_errante",
@@ -2566,7 +2838,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_leao_de_prata",
@@ -2576,7 +2850,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_guarda_rubra",
@@ -2586,7 +2862,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_runica_do_explorador",
@@ -2596,7 +2874,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_bastiao_negro",
@@ -2606,7 +2886,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_eclipse",
@@ -2616,7 +2898,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_forja_estelar",
@@ -2626,7 +2910,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_guardiao_de_prata",
@@ -2636,7 +2922,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_coroa_de_aco",
@@ -2646,7 +2934,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_ultima_vigilia",
@@ -2656,7 +2946,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_de_linho_cru",
@@ -2666,7 +2958,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_calca_linho"
     },
     {
       "id": "v3_calca_calca_do_viajante_livre",
@@ -2676,7 +2970,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_do_peregrino",
@@ -2686,7 +2982,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_calca_calca_da_estrada_antiga",
@@ -2696,7 +2994,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_calca_elite"
     },
     {
       "id": "v3_botas_sapatos_de_treino_do_novico",
@@ -2706,7 +3006,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_botas_linho"
     },
     {
       "id": "v3_botas_botas_de_linho_da_familia_jin",
@@ -2716,7 +3018,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_botas_linho"
     },
     {
       "id": "v3_botas_botas_do_patio_de_bambu",
@@ -2726,7 +3030,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_botas_marcial"
     },
     {
       "id": "v3_botas_botas_de_palha_do_monge",
@@ -2736,7 +3042,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_botas_palha"
     },
     {
       "id": "v3_botas_botas_do_discipulo_errante",
@@ -2746,7 +3054,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_botas_marcial"
     },
     {
       "id": "v3_botas_botas_da_nuvem_branca",
@@ -2756,7 +3066,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_botas_marcial"
     },
     {
       "id": "v3_botas_botas_da_rota_de_seda",
@@ -2766,7 +3078,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_botas_marcial"
     },
     {
       "id": "v3_botas_botas_do_pinheiro_verde",
@@ -2776,7 +3090,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_do_lotus_de_ferro",
@@ -2786,7 +3102,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_botas_guerra"
     },
     {
       "id": "v3_botas_botas_da_nevoa_matinal",
@@ -2796,7 +3114,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_da_garca_cinzenta",
@@ -2806,7 +3126,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_reforcadas_de_taiyuan",
@@ -2816,7 +3138,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_botas_placas"
     },
     {
       "id": "v3_botas_botas_da_guarda_do_vale",
@@ -2826,7 +3150,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_do_tigre_de_jade",
@@ -2836,7 +3162,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_tigre",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_da_lua_partida",
@@ -2846,7 +3174,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_das_brasas_do_sul",
@@ -2856,7 +3186,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_da_montanha_escarlate",
@@ -2866,7 +3198,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_do_pico_supremo",
@@ -2876,7 +3210,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_do_sol_de_bronze",
@@ -2886,7 +3222,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_das_nove_montanhas",
@@ -2896,7 +3234,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_da_chama_celeste",
@@ -2906,7 +3246,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_do_ceu_sem_limites",
@@ -2916,7 +3258,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_do_silencio_eterno",
@@ -2926,7 +3270,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_botas_cultivo"
     },
     {
       "id": "v3_botas_botas_de_couro_do_recruta",
@@ -2936,7 +3282,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_botas_couro"
     },
     {
       "id": "v3_botas_botas_de_patrulha",
@@ -2946,7 +3294,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_botas_patrulha"
     },
     {
       "id": "v3_botas_botas_de_campo_do_batedor",
@@ -2956,7 +3306,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_botas_patrulha"
     },
     {
       "id": "v3_botas_botas_do_escudeiro",
@@ -2966,7 +3318,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_botas_guerra"
     },
     {
       "id": "v3_botas_botas_do_ferreiro_errante",
@@ -2976,7 +3330,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_botas_guerra"
     },
     {
       "id": "v3_botas_botas_de_la_revestida",
@@ -2986,7 +3342,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_botas_la"
     },
     {
       "id": "v3_botas_botas_de_couro_curtido",
@@ -2996,7 +3354,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_botas_couro"
     },
     {
       "id": "v3_botas_botas_da_companhia_cinzenta",
@@ -3006,7 +3366,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_botas_guerra"
     },
     {
       "id": "v3_botas_botas_de_malha_do_mercenario",
@@ -3016,7 +3378,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_botas_malha"
     },
     {
       "id": "v3_botas_botas_reforcadas_do_bastiao",
@@ -3026,7 +3390,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_botas_placas"
     },
     {
       "id": "v3_botas_botas_do_vale_de_ferro",
@@ -3036,7 +3402,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_botas_guerra"
     },
     {
       "id": "v3_botas_botas_com_placas_de_cerco",
@@ -3046,7 +3414,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_botas_placas"
     },
     {
       "id": "v3_botas_botas_da_vigilia",
@@ -3056,7 +3426,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_do_cavaleiro_errante",
@@ -3066,7 +3438,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_do_leao_de_prata",
@@ -3076,7 +3450,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_da_guarda_rubra",
@@ -3086,7 +3462,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_runicas_do_explorador",
@@ -3096,7 +3474,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_do_bastiao_negro",
@@ -3106,7 +3486,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_botas_guerra"
     },
     {
       "id": "v3_botas_botas_do_eclipse",
@@ -3116,7 +3498,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_da_forja_estelar",
@@ -3126,7 +3510,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_do_guardiao_de_prata",
@@ -3136,7 +3522,9 @@
       "origin": "new",
       "rarity": "lendario",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_da_coroa_de_aco",
@@ -3146,7 +3534,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_da_ultima_vigilia",
@@ -3156,7 +3546,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_botas_elite"
     },
     {
       "id": "v3_botas_botas_de_couro_cru",
@@ -3166,7 +3558,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_botas_couro"
     },
     {
       "id": "v3_botas_botas_do_viajante_livre",
@@ -3176,7 +3570,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_botas_viagem"
     },
     {
       "id": "v3_botas_botas_do_peregrino",
@@ -3186,7 +3582,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_botas_viagem"
     },
     {
       "id": "v3_botas_botas_da_estrada_antiga",
@@ -3196,7 +3594,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_botas_viagem"
     },
     {
       "id": "arma_bastao_treino",
@@ -3229,7 +3629,9 @@
         "powerScore": 2,
         "setId": "viajante",
         "acquisition": "starter"
-      }
+      },
+      "setId": "viajante",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_faca_incursao_f",
@@ -3262,7 +3664,9 @@
         "powerScore": 8,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_espada_ferro_jin",
@@ -3295,7 +3699,9 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_adaga_mercador",
@@ -3328,7 +3734,9 @@
         "powerScore": 12,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_arma_adaga"
     },
     {
       "id": "arma_lanca_1_classe",
@@ -3361,7 +3769,9 @@
         "powerScore": 18,
         "setId": "seita_rei_fogo",
         "acquisition": "reward"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_arma_lanca"
     },
     {
       "id": "arma_katana_rank_c",
@@ -3394,7 +3804,9 @@
         "powerScore": 24,
         "setId": "associacao_cacadores",
         "acquisition": "reward"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_cajado_abissal",
@@ -3427,7 +3839,9 @@
         "powerScore": 28,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_arma_cajado"
     },
     {
       "id": "arma_espada_carmesim",
@@ -3460,7 +3874,9 @@
         "powerScore": 28,
         "setId": "presa_carmesim",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "presa_carmesim",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_espada_qi_pico",
@@ -3493,7 +3909,9 @@
         "powerScore": 24,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_espada_rank_a_taekyung",
@@ -3526,7 +3944,9 @@
         "powerScore": 34,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_lanca_rei_fogo",
@@ -3559,7 +3979,9 @@
         "powerScore": 34,
         "setId": "seita_rei_fogo",
         "acquisition": "reward"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_arma_lanca"
     },
     {
       "id": "arma_presas_monarca",
@@ -3592,7 +4014,9 @@
         "powerScore": 38,
         "setId": "monarca_eternidade",
         "acquisition": "reward"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_arma_duplas"
     },
     {
       "id": "arma_espada_invisivel",
@@ -3625,7 +4049,9 @@
         "powerScore": 44,
         "setId": "espada_invisivel",
         "acquisition": "reward"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_v2_adaga_de_patrulha",
@@ -3658,7 +4084,9 @@
         "powerScore": 8,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores",
+      "familyId": "v3_family_arma_adaga"
     },
     {
       "id": "arma_v2_lamina_do_explorador",
@@ -3691,7 +4119,9 @@
         "powerScore": 12,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_v2_martelo_de_cerco",
@@ -3724,7 +4154,9 @@
         "powerScore": 18,
         "setId": "guarda_aco",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "guarda_aco",
+      "familyId": "v3_family_arma_martelo"
     },
     {
       "id": "arma_v2_cajado_de_circuitos",
@@ -3757,7 +4189,9 @@
         "powerScore": 24,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_arma_cajado"
     },
     {
       "id": "arma_v2_sabre_eclipse",
@@ -3790,7 +4224,9 @@
         "powerScore": 28,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_arma_sabre"
     },
     {
       "id": "arma_v2_espada_de_prisma",
@@ -3823,7 +4259,9 @@
         "powerScore": 34,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_v2_laminas_gemeas_de_ambar",
@@ -3856,7 +4294,9 @@
         "powerScore": 38,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade",
+      "familyId": "v3_family_arma_duplas"
     },
     {
       "id": "arma_v2_bastao_das_folhas",
@@ -3889,7 +4329,9 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin",
+      "familyId": "v3_family_arma_bastao"
     },
     {
       "id": "arma_v2_lanca_de_cobre_solar",
@@ -3922,7 +4364,9 @@
         "powerScore": 12,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo",
+      "familyId": "v3_family_arma_lanca"
     },
     {
       "id": "arma_v2_leque_de_seda_dourada",
@@ -3955,7 +4399,9 @@
         "powerScore": 18,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador",
+      "familyId": "v3_family_arma_leque"
     },
     {
       "id": "arma_v2_sabre_da_garca_rubra",
@@ -3988,7 +4434,9 @@
         "powerScore": 24,
         "setId": "presa_carmesim",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "presa_carmesim",
+      "familyId": "v3_family_arma_sabre"
     },
     {
       "id": "arma_v2_espada_do_ceu_de_jade",
@@ -4021,7 +4469,9 @@
         "powerScore": 34,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "arma_v2_lamina_de_jade_imortal",
@@ -4054,7 +4504,9 @@
         "powerScore": 44,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_espada_de_madeira_do_patio",
@@ -4064,7 +4516,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_bastao_de_bambu_verde",
@@ -4074,7 +4528,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_nuvem",
+      "familyId": "v3_family_arma_bastao"
     },
     {
       "id": "v3_arma_sabre_do_discipulo_errante",
@@ -4084,7 +4540,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_errante",
+      "familyId": "v3_family_arma_sabre"
     },
     {
       "id": "v3_arma_leque_de_ferro_da_nevoa",
@@ -4094,7 +4552,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lotus",
+      "familyId": "v3_family_arma_leque"
     },
     {
       "id": "v3_arma_lanca_do_pinheiro",
@@ -4104,7 +4564,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_pinheiro",
+      "familyId": "v3_family_arma_lanca"
     },
     {
       "id": "v3_arma_espada_do_tigre_de_jade",
@@ -4114,7 +4576,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_tigre",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_sabre_da_lua_partida",
@@ -4124,7 +4588,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_lua",
+      "familyId": "v3_family_arma_sabre"
     },
     {
       "id": "v3_arma_lanca_das_nove_montanhas",
@@ -4134,7 +4600,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_montanha",
+      "familyId": "v3_family_arma_lanca"
     },
     {
       "id": "v3_arma_espada_da_chama_celeste",
@@ -4144,7 +4612,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_chama",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_sabre_do_silencio_eterno",
@@ -4154,7 +4624,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_murim_bambu",
+      "familyId": "v3_family_arma_sabre"
     },
     {
       "id": "v3_arma_espada_curta_do_recruta",
@@ -4164,7 +4636,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_recruta",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_machado_do_lenhador_errante",
@@ -4174,7 +4648,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_batedor",
+      "familyId": "v3_family_arma_machado"
     },
     {
       "id": "v3_arma_maca_de_ferro_do_escudeiro",
@@ -4184,7 +4660,9 @@
       "origin": "new",
       "rarity": "comum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_escudeiro",
+      "familyId": "v3_family_arma_maca"
     },
     {
       "id": "v3_arma_espada_longa_do_mercenario",
@@ -4194,7 +4672,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_lanca_do_bastiao",
@@ -4204,7 +4684,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_bastiao",
+      "familyId": "v3_family_arma_lanca"
     },
     {
       "id": "v3_arma_machado_da_companhia_cinzenta",
@@ -4214,7 +4696,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_companhia",
+      "familyId": "v3_family_arma_machado"
     },
     {
       "id": "v3_arma_martelo_da_vigilia",
@@ -4224,7 +4708,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_arma_martelo"
     },
     {
       "id": "v3_arma_espada_do_leao_de_prata",
@@ -4234,7 +4720,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_leao",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_lamina_da_guarda_rubra",
@@ -4244,7 +4732,9 @@
       "origin": "new",
       "rarity": "raro",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_guarda",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_montante_da_forja_estelar",
@@ -4254,7 +4744,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_eclipse",
+      "familyId": "v3_family_arma_montante"
     },
     {
       "id": "v3_arma_espada_da_ultima_vigilia",
@@ -4264,7 +4756,9 @@
       "origin": "new",
       "rarity": "epico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_cacador_vigilia",
+      "familyId": "v3_family_arma_espada"
     },
     {
       "id": "v3_arma_bastao_do_viajante_livre",
@@ -4274,7 +4768,9 @@
       "origin": "new",
       "rarity": "incomum",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_viajante_livre",
+      "familyId": "v3_family_arma_bastao"
     },
     {
       "id": "v3_arma_adaga_do_peregrino",
@@ -4284,7 +4780,9 @@
       "origin": "new",
       "rarity": "mitico",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_arma_adaga"
     },
     {
       "id": "v3_arma_espada_da_estrada_antiga",
@@ -4294,7 +4792,9 @@
       "origin": "new",
       "rarity": "divino",
       "balanceStatus": "pending",
-      "modelStatus": "pending"
+      "modelStatus": "pending",
+      "setId": "v3_set_universal_peregrino",
+      "familyId": "v3_family_arma_espada"
     }
   ],
   "cosmetics": [
@@ -4327,7 +4827,8 @@
         "powerScore": 8,
         "setId": "viajante",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "viajante"
     },
     {
       "id": "capa_manto_taiyuan",
@@ -4358,7 +4859,8 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin"
     },
     {
       "id": "capa_sobretudo_cacador",
@@ -4389,7 +4891,8 @@
         "powerScore": 12,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores"
     },
     {
       "id": "capa_sabio_astral",
@@ -4420,7 +4923,8 @@
         "powerScore": 18,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal"
     },
     {
       "id": "capa_estandarte_rank_d",
@@ -4451,7 +4955,8 @@
         "powerScore": 18,
         "setId": "associacao_cacadores",
         "acquisition": "reward"
-      }
+      },
+      "setId": "associacao_cacadores"
     },
     {
       "id": "capa_flama_iniciante",
@@ -4482,7 +4987,8 @@
         "powerScore": 18,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo"
     },
     {
       "id": "capa_mercador_sombrio",
@@ -4513,7 +5019,8 @@
         "powerScore": 28,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador"
     },
     {
       "id": "capa_asa_carmesim",
@@ -4544,7 +5051,8 @@
         "powerScore": 28,
         "setId": "presa_carmesim",
         "acquisition": "reward"
-      }
+      },
+      "setId": "presa_carmesim"
     },
     {
       "id": "capa_elite_rank_b",
@@ -4575,7 +5083,8 @@
         "powerScore": 28,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores"
     },
     {
       "id": "capa_chama_sul",
@@ -4606,7 +5115,8 @@
         "powerScore": 24,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo"
     },
     {
       "id": "capa_monarca",
@@ -4637,7 +5147,8 @@
         "powerScore": 34,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade"
     },
     {
       "id": "capa_asas_chama_eterna",
@@ -4668,7 +5179,8 @@
         "powerScore": 34,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo"
     },
     {
       "id": "capa_veu_espada_invisivel",
@@ -4699,7 +5211,8 @@
         "powerScore": 44,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel"
     },
     {
       "id": "capa_v2_manto_de_patrulha",
@@ -4730,7 +5243,8 @@
         "powerScore": 8,
         "setId": "associacao_cacadores",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "associacao_cacadores"
     },
     {
       "id": "capa_v2_sobretudo_do_explorador",
@@ -4761,7 +5275,8 @@
         "powerScore": 12,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador"
     },
     {
       "id": "capa_v2_estandarte_de_cerco",
@@ -4792,7 +5307,8 @@
         "powerScore": 18,
         "setId": "guarda_aco",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "guarda_aco"
     },
     {
       "id": "capa_v2_veu_de_circuitos",
@@ -4823,7 +5339,8 @@
         "powerScore": 24,
         "setId": "sabio_abissal",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "sabio_abissal"
     },
     {
       "id": "capa_v2_manto_eclipse_de_campo",
@@ -4854,7 +5371,8 @@
         "powerScore": 28,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade"
     },
     {
       "id": "capa_v2_capa_de_ambar_negro",
@@ -4885,7 +5403,8 @@
         "powerScore": 38,
         "setId": "monarca_eternidade",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "monarca_eternidade"
     },
     {
       "id": "capa_v2_manto_das_folhas",
@@ -4916,7 +5435,8 @@
         "powerScore": 8,
         "setId": "familia_jin",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "familia_jin"
     },
     {
       "id": "capa_v2_faixa_de_seda_solar",
@@ -4947,7 +5467,8 @@
         "powerScore": 12,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo"
     },
     {
       "id": "capa_v2_veu_do_mercado_celeste",
@@ -4978,7 +5499,8 @@
         "powerScore": 18,
         "setId": "manto_mercador",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "manto_mercador"
     },
     {
       "id": "capa_v2_asas_da_garca_rubra",
@@ -5009,7 +5531,8 @@
         "powerScore": 24,
         "setId": "presa_carmesim",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "presa_carmesim"
     },
     {
       "id": "capa_v2_capa_do_ceu_de_jade",
@@ -5040,7 +5563,8 @@
         "powerScore": 28,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel"
     },
     {
       "id": "capa_v2_asas_do_sol_de_bronze",
@@ -5071,7 +5595,8 @@
         "powerScore": 34,
         "setId": "seita_rei_fogo",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "seita_rei_fogo"
     },
     {
       "id": "capa_v2_veu_de_jade_imortal",
@@ -5102,7 +5627,8 @@
         "powerScore": 44,
         "setId": "espada_invisivel",
         "acquisition": "purchase"
-      }
+      },
+      "setId": "espada_invisivel"
     }
   ],
   "proposedRarityPromotions": [
@@ -5135,6 +5661,840 @@
       "id": "arma_presas_monarca",
       "from": "lendario",
       "to": "mitico"
+    }
+  ],
+  "sets": [
+    {
+      "id": "viajante",
+      "name": "Conjunto Viajante",
+      "origin": "legacy",
+      "legacy": {
+        "id": "viajante",
+        "name": "Conjunto Viajante",
+        "themeColorHex": "#fbbf24",
+        "description": "Especialização: ganho de XP.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        }
+      }
+    },
+    {
+      "id": "guarda_aco",
+      "name": "Conjunto Guarda de Aço",
+      "origin": "legacy",
+      "legacy": {
+        "id": "guarda_aco",
+        "name": "Conjunto Guarda de Aço",
+        "themeColorHex": "#a5b4fc",
+        "description": "Especialização: dano contra chefes.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        }
+      }
+    },
+    {
+      "id": "presa_carmesim",
+      "name": "Conjunto Presa Rubra",
+      "origin": "legacy",
+      "legacy": {
+        "id": "presa_carmesim",
+        "name": "Conjunto Presa Rubra",
+        "themeColorHex": "#ef4444",
+        "description": "Especialização: dano contra chefes.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        }
+      }
+    },
+    {
+      "id": "manto_mercador",
+      "name": "Conjunto Rota Âmbar",
+      "origin": "legacy",
+      "legacy": {
+        "id": "manto_mercador",
+        "name": "Conjunto Rota Âmbar",
+        "themeColorHex": "#eab308",
+        "description": "Especialização: ganho de moedas.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        }
+      }
+    },
+    {
+      "id": "sabio_abissal",
+      "name": "Conjunto Arquivo Astral",
+      "origin": "legacy",
+      "legacy": {
+        "id": "sabio_abissal",
+        "name": "Conjunto Arquivo Astral",
+        "themeColorHex": "#38bdf8",
+        "description": "Especialização: ganho de XP.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        }
+      }
+    },
+    {
+      "id": "monarca_eternidade",
+      "name": "Conjunto Sentinela do Eclipse",
+      "origin": "legacy",
+      "legacy": {
+        "id": "monarca_eternidade",
+        "name": "Conjunto Sentinela do Eclipse",
+        "themeColorHex": "#f97316",
+        "description": "Especialização: ganho de moedas.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        }
+      }
+    },
+    {
+      "id": "familia_jin",
+      "name": "Conjunto Pátio de Jade",
+      "origin": "legacy",
+      "legacy": {
+        "id": "familia_jin",
+        "name": "Conjunto Pátio de Jade",
+        "themeColorHex": "#64748b",
+        "description": "Especialização: ganho de XP.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        }
+      }
+    },
+    {
+      "id": "seita_rei_fogo",
+      "name": "Conjunto Forja Solar",
+      "origin": "legacy",
+      "legacy": {
+        "id": "seita_rei_fogo",
+        "name": "Conjunto Forja Solar",
+        "themeColorHex": "#f97316",
+        "description": "Especialização: dano contra chefes.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        }
+      }
+    },
+    {
+      "id": "associacao_cacadores",
+      "name": "Conjunto Vanguarda",
+      "origin": "legacy",
+      "legacy": {
+        "id": "associacao_cacadores",
+        "name": "Conjunto Vanguarda",
+        "themeColorHex": "#3b82f6",
+        "description": "Especialização: ganho de moedas.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        }
+      }
+    },
+    {
+      "id": "espada_invisivel",
+      "name": "Conjunto Horizonte de Jade",
+      "origin": "legacy",
+      "legacy": {
+        "id": "espada_invisivel",
+        "name": "Conjunto Horizonte de Jade",
+        "themeColorHex": "#06b6d4",
+        "description": "Especialização: ganho de XP.",
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        }
+      }
+    },
+    {
+      "id": "v3_set_murim_bambu",
+      "name": "Conjunto Pátio de Bambu",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#537b4b",
+      "specialty": "xp",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_errante",
+      "name": "Conjunto Discípulo Errante",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#8b7358",
+      "specialty": "coins",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_nuvem",
+      "name": "Conjunto Nuvem Branca",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#d5dce5",
+      "specialty": "xp",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_pinheiro",
+      "name": "Conjunto Guarda do Pinheiro",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#286456",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_lotus",
+      "name": "Conjunto Lótus de Ferro",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#596174",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_tigre",
+      "name": "Conjunto Tigre de Jade",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#168c79",
+      "specialty": "xp",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_lua",
+      "name": "Conjunto Lua Partida",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#9a6879",
+      "specialty": "coins",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_montanha",
+      "name": "Conjunto Nove Montanhas",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#765b9a",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_murim_chama",
+      "name": "Conjunto Chama Celeste",
+      "track": "murim",
+      "origin": "new",
+      "themeColorHex": "#d26936",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_recruta",
+      "name": "Conjunto Recruta da Estrada",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#737b87",
+      "specialty": "xp",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_batedor",
+      "name": "Conjunto Batedor do Vale",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#6f805a",
+      "specialty": "coins",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_escudeiro",
+      "name": "Conjunto Escudeiro de Ferro",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#777e87",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_companhia",
+      "name": "Conjunto Companhia Cinzenta",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#76604d",
+      "specialty": "coins",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_bastiao",
+      "name": "Conjunto Bastião de Aço",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#52647a",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_vigilia",
+      "name": "Conjunto Vigília de Prata",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#a4b1c2",
+      "specialty": "xp",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_leao",
+      "name": "Conjunto Leão de Prata",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#b9ab83",
+      "specialty": "coins",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_guarda",
+      "name": "Conjunto Guarda Rubra",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#963d43",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_cacador_eclipse",
+      "name": "Conjunto Forja do Eclipse",
+      "track": "cacador",
+      "origin": "new",
+      "themeColorHex": "#414563",
+      "specialty": "boss",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_universal_viajante_livre",
+      "name": "Conjunto Viajante Livre",
+      "track": "universal",
+      "origin": "new",
+      "themeColorHex": "#927956",
+      "specialty": "xp",
+      "bonusStatus": "pending"
+    },
+    {
+      "id": "v3_set_universal_peregrino",
+      "name": "Conjunto Peregrino da Estrada",
+      "track": "universal",
+      "origin": "new",
+      "themeColorHex": "#a88c62",
+      "specialty": "coins",
+      "bonusStatus": "pending"
+    }
+  ],
+  "families": [
+    {
+      "id": "v3_family_elmo_faixa",
+      "slot": "elmo",
+      "name": "Faixas e bandanas",
+      "pattern": "faixa|bandana",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_chapeu",
+      "slot": "elmo",
+      "name": "Chapéus marciais",
+      "pattern": "chapéu",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_capuz",
+      "slot": "elmo",
+      "name": "Capuzes de tecido",
+      "pattern": "capuz|touca",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_mascara",
+      "slot": "elmo",
+      "name": "Máscaras e proteção facial",
+      "pattern": "máscara",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_tiara",
+      "slot": "elmo",
+      "name": "Tiaras e diademas",
+      "pattern": "tiara|diadema",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_coroa",
+      "slot": "elmo",
+      "name": "Coroas e auréolas",
+      "pattern": "coroa|auréola",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_visor",
+      "slot": "elmo",
+      "name": "Visores e lentes",
+      "pattern": "visor|lente|monóculo",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_nasal",
+      "slot": "elmo",
+      "name": "Elmos nasais",
+      "pattern": "nasal",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_aberto",
+      "slot": "elmo",
+      "name": "Elmos abertos",
+      "pattern": "aberto|barbuta",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_cerco",
+      "slot": "elmo",
+      "name": "Elmos de cerco",
+      "pattern": "cerco",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_chifrudo",
+      "slot": "elmo",
+      "name": "Elmos chifrudos",
+      "pattern": "chifrudo",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_elmo_elmo",
+      "slot": "elmo",
+      "name": "Elmos fechados",
+      "pattern": "elmo|capacete",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_dobok",
+      "slot": "peitoral",
+      "name": "Dobok e uniformes marciais",
+      "pattern": "dobok",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_tunica",
+      "slot": "peitoral",
+      "name": "Túnicas de tecido",
+      "pattern": "túnica",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_robe",
+      "slot": "peitoral",
+      "name": "Vestes de cultivo",
+      "pattern": "veste|traje",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_manto",
+      "slot": "peitoral",
+      "name": "Mantos superiores",
+      "pattern": "manto|casaco",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_gambeson",
+      "slot": "peitoral",
+      "name": "Gambesons acolchoados",
+      "pattern": "gambeson",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_couro",
+      "slot": "peitoral",
+      "name": "Peitorais de couro",
+      "pattern": "couro",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_colete",
+      "slot": "peitoral",
+      "name": "Coletes reforçados",
+      "pattern": "colete",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_malha",
+      "slot": "peitoral",
+      "name": "Cotas de malha",
+      "pattern": "malha",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_brigandina",
+      "slot": "peitoral",
+      "name": "Brigandinas",
+      "pattern": "brigandina",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_laminado",
+      "slot": "peitoral",
+      "name": "Placas laminares",
+      "pattern": "laminado",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_couraca",
+      "slot": "peitoral",
+      "name": "Couraças metálicas",
+      "pattern": "couraça",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_peitoral_placa",
+      "slot": "peitoral",
+      "name": "Peitorais de placa",
+      "pattern": "peitoral|armadura|placa|exotraje",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_linho",
+      "slot": "calca",
+      "name": "Calças leves de linho",
+      "pattern": "linho|noviço",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_algodao",
+      "slot": "calca",
+      "name": "Calças de algodão",
+      "pattern": "algodão|monge",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_la",
+      "slot": "calca",
+      "name": "Calças de lã",
+      "pattern": "lã",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_couro",
+      "slot": "calca",
+      "name": "Calças de couro",
+      "pattern": "couro",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_acolchoada",
+      "slot": "calca",
+      "name": "Calças acolchoadas",
+      "pattern": "acolchoada",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_malha",
+      "slot": "calca",
+      "name": "Calças de malha",
+      "pattern": "malha",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_laminada",
+      "slot": "calca",
+      "name": "Calças com lâminas",
+      "pattern": "laminada",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_placas",
+      "slot": "calca",
+      "name": "Calças com placas",
+      "pattern": "placas|reforçada",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_marcial",
+      "slot": "calca",
+      "name": "Calças de seita",
+      "pattern": "bambu|jin|nuvem|seda|discípulo",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_patrulha",
+      "slot": "calca",
+      "name": "Calças de patrulha",
+      "pattern": "patrulheiro|batedor|escudeiro",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_cultivo",
+      "slot": "calca",
+      "name": "Calças de cultivo",
+      "pattern": "jade|pico|chama|sol|silêncio|céu|montanha",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_calca_elite",
+      "slot": "calca",
+      "name": "Calças de elite",
+      "pattern": "vigília|eclipse|guarda|cavaleiro|leão|bastião|forja|coroa",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_linho",
+      "slot": "botas",
+      "name": "Sapatos de linho",
+      "pattern": "linho|noviço",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_palha",
+      "slot": "botas",
+      "name": "Sandálias e sapatos de palha",
+      "pattern": "palha",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_couro",
+      "slot": "botas",
+      "name": "Botas de couro",
+      "pattern": "couro",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_la",
+      "slot": "botas",
+      "name": "Botas revestidas de lã",
+      "pattern": "lã",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_patrulha",
+      "slot": "botas",
+      "name": "Botas de patrulha",
+      "pattern": "patrulha|batedor",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_malha",
+      "slot": "botas",
+      "name": "Botas com malha",
+      "pattern": "malha",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_placas",
+      "slot": "botas",
+      "name": "Botas com placas",
+      "pattern": "placas|reforçadas",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_marcial",
+      "slot": "botas",
+      "name": "Botas marciais",
+      "pattern": "bambu|jin|discípulo|nuvem|seda",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_viagem",
+      "slot": "botas",
+      "name": "Botas de viagem",
+      "pattern": "viajante|peregrino|estrada",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_guerra",
+      "slot": "botas",
+      "name": "Botas de guerra",
+      "pattern": "escudeiro|ferreiro|companhia|ferro|bastião",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_cultivo",
+      "slot": "botas",
+      "name": "Botas de cultivo",
+      "pattern": "jade|pico|chama|sol|silêncio|céu|montanha",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_botas_elite",
+      "slot": "botas",
+      "name": "Botas de elite",
+      "pattern": "vigília|eclipse|guarda|cavaleiro|leão|forja|coroa",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_espada",
+      "slot": "arma",
+      "name": "Espadas retas",
+      "pattern": "espada|lâmina",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_sabre",
+      "slot": "arma",
+      "name": "Sabres curvos",
+      "pattern": "sabre",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_adaga",
+      "slot": "arma",
+      "name": "Adagas",
+      "pattern": "adaga|faca",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_lanca",
+      "slot": "arma",
+      "name": "Lanças",
+      "pattern": "lança",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_bastao",
+      "slot": "arma",
+      "name": "Bastões marciais",
+      "pattern": "bastão",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_cajado",
+      "slot": "arma",
+      "name": "Cajados",
+      "pattern": "cajado",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_leque",
+      "slot": "arma",
+      "name": "Leques marciais",
+      "pattern": "leque",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_machado",
+      "slot": "arma",
+      "name": "Machados",
+      "pattern": "machado",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_martelo",
+      "slot": "arma",
+      "name": "Martelos",
+      "pattern": "martelo",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_maca",
+      "slot": "arma",
+      "name": "Maças",
+      "pattern": "maça",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_montante",
+      "slot": "arma",
+      "name": "Montantes",
+      "pattern": "montante",
+      "modelStatus": "pending"
+    },
+    {
+      "id": "v3_family_arma_duplas",
+      "slot": "arma",
+      "name": "Lâminas duplas",
+      "pattern": "gêmeas|presas",
+      "modelStatus": "pending"
     }
   ]
 }

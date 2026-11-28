@@ -46,3 +46,6 @@ Status: plano aprovado e mapeamento preparatório, sem alteração do catálogo 
 
 ## Catálogo experimental gerado
 `arsenal-v3-catalog.json`: 250 principais (78 antigos e 172 novos) e 26 cosméticos legados. Nomes originais preservados; novos nomes exclusivos por ID. Seis promoções de raridade propostas, sem aplicar mudança aos atributos, preços ou raridades do catálogo ativo. Novos itens têm balanceamento e modelo pendentes; não são compráveis. Validação independente em `validate_arsenal.py` e workflow `arsenal-v3-ci.yml`. A validação desta etapa é estrutural, não econômica. Nenhuma alteração em produção.
+
+## Conjuntos e famílias — classificação experimental
+30 conjuntos: dez legados preservados integralmente, nove novos Murim, nove novos Caçador e dois universais. Cada novo conjunto tem pelo menos uma opção em todos os cinco slots. Os antigos mantêm seus membros e bônus, inclusive capas; não recebem bônus novos automaticamente. Sessenta famílias visuais planejadas (12 por categoria); classificação de cada item principal por família; famílias sem itens compatíveis ficam reservadas para revisão visual, sem forçar uma silhueta incorreta. Bônus novos, geometria e aprovação artística continuam pendentes. A classificação inicial usa nomes e trilhas e deve ser revisada antes da implementação. CI estrutural anterior aprovada: 46184550180.
