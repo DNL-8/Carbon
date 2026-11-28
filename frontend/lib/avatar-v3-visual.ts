@@ -77,7 +77,8 @@ export const FAMILY_KEYS = {
     "duplas"
   ]
 } as const
-const palettes = {murim:'#795349',cacador:'#4c6179',universal:'#77694c'}
+const palettes = {murim:'#74352f',cacador:'#304864',universal:'#554534'}
+const trimPalettes={murim:'#c09954',cacador:'#8e9dae',universal:'#ab9668'}
 const rarity = {comum:'#adb5bd',incomum:'#4f9a69',raro:'#548ed8',epico:'#a674d2',lendario:'#d5ae55',mitico:'#c15b64',divino:'#7bd1cf'}
 const heavy = new Set(['malha','brigandina','laminado','couraca','placa','laminada','placas','elite','guerra'])
 export function familyOf(item: ArsenalV3Item) {
@@ -88,7 +89,15 @@ export function familyOf(item: ArsenalV3Item) {
   return key
 }
 const hash=(id:string)=>[...id].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,17)
-const baseColor=(item:ArsenalV3Item)=>new THREE.Color(palettes[item.track]).lerp(new THREE.Color(rarity[item.rarity]),.28+(hash(item.id)%5)*.035)
+export function equipmentColor(item:ArsenalV3Item,surface:SurfaceKind|null,trim=false){
+  // Acquisition track controls the accent, regardless of the avatar wearing it.
+  // Common gear does not get desaturated by its UI rarity swatch.
+  const color=new THREE.Color(trim?trimPalettes[item.track]:palettes[item.track])
+  if(surface==='leather'||surface==='wood')color.multiplyScalar(.55)
+  if(surface==='metal'&&!trim)color.lerp(new THREE.Color('#818994'),.65)
+  if(item.rarity!=='comum')color.lerp(new THREE.Color(rarity[item.rarity]),trim?.45:.12)
+  return color.multiplyScalar(.90+(hash(item.id)%5)*.04)
+}
 export function triangles(mesh:THREE.Mesh) {
   return (mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3
 }
@@ -113,10 +122,9 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
     object.geometry=ready
   }
   const material=(item:ArsenalV3Item,metal=false,trim=false)=>{
-    const m=new THREE.MeshStandardMaterial({color:trim?rarity[item.rarity]:baseColor(item),metalness:metal?.65:.06,roughness:metal?.36:.82})
     const family=familyOf(item)
     const kind:SurfaceKind=!trim&&['bastao','cajado'].includes(family)?'wood':metal?'metal':['couro','capuz'].includes(family)||item.slot==='botas'?'leather':'fabric'
-    if(kind==='wood'){m.metalness=0;m.roughness=.78}
+    const m=new THREE.MeshStandardMaterial({color:equipmentColor(item,kind,trim),metalness:kind==='metal'?.65:0,roughness:kind==='metal'?.36:.82})
     surfaces.apply(m,kind)
     materials.add(m);return m
   }
@@ -151,10 +159,13 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
         const kind=surfaceKind(name,m)
         if(!kind&&!item)return m
         const clone=m.clone()
-        if(item)clone.color.lerp(baseColor(item),.65)
         const hood=name.startsWith('Helm_')&&families.elmo==='capuz'
         if(hood){clone.metalness=0;clone.roughness=.95}
         const surface=hood?'leather':kind
+        if(item){
+          const trim=/trim|clasp|stud|rivet|rim|edge|cuff|belt|hem/i.test(name+' '+m.name)
+          clone.color.lerp(equipmentColor(item,surface,trim),trim?.42:.32)
+        }
         if(surface){surfaces.apply(clone,surface);ensureUV(object)}
         materials.add(clone);return clone
       }

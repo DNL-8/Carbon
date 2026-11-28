@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import * as THREE from 'three'
 import { login, origin } from './google-login'
-import { assembleV3, familyOf, triangles } from '../lib/avatar-v3-visual'
+import { assembleV3, equipmentColor, familyOf, triangles } from '../lib/avatar-v3-visual'
 import { maskCoveredSkin } from '../lib/avatar-v3-skin-mask'
 import { applyAvatarMotion } from '../lib/avatar-v3-pose'
 import { QUALITY_BUDGETS, QUALITY_ORDER } from '../lib/avatar-v3-quality'
@@ -42,6 +42,12 @@ test('catálogo completo: montagem cruzada e orçamento conservador de todos os 
   expect(response.ok()).toBeTruthy()
   const data:ArsenalV3Data=await response.json()
   expect(data.items).toHaveLength(276)
+  const murim=data.items.find(x=>x.track==='murim'&&x.rarity==='comum')!
+  const hunter=data.items.find(x=>x.track==='cacador'&&x.rarity==='comum')!
+  expect(equipmentColor(murim,'fabric').r).toBeGreaterThan(equipmentColor(murim,'fabric').b)
+  expect(equipmentColor(hunter,'fabric').b).toBeGreaterThan(equipmentColor(hunter,'fabric').r)
+  expect(equipmentColor(murim,'leather').r).toBeLessThan(equipmentColor(murim,'fabric').r)
+  expect(equipmentColor(murim,'metal',true).r).toBeGreaterThan(equipmentColor(murim,'fabric').r)
   const manifestResponse=await page.request.get('/assets/avatar-v3/manifest.json')
   expect(manifestResponse.ok()).toBeTruthy()
   const manifest=await manifestResponse.json()

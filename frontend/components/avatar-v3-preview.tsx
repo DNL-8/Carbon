@@ -108,9 +108,10 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
         <Canvas frameloop="demand" dpr={1} camera={{position:[0,1.0,3.5],fov:34,near:.01,far:30}}
           onCreated={({camera})=>camera.lookAt(0,.93,0)} fallback={<Typography>WebGL indisponível.</Typography>}>
           <color attach="background" args={['#15171d']}/>
-          <hemisphereLight args={['#ffffff','#40372d',2]}/>
-          <directionalLight position={[3,4,4]} color="#ffe7ca" intensity={3}/>
-          <directionalLight position={[-3,2,-3]} color="#99baff" intensity={2}/>
+          <hemisphereLight args={['#e6edf9','#54483b',1.55]}/>
+          <directionalLight position={[3,4,4]} color="#fff0db" intensity={2.6}/>
+          <directionalLight position={[-3,2,2]} color="#c5d7ee" intensity={.65}/>
+          <directionalLight position={[-3,2,-3]} color="#99baff" intensity={1.65}/>
           <Suspense fallback={null}><Model style={style} selected={selected} angle={angle} pose={pose} motion={motion} energy={energy} quality={quality} adaptive={adaptive} onDowngrade={()=>{setMotion(null);setQuality(nextLowerQuality)}} onMetrics={setMetrics} onFinished={()=>{setPose('guard');setMotion(null)}}/></Suspense>
         </Canvas>
       </Box>
