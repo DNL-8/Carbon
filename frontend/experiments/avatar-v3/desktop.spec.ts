@@ -20,6 +20,11 @@ test('GLB Meshopt desktop: decode, orçamento e vistas',async({page},info)=>{
   expect(metrics.hairParts).toBeGreaterThanOrEqual(20);
   const hunter=process.env.STYLE==='cacador';
   expect(metrics.beardParts).toBe(hunter?7:0);
+  expect(metrics.garmentParts.length).toBeGreaterThanOrEqual(15);
+  expect(metrics.garmentParts).toContain(hunter?'Cloth_Gambeson':'Cloth_RobeTorso');
+  expect(metrics.garmentMaterials).toContain(hunter?'Mercenary navy gambeson':'Murim ink silk');
+  await page.evaluate(()=> (window as any).garmentView());
+  await page.locator('canvas').screenshot({path:info.outputPath('garment.png')});
   const skin=metrics.skinColors.find((s:any)=>s.name===(hunter?'Mercenary dark skin':'Neutral sculpt clay'));
   expect(skin).toBeTruthy();
   const target=hunter?[.220,.105,.060]:[.37,.29,.24];

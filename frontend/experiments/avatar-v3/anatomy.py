@@ -310,6 +310,96 @@ def hair_details(style):
             lock(f'Hair_Tail_{i:02}',[(x,.110,1.811),(x*1.3,.152,1.723),(x*1.6,.163,1.585),(x*1.4,.151,1.447),(x,.178,1.375-i*.009)],[.017,.020,.018,.012,.0016],sheen if i%2==0 else base)
     return parts
 
+def clothing_details(style):
+    """Closed layered garments with geometric folds; static fit prototypes, not cloth simulation."""
+    hunter=style=='cacador'
+    w=1.10 if hunter else .97
+    m=1.12 if hunter else .95
+    parts=[]
+    def material(name,color,roughness,metal=0):
+        mat=bpy.data.materials.new(name);mat.diffuse_color=(*color,1);mat.use_nodes=True
+        bsdf=mat.node_tree.nodes.get('Principled BSDF')
+        bsdf.inputs['Base Color'].default_value=(*color,1)
+        bsdf.inputs['Roughness'].default_value=roughness
+        bsdf.inputs['Metallic'].default_value=metal
+        return mat
+    cloth=material('Mercenary navy gambeson' if hunter else 'Murim ink silk',(.027,.046,.073) if hunter else (.048,.028,.034),.87 if hunter else .65)
+    trim=material('Mercenary worn leather' if hunter else 'Murim bronze embroidery',(.090,.045,.020) if hunter else (.36,.17,.041),.80 if hunter else .51)
+    inner=material('Mercenary charcoal trousers' if hunter else 'Murim wine fabric',(.033,.032,.036) if hunter else (.16,.034,.031),.83)
+    boot=material('Worn boot leather' if hunter else 'Dark martial boots',(.058,.035,.021) if hunter else (.035,.024,.028),.79)
+    metal=material('Aged steel hardware' if hunter else 'Bronze clasp',(.26,.28,.30) if hunter else (.34,.20,.063),.44,.75)
+    def attach(obj,mat):
+        obj.data.materials.append(mat)
+        for f in obj.data.polygons:f.use_smooth=True
+        parts.append(obj);return obj
+    def shell(name,rings,mat,folds=0,amp=.0,n=64):
+        # z, x-centre, y-centre, horizontal radius, depth radius; closed endcaps.
+        verts=[];faces=[]
+        for k,(z,x,y,rx,ry) in enumerate(rings):
+            for i in range(n):
+                theta=2*math.pi*i/n
+                f=1+amp*math.cos(folds*theta+k*.08) if folds else 1
+                verts.append((x+rx*f*math.cos(theta),y+ry*f*math.sin(theta),z))
+        for k in range(len(rings)-1):
+            for i in range(n):
+                j=(i+1)%n
+                faces.append((k*n+i,k*n+j,(k+1)*n+j,(k+1)*n+i))
+        faces.append(tuple(reversed(range(n))))
+        faces.append(tuple(range((len(rings)-1)*n,len(rings)*n)))
+        mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+        bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        bm.to_mesh(mesh);bm.free()
+        obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj)
+        return attach(obj,mat)
+    def solid(name,center,radii,mat):
+        return attach(ellipsoid(name,center,radii,segments=24,rings=16),mat)
+    def seam(name,a,b,rx,ry,mat):
+        obj=muscle(name,a,b,rx,ry,1.08)
+        return attach(obj,mat)
+    # Upper garment and hip coverage. Extra allowance around the body forms.
+    shell('Cloth_Gambeson' if hunter else 'Cloth_RobeTorso',[
+        (.83,0,0,.205*w,.155*m),(.93,0,0,.206*w,.163*m),
+        (1.02,0,0,.184*w,.151*m),(1.12,0,0,.182*w,.148*m),
+        (1.23,0,0,.218*w,.167*m),(1.34,0,.006,.254*w,.182*m),
+        (1.43,0,.006,.255*w,.168*m),(1.49,0,.006,.205*w,.139*m),
+        (1.56,0,.006,.095*m,.096*m)],cloth,folds=14 if hunter else 8,amp=.032 if hunter else .021)
+    shell('Cloth_Belt',[(.99,0,0,.193*w,.164*m),(1.035,0,0,.193*w,.163*m)],trim,folds=0,n=48)
+    solid('Cloth_BeltClasp',(0,-.17*m,1.012),(.033,.013,.025),metal)
+    for s,side in [(-1,'L'),(1,'R')]:
+        # Long sleeves and trousers follow the original A-pose centres.
+        shell('Cloth_Sleeve_'+side,[
+            (.96,s*.465*w,-.012,.044*m,.045*m),(1.00,s*.445*w,-.010,.055*m,.055*m),
+            (1.10,s*.397*w,0,.067*m,.066*m),(1.17,s*.365*w,0,.071*m,.072*m),
+            (1.29,s*.30*w,0,.082*m,.080*m),(1.39,s*.245*w,0,.105*m,.106*m),
+            (1.46,s*.222*w,0,.105*m,.107*m)],cloth,folds=9,amp=.035,n=48)
+        shell('Cloth_Cuff_'+side,[(.96,s*.465*w,-.012,.049*m,.050*m),(1.005,s*.443*w,-.009,.059*m,.060*m)],trim,n=40)
+        shell('Cloth_Trouser_'+side,[
+            (.20,s*.105*w,.01,.063*m,.065*m),(.32,s*.105*w,.013,.093*m,.094*m),
+            (.49,s*.107*w,-.012,.082*m,.089*m),(.59,s*.104*w,-.021,.108*m,.112*m),
+            (.76,s*.101*w,-.006,.115*m,.125*m),(.94,s*.098*w,.016,.128*m,.150*m)],inner,folds=8,amp=.028,n=48)
+        shell('Cloth_BootShaft_'+side,[
+            (.045,s*.105*w,-.052,.071,.128),(.10,s*.105*w,-.029,.071,.102),
+            (.16,s*.105*w,.012,.060,.065),(.25,s*.105*w,.022,.076*m,.092*m),
+            (.34,s*.105*w,.027,.095*m,.104*m)],boot,folds=5,amp=.022,n=48)
+        solid('Cloth_BootToe_'+side,(s*.105*w,-.095,.053),(.067,.108,.049),boot)
+        shell('Cloth_BootCuff_'+side,[(.31,s*.105*w,.027,.098*m,.107*m),(.35,s*.105*w,.027,.099*m,.107*m)],trim,n=40)
+        if hunter:
+            # Raised quilting rows on the front of a padded gambeson.
+            for i in range(4):
+                x=s*(.035+i*.045)*w
+                front=-.181*m*math.sqrt(max(.25,1-(x/(.257*w))**2))
+                seam(f'Cloth_Quilt_{side}_{i}',(x,front,1.30),(x*.90,front*.87,1.075),.006,.008,trim if i==3 else cloth)
+            solid('Cloth_Pouch_'+side,(s*.16*w,-.12*m,.965),(.048,.033,.071),trim)
+            solid('Cloth_PouchStud_'+side,(s*.16*w,-.154*m,.983),(.011,.006,.009),metal)
+        else:
+            # Crossed robe lapels and flowing split outer skirts.
+            seam('Cloth_Lapel_'+side,(s*.083,-.098,1.51),(-s*.120,-.149,1.05),.025,.017,inner)
+            seam('Cloth_LapelTrim_'+side,(s*.075,-.110,1.50),(-s*.112,-.166,1.052),.008,.009,trim)
+            shell('Cloth_RobeSkirt_'+side,[
+                (.49,s*.145*w,.02,.148*w,.138*m),(.62,s*.139*w,.01,.135*w,.145*m),
+                (.78,s*.126*w,.006,.116*w,.151*m),(.98,s*.103*w,0,.102*w,.157*m)],cloth,folds=10,amp=.055,n=48)
+    return parts
+
 def stats(obj):
     obj.data.calc_loop_triangles()
     bm=bmesh.new()
@@ -348,6 +438,11 @@ def render(body, style, folder):
         camera.rotation_euler=(Vector((0,0,.94))-camera.location).to_track_quat('-Z','Y').to_euler()
         scene.render.filepath=str(folder/(style+'-'+label+'.png'))
         bpy.ops.render.render(write_still=True)
+    camera.data.ortho_scale=.90
+    camera.location=(0,-2,1.22)
+    camera.rotation_euler=(Vector((0,0,1.22))-camera.location).to_track_quat('-Z','Y').to_euler()
+    scene.render.filepath=str(folder/(style+'-garment.png'))
+    bpy.ops.render.render(write_still=True)
     camera.data.ortho_scale=.34
     camera.location=(0,-1.5,1.72)
     camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
@@ -386,7 +481,7 @@ for style in STYLES:
     body.hide_set(True)
     activate(desktop)
     dec=desktop.modifiers.new('Desktop geometry budget','DECIMATE')
-    dec.ratio=min(1.0,150000/source['triangles'])
+    dec.ratio=min(1.0,135000/source['triangles'])
     bpy.ops.object.modifier_apply(modifier=dec.name)
     for face in desktop.data.polygons: face.use_smooth=True
     reduced=stats(desktop)
@@ -394,7 +489,8 @@ for style in STYLES:
     assert reduced['non_manifold_edges']==0, reduced
     facial=face_details(style,desktop.data.materials[0])
     hair=hair_details(style)
-    details=facial+hair
+    clothing=clothing_details(style)
+    details=facial+hair+clothing
     detail_stats=[stats(obj) for obj in details]
     assert all(d['non_manifold_edges']==0 for d in detail_stats),detail_stats
     total_triangles=reduced['triangles']+sum(d['triangles'] for d in detail_stats)
@@ -405,8 +501,8 @@ for style in STYLES:
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_materials='EXPORT',export_morph=True)
     assert path.stat().st_size<=20000000, path.stat().st_size
     result={'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
-            'total_triangles':total_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'expressions':['Blink','Focus','Smile'],
-            'stage':'procedural anatomy, face and modular hair prototype; no final artistic approval, rig or textures'}
+            'total_triangles':total_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'clothing_parts':len(clothing),'clothing_triangles':sum(stats(obj)['triangles'] for obj in clothing),'expressions':['Blink','Focus','Smile'],
+            'stage':'procedural anatomy, face, hair and base garments; no final artistic approval, rig or baked textures'}
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print('AVATAR_V3_ANATOMY',json.dumps(result),flush=True)
