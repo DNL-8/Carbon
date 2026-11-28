@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { login } from './google-login'
 import { motionRotations, applyAvatarMotion, applyAvatarPose, MOTION_DURATION } from '../lib/avatar-v3-pose'
 import * as THREE from 'three'
+import { createEnergyAura, ENERGY_COLORS } from '../lib/avatar-v3-energy'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
 import { readFileSync } from 'node:fs'
 
@@ -41,6 +42,28 @@ test('animações determinísticas, ciclos e restauração de ossos',()=>{
   }
 })
 
+test('Qi e Mana têm geometria limitada, cores próprias e partículas finitas',()=>{
+  expect(ENERGY_COLORS.murim).not.toEqual(ENERGY_COLORS.cacador)
+  for(const style of ['murim','cacador'] as const){
+    expect(createEnergyAura(style,'off')).toBeNull()
+    const low=createEnergyAura(style,'low')!
+    const high=createEnergyAura(style,'high')!
+    expect(low.triangles).toBeGreaterThan(0)
+    expect(high.triangles).toBeGreaterThan(low.triangles)
+    expect(high.triangles).toBeLessThanOrEqual(2000)
+    expect(high.particles).toBe(64)
+    for(const motion of ['idle','cultivate','attack'] as const){
+      high.update(1.2,motion)
+      high.group.traverse(object=>{
+        if(object instanceof THREE.Points){
+          expect(Array.from(object.geometry.attributes.position.array).every(Number.isFinite)).toBe(true)
+        }
+      })
+    }
+    low.dispose();high.dispose()
+  }
+})
+
 test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',async({page,request})=>{
   test.skip(process.env.MURIM_TEST_AVATAR_V3!=='true','V3 assets not packaged')
   test.setTimeout(120_000)
@@ -75,6 +98,14 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await expect(page.getByRole('button',{name:'Respiração',exact:true})).toBeDisabled()
   await page.emulateMedia({reducedMotion:'no-preference'})
   await expect(page.getByRole('button',{name:'Respiração',exact:true})).toBeEnabled()
+  await page.getByRole('button',{name:'Aura intensa',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-energy-particles','64')
+  expect(Number(await metric.getAttribute('data-energy-triangles'))).toBeLessThanOrEqual(2000)
+  expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(350000)
+  await expect(page.getByText('Qi dourado',{exact:true})).toBeVisible()
+  await page.screenshot({path:test.info().outputPath('qi-v3.png'),animations:'disabled'})
+  await page.getByRole('button',{name:'Sem aura',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-energy-particles','0')
   const equipment=JSON.parse(await metric.getAttribute('data-equipment')||'{}')
   expect(equipment.elmo).toBe('elmo_couro_novato')
   await page.getByRole('button',{name:'Girar direita'}).click()
@@ -85,6 +116,10 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await page.getByRole('option',{name:'Caçador',exact:true}).click()
   await expect(metric).toHaveAttribute('data-avatar-v3-style','cacador')
   await expect.poll(async()=>Number(await metric.getAttribute('data-triangles')),{timeout:45000}).toBeGreaterThan(200000)
+  expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(350000)
+  await page.getByRole('button',{name:'Aura suave',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-energy-particles','24')
+  await expect(page.getByText('Mana azul',{exact:true})).toBeVisible()
   expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(350000)
   await page.screenshot({path:test.info().outputPath('homologacao-avatar-v3.png'),animations:'disabled'})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
