@@ -19,10 +19,17 @@ test('máscara preserva triângulos expostos e não modifica a malha original',(
   source.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(new Uint16Array(36),4))
   const masked=maskCoveredSkin(source,new THREE.Matrix4(),1)
   expect(masked.removed).toBe(1)
+  expect(masked.regions).toEqual({head:3,leftHand:0,rightHand:3})
   expect(Array.from(masked.geometry.index!.array)).toEqual([0,1,2,6,7,8])
   expect(source.index!.count).toBe(9)
   expect(masked.geometry.getAttribute('skinIndex').count).toBe(9)
-  masked.geometry.dispose();source.dispose()
+  // Simulate quantized local vertices with dequantization via skinning.
+  const compressed=source.clone()
+  compressed.getAttribute('position').setXYZ(0,0,0,0)
+  const restored=maskCoveredSkin(compressed,new THREE.Matrix4(),1,(index,target)=>{target.fromBufferAttribute(source.getAttribute('position'),index)})
+  expect(restored.regions).toEqual(masked.regions)
+  expect(Array.from(restored.geometry.index!.array)).toEqual(Array.from(masked.geometry.index!.array))
+  restored.geometry.dispose();compressed.dispose();masked.geometry.dispose();source.dispose()
 })
 
 test('catálogo completo: montagem cruzada e orçamento conservador de todos os itens',async({page,request},info)=>{
@@ -146,6 +153,8 @@ test('conjunto completo misto, compra real, persistência e dois personagens',as
     await page.getByRole('option',{name:'Econômico',exact:true}).click()
     await expect(metric).toHaveAttribute('data-loaded-quality','economy',{timeout:45000})
     expect(Number(await metric.getAttribute('data-masked-skin-triangles'))).toBeGreaterThan(1000)
+    const regions=JSON.parse(await metric.getAttribute('data-exposed-skin-regions')||'{}')
+    for(const key of ['head','leftHand','rightHand'])expect(regions[key],style+' '+key).toBeGreaterThan(20)
     await page.getByRole('button',{name:'Aura intensa',exact:true}).click()
     await expect(metric).toHaveAttribute('data-energy-particles','64')
     expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(50000)

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { createSurfaceLibrary, surfaceKind, withSurfaceUV, type SurfaceKind } from './avatar-v3-materials'
-import { maskCoveredSkin } from './avatar-v3-skin-mask'
+import { maskSkinnedBody } from './avatar-v3-skin-mask'
 import type { ArsenalV3Item } from '../components/arsenal-v3'
 
 export type StyleV3 = 'murim'|'cacador'
@@ -92,7 +92,7 @@ const baseColor=(item:ArsenalV3Item)=>new THREE.Color(palettes[item.track]).lerp
 export function triangles(mesh:THREE.Mesh) {
   return (mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3
 }
-type Assembly = { maskedSkinTriangles:number;surfaceKinds:SurfaceKind[];textureBytes:number;uvFallbacks:number;scene:THREE.Group; triangles:number; visibleTriangles:number; equipment:Record<string,string>; families:Record<string,string>; dispose:()=>void }
+type Assembly = { exposedSkinRegions:{head:number;leftHand:number;rightHand:number};maskedSkinTriangles:number;surfaceKinds:SurfaceKind[];textureBytes:number;uvFallbacks:number;scene:THREE.Group; triangles:number; visibleTriangles:number; equipment:Record<string,string>; families:Record<string,string>; dispose:()=>void }
 
 // The shared high-poly sculpt remains original. The family variants below are procedural
 // prototype attachments, not final hand-sculpted meshes or certified collision-free armor.
@@ -130,15 +130,15 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   }
   const width=style==='cacador'?1.10:.97
   let maskedSkinTriangles=0
+  let exposedSkinRegions={head:0,leftHand:0,rightHand:0}
   scene.updateMatrixWorld(true)
   const shellFamilies=new Set(['capuz','nasal','aberto','cerco','chifrudo','elmo'])
   scene.traverse(object=>{
     if(!(object instanceof THREE.Mesh))return
     const name=object.name,item=itemFor(name)
-    if(name.includes('_desktop_blockout')){
-      const masked=maskCoveredSkin(object.geometry,object.matrixWorld,width)
-      if(masked.removed>0){object.geometry=masked.geometry;geometries.add(masked.geometry);maskedSkinTriangles+=masked.removed}
-      else masked.geometry.dispose()
+    if(name.includes('_desktop_blockout')&&object instanceof THREE.SkinnedMesh){
+      const masked=maskSkinnedBody(object,width)
+      if(masked){object.geometry=masked.geometry;geometries.add(masked.geometry);maskedSkinTriangles+=masked.removed;exposedSkinRegions=masked.regions}
     }
     if(name.startsWith('Helm_'))object.visible=Boolean(item&&shellFamilies.has(familyOf(item)))
     else if(name.startsWith('Hair_'))object.visible=!shellFamilies.has(families.elmo??'')
@@ -252,6 +252,6 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   let total=0,visible=0
   scene.traverse(o=>{if(o instanceof THREE.Mesh){const n=triangles(o);total+=n;if(o.visible)visible+=n}})
   if(total>350000){for(const g of geometries)g.dispose();for(const m of materials)m.dispose();surfaces.dispose();throw new Error('Orçamento V3 excedido')}
-  return {scene,maskedSkinTriangles,triangles:total,visibleTriangles:visible,equipment,families,surfaceKinds:surfaces.kinds,textureBytes:surfaces.bytes,uvFallbacks,
+  return {scene,exposedSkinRegions,maskedSkinTriangles,triangles:total,visibleTriangles:visible,equipment,families,surfaceKinds:surfaces.kinds,textureBytes:surfaces.bytes,uvFallbacks,
     dispose:()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose();surfaces.dispose()}}
 }
