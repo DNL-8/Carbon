@@ -13,6 +13,7 @@ on:
       - 'frontend/components/avatar-v3-preview.tsx'
       - 'frontend/proxy.ts'
       - 'frontend/lib/avatar-v3-visual.ts'
+      - 'frontend/lib/avatar-v3-pose.ts'
       - 'frontend/components/arsenal-v3.tsx'
       - 'frontend/tests/avatar-v3-integration.spec.ts'
       - '.github/workflows/avatar-v3-ci.yml'

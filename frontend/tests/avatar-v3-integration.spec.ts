@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { login } from './google-login'
+import { motionRotations, applyAvatarMotion, applyAvatarPose, MOTION_DURATION } from '../lib/avatar-v3-pose'
+import * as THREE from 'three'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
 import { readFileSync } from 'node:fs'
 
@@ -10,6 +12,33 @@ test('60 famílias do catálogo têm mapeamento visual',()=>{
   const expected=Object.entries(FAMILY_KEYS).flatMap(([slot,keys])=>keys.map(key=>'v3_family_'+slot+'_'+key)).sort()
   expect(expected).toHaveLength(60)
   expect(expected).toEqual(catalog.families.map((x:{id:string})=>x.id).sort())
+})
+
+test('animações determinísticas, ciclos e restauração de ossos',()=>{
+  for(const style of ['murim','cacador'] as const){
+    for(const motion of ['idle','cultivate','attack'] as const){
+      const duration=MOTION_DURATION[motion]
+      const first=motionRotations(motion,0,style)
+      const last=motionRotations(motion,duration,style)
+      for(const key of new Set([...Object.keys(first),...Object.keys(last)])){
+        for(let axis=0;axis<3;axis++)expect(first[key]?.[axis]??0).toBeCloseTo(last[key]?.[axis]??0,6)
+      }
+      for(let frame=0;frame<=60;frame++){
+        const rotation=motionRotations(motion,duration*frame/60,style)
+        expect(Object.values(rotation).flat().every(v=>Number.isFinite(v)&&Math.abs(v)<1)).toBe(true)
+      }
+    }
+    const scene=new THREE.Group(),bone=new THREE.Bone()
+    bone.name='RIG_Forearm_R';bone.rotateY(.27);scene.add(bone)
+    const rest=bone.quaternion.clone()
+    applyAvatarMotion(scene,'attack',MOTION_DURATION.attack*.4,style)
+    expect(bone.quaternion.angleTo(rest)).toBeGreaterThan(.1)
+    const current=bone.quaternion.clone()
+    applyAvatarMotion(scene,'attack',MOTION_DURATION.attack*.4,style)
+    expect(bone.quaternion.angleTo(current)).toBeLessThan(.000001)
+    applyAvatarPose(scene,'rest')
+    expect(bone.quaternion.angleTo(rest)).toBeLessThan(.000001)
+  }
 })
 
 test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',async({page,request})=>{
@@ -33,6 +62,19 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await expect(metric).toHaveAttribute('data-pose-changed','5')
   await page.getByRole('button',{name:'Neutra',exact:true}).click()
   await expect(metric).toHaveAttribute('data-pose-changed','0')
+  await page.getByRole('button',{name:'Respiração',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-motion','idle')
+  await page.getByRole('button',{name:'Parar animação',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-motion','stopped')
+  await page.getByRole('button',{name:'Ataque',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-motion','attack')
+  await expect(metric).toHaveAttribute('data-motion','stopped',{timeout:20000})
+  await expect(metric).toHaveAttribute('data-pose-changed','5')
+  await page.getByRole('button',{name:'Neutra',exact:true}).click()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect(page.getByRole('button',{name:'Respiração',exact:true})).toBeDisabled()
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await expect(page.getByRole('button',{name:'Respiração',exact:true})).toBeEnabled()
   const equipment=JSON.parse(await metric.getAttribute('data-equipment')||'{}')
   expect(equipment.elmo).toBe('elmo_couro_novato')
   await page.getByRole('button',{name:'Girar direita'}).click()
