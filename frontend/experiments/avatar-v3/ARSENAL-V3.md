@@ -52,3 +52,23 @@ Status: plano aprovado e mapeamento preparatório, sem alteração do catálogo 
 
 ## Balanceamento experimental
 A CI dos conjuntos/famílias foi aprovada (46184787078). Os 172 novos itens receberam proposta de compra, requisito, preço, atributo especializado e pontuação. Preços base por estágio: 25/90/160/260/400/600/850/1100 moedas; calças/botas custam 60% arredondados para cima ao múltiplo de 5 e dão 1–5 pontos percentuais em um atributo, contra 3–14 nos novos slots principais. Universais exigem uma das duas trilhas explicitamente, não acesso gratuito; divino exige o estágio final disponível em cada trilha. Raridades altas novas foram redistribuídas entre Murim e Caçador para evitar concentração universal, sem alterar cotas por slot ou registros legados. Conjuntos novos: +4% com duas peças, +10% com quatro, sem acumular os limiares ou acrescentar bônus na quinta. A economia agregada, sinergia dos cinco slots, transição de bônus legados de capa e compatibilidade do backend precisam de simulação e homologação antes de ativar. Valores são proposta experimental, não preços ativos.
+
+## Simulação econômica e preparação de integração
+CI estrutural do balanceamento aprovada (46184950800). Cenários sintéticos reproduzem a regra conservadora do simulador legado, sem bônus de equipamento, compras legadas ou dados pessoais; a coleção nova custa 32.465 moedas. A simulação compra todos os 172 novos itens por ordem de desbloqueio/preço, não prescreve frequência de treinos e não prevê o progresso real. Resultado calculado na geração do plano:
+
+| Sessões/semana (cenário) | XP base | Novos itens em 28 dias | Dia de coleção nova | Maior espera (dias) |
+|---|---:|---:|---:|---:|
+| 4 | 120 | 23 | 605 | 225 |
+| 5 | 120 | 23 | 494 | 185 |
+| 4 | 220 | 48 | 467 | 224 |
+| 5 | 220 | 53 | 379 | 182 |
+
+Limites superiores conservadores de bônus agregados (pontos percentuais, não necessariamente atingíveis):
+
+| Atributo | Legado 4 slots | Proposto 5 slots | Hipótese com capa legada ativa |
+|---|---:|---:|---:|
+| xpBonusPercent | 80 | 70 | 92 |
+| coinBonusPercent | 73 | 64 | 83 |
+| bossDamageBonusPercent | 65 | 61 | 79 |
+
+Não ativar a soma de capa legada com cinco slots sem decidir uma regra compatível e testar inflação; preservar o modo de equipamento legado como alternativa durante a migração. Backend atual `backend/app/equipment.py` usa SLOTS de quatro posições, RARITY_ORDER de quatro níveis e bônus de conjunto 2/4. A migração deve versionar o contrato, validar tipos/requisitos universais e aquisição no servidor, preservar IDs e inventários e manter leitura legada até homologação. Ainda não há mudança de API, banco, economia ativa ou frontend. Nova CI de simulação configurada.

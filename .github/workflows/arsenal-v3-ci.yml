@@ -5,6 +5,8 @@ on:
     paths:
       - 'frontend/experiments/avatar-v3/arsenal-v3-*.json'
       - 'frontend/experiments/avatar-v3/validate_arsenal.py'
+      - 'frontend/experiments/avatar-v3/simulate_economy.py'
+      - 'backend/app/data/progression.json'
       - 'backend/app/data/equipment.json'
       - '.github/workflows/arsenal-v3-ci.yml'
   workflow_dispatch:
@@ -18,3 +20,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 frontend/experiments/avatar-v3/validate_arsenal.py
+      - run: python3 frontend/experiments/avatar-v3/simulate_economy.py
