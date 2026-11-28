@@ -127,7 +127,7 @@ def add_body(style):
     smooth.iterations=8
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     for face in body.data.polygons: face.use_smooth=True
-    color=(.105,.048,.027,1) if hunter else (.37,.29,.24,1)
+    color=(.220,.105,.060,1) if hunter else (.37,.29,.24,1)
     material=bpy.data.materials.new('Mercenary dark skin' if hunter else 'Neutral sculpt clay')
     material.diffuse_color=color
     material.use_nodes=True
@@ -154,7 +154,7 @@ def face_details(style, skin):
     white=material('Eye ivory',(.78,.75,.67),.34)
     iris=material('Iris blue' if hunter else 'Iris amber',(.055,.22,.37) if hunter else (.32,.12,.035),.32)
     dark=material('Pupil and brows',(.026,.017,.014),.47)
-    lips=material('Lip clay',(.115,.043,.038) if hunter else (.26,.125,.105),.65)
+    lips=material('Lip clay',(.185,.075,.058) if hunter else (.26,.125,.105),.65)
     beard=material('Mercenary beard',(.023,.014,.012),.83) if hunter else None
     def attach(obj,mat):
         obj.data.materials.append(mat)
