@@ -919,10 +919,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_elmo_faixa"
+      "familyId": "v3_family_elmo_faixa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_elmo_capuz_do_discipulo_errante",
@@ -931,10 +944,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_elmo_capuz"
+      "familyId": "v3_family_elmo_capuz",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 25,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_elmo_chapeu_de_palha_da_montanha",
@@ -943,10 +969,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_elmo_chapeu"
+      "familyId": "v3_family_elmo_chapeu",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_elmo_tiara_do_lotus_de_ferro",
@@ -955,10 +994,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_elmo_tiara"
+      "familyId": "v3_family_elmo_tiara",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_elmo_mascara_da_nevoa_matinal",
@@ -967,10 +1019,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_elmo_mascara"
+      "familyId": "v3_family_elmo_mascara",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_elmo_elmo_da_guarda_do_pinheiro",
@@ -979,10 +1044,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_elmo_elmo"
+      "familyId": "v3_family_elmo_elmo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_elmo_coroa_do_tigre_de_jade",
@@ -991,10 +1069,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_tigre",
-      "familyId": "v3_family_elmo_coroa"
+      "familyId": "v3_family_elmo_coroa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_elmo_mascara_da_lua_partida",
@@ -1003,10 +1094,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_elmo_mascara"
+      "familyId": "v3_family_elmo_mascara",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_elmo_diadema_da_chama_celeste",
@@ -1015,10 +1119,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_elmo_tiara"
+      "familyId": "v3_family_elmo_tiara",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 6,
+        "powerScore": 12,
+        "powerBonusLabel": "+6% Chefe"
+      }
     },
     {
       "id": "v3_elmo_coroa_das_nove_montanhas",
@@ -1027,10 +1144,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_elmo_coroa"
+      "familyId": "v3_family_elmo_coroa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 8,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% Chefe"
+      }
     },
     {
       "id": "v3_elmo_aureola_do_silencio_eterno",
@@ -1038,11 +1168,24 @@
       "slot": "elmo",
       "track": "murim",
       "origin": "new",
-      "rarity": "epico",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_elmo_coroa"
+      "familyId": "v3_family_elmo_coroa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 1100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 8
+        },
+        "xpBonusPercent": 14,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 28,
+        "powerBonusLabel": "+14% XP"
+      }
     },
     {
       "id": "v3_elmo_capuz_de_patrulheiro",
@@ -1051,10 +1194,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_elmo_capuz"
+      "familyId": "v3_family_elmo_capuz",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 25,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_elmo_touca_de_malha_do_mercenario",
@@ -1063,10 +1219,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_elmo_capuz"
+      "familyId": "v3_family_elmo_capuz",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 25,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_elmo_elmo_nasal_de_ferro",
@@ -1075,10 +1244,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_elmo_nasal"
+      "familyId": "v3_family_elmo_nasal",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 3,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Chefe"
+      }
     },
     {
       "id": "v3_elmo_elmo_aberto_do_bastiao",
@@ -1087,10 +1269,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_elmo_aberto"
+      "familyId": "v3_family_elmo_aberto",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_elmo_mascara_de_couro_do_batedor",
@@ -1099,10 +1294,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_elmo_mascara"
+      "familyId": "v3_family_elmo_mascara",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_elmo_barbuta_do_cavaleiro_errante",
@@ -1111,10 +1319,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_elmo_aberto"
+      "familyId": "v3_family_elmo_aberto",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_elmo_elmo_da_companhia_cinzenta",
@@ -1123,10 +1344,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_elmo_elmo"
+      "familyId": "v3_family_elmo_elmo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_elmo_elmo_de_aco_da_vigilia",
@@ -1135,10 +1369,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_elmo_elmo"
+      "familyId": "v3_family_elmo_elmo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_elmo_coroa_do_leao_de_prata",
@@ -1146,11 +1393,24 @@
       "slot": "elmo",
       "track": "cacador",
       "origin": "new",
-      "rarity": "epico",
-      "balanceStatus": "pending",
+      "rarity": "mitico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_elmo_coroa"
+      "familyId": "v3_family_elmo_coroa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 12,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 24,
+        "powerBonusLabel": "+12% Moedas"
+      }
     },
     {
       "id": "v3_elmo_elmo_do_guardiao_do_eclipse",
@@ -1159,10 +1419,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_elmo_elmo"
+      "familyId": "v3_family_elmo_elmo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 12,
+        "powerScore": 24,
+        "powerBonusLabel": "+12% Chefe"
+      }
     },
     {
       "id": "v3_elmo_faixa_do_viajante_livre",
@@ -1171,10 +1444,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_elmo_faixa"
+      "familyId": "v3_family_elmo_faixa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 3,
+          "rankCacador": 3,
+          "reinoMurim": 3
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_elmo_capuz_de_linho_cru",
@@ -1182,11 +1470,26 @@
       "slot": "elmo",
       "track": "universal",
       "origin": "new",
-      "rarity": "mitico",
-      "balanceStatus": "pending",
+      "rarity": "epico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_elmo_capuz"
+      "familyId": "v3_family_elmo_capuz",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 4,
+          "rankCacador": 4,
+          "reinoMurim": 4
+        },
+        "xpBonusPercent": 8,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% XP"
+      }
     },
     {
       "id": "v3_elmo_mascara_do_peregrino",
@@ -1194,11 +1497,26 @@
       "slot": "elmo",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "epico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_elmo_mascara"
+      "familyId": "v3_family_elmo_mascara",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 4,
+          "rankCacador": 4,
+          "reinoMurim": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 8,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% Moedas"
+      }
     },
     {
       "id": "armadura_tunica_couro",
@@ -2117,10 +2435,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_peitoral_robe"
+      "familyId": "v3_family_peitoral_robe",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_peitoral_dobok_da_nuvem_branca",
@@ -2129,10 +2460,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_peitoral_dobok"
+      "familyId": "v3_family_peitoral_dobok",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_peitoral_tunica_do_discipulo_errante",
@@ -2141,10 +2485,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_peitoral_tunica"
+      "familyId": "v3_family_peitoral_tunica",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_colete_de_seda_reforcada",
@@ -2153,10 +2510,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_peitoral_colete"
+      "familyId": "v3_family_peitoral_colete",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_peitoral_peitoral_laminado_do_pinheiro",
@@ -2165,10 +2535,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_peitoral_laminado"
+      "familyId": "v3_family_peitoral_laminado",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_veste_da_nevoa_matinal",
@@ -2177,10 +2560,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_peitoral_robe"
+      "familyId": "v3_family_peitoral_robe",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_couraca_do_tigre_de_jade",
@@ -2189,10 +2585,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_tigre",
-      "familyId": "v3_family_peitoral_couraca"
+      "familyId": "v3_family_peitoral_couraca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_peitoral_manto_da_lua_partida",
@@ -2201,10 +2610,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_peitoral_manto"
+      "familyId": "v3_family_peitoral_manto",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 6,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 12,
+        "powerBonusLabel": "+6% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_traje_das_nove_montanhas",
@@ -2213,10 +2635,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_peitoral_robe"
+      "familyId": "v3_family_peitoral_robe",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 8,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_veste_da_chama_celeste",
@@ -2225,10 +2660,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_peitoral_robe"
+      "familyId": "v3_family_peitoral_robe",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 12,
+        "powerScore": 24,
+        "powerBonusLabel": "+12% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_gambeson_do_recruta",
@@ -2237,10 +2685,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_peitoral_gambeson"
+      "familyId": "v3_family_peitoral_gambeson",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_peitoral_colete_de_couro_curtido",
@@ -2249,10 +2710,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_peitoral_couro"
+      "familyId": "v3_family_peitoral_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_cota_de_malha_do_errante",
@@ -2261,10 +2735,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_peitoral_malha"
+      "familyId": "v3_family_peitoral_malha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_brigandina_do_mercenario",
@@ -2273,10 +2760,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_peitoral_brigandina"
+      "familyId": "v3_family_peitoral_brigandina",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_peitoral_do_bastiao",
@@ -2285,10 +2785,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_peitoral_placa"
+      "familyId": "v3_family_peitoral_placa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_couraca_da_companhia_cinzenta",
@@ -2297,10 +2810,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_peitoral_couraca"
+      "familyId": "v3_family_peitoral_couraca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_armadura_da_vigilia",
@@ -2309,10 +2835,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_peitoral_placa"
+      "familyId": "v3_family_peitoral_placa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_peitoral_peitoral_do_leao_de_prata",
@@ -2320,11 +2859,24 @@
       "slot": "peitoral",
       "track": "cacador",
       "origin": "new",
-      "rarity": "epico",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_peitoral_placa"
+      "familyId": "v3_family_peitoral_placa",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 14,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 28,
+        "powerBonusLabel": "+14% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_couraca_do_eclipse",
@@ -2333,10 +2885,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_peitoral_couraca"
+      "familyId": "v3_family_peitoral_couraca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 12,
+        "powerScore": 24,
+        "powerBonusLabel": "+12% Chefe"
+      }
     },
     {
       "id": "v3_peitoral_veste_do_guardiao_de_prata",
@@ -2345,10 +2910,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_peitoral_robe"
+      "familyId": "v3_family_peitoral_robe",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 12,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 24,
+        "powerBonusLabel": "+12% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_tunica_de_linho_cru",
@@ -2357,10 +2935,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_peitoral_tunica"
+      "familyId": "v3_family_peitoral_tunica",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_peitoral_colete_do_viajante_livre",
@@ -2369,10 +2962,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_peitoral_colete"
+      "familyId": "v3_family_peitoral_colete",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_peitoral_peitoral_de_couro_do_peregrino",
@@ -2381,10 +2989,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_peitoral_couro"
+      "familyId": "v3_family_peitoral_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_peitoral_veste_da_estrada_antiga",
@@ -2392,11 +3015,26 @@
       "slot": "peitoral",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "epico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_peitoral_robe"
+      "familyId": "v3_family_peitoral_robe",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 400,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 5,
+          "rankCacador": 5,
+          "reinoMurim": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 8,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_de_linho_do_novico",
@@ -2405,10 +3043,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_calca_linho"
+      "familyId": "v3_family_calca_linho",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_patio_de_bambu",
@@ -2417,10 +3068,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_calca_marcial"
+      "familyId": "v3_family_calca_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_discipulo_errante",
@@ -2429,10 +3093,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_calca_marcial"
+      "familyId": "v3_family_calca_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_de_algodao_do_monge",
@@ -2441,10 +3118,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_calca_algodao"
+      "familyId": "v3_family_calca_algodao",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_de_treino_da_familia_jin",
@@ -2453,10 +3143,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_calca_marcial"
+      "familyId": "v3_family_calca_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_da_nuvem_branca",
@@ -2465,10 +3168,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_calca_marcial"
+      "familyId": "v3_family_calca_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_da_rota_de_seda",
@@ -2477,10 +3193,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_calca_marcial"
+      "familyId": "v3_family_calca_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_pinheiro_verde",
@@ -2489,10 +3218,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_lotus_de_ferro",
@@ -2501,10 +3243,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_nevoa_matinal",
@@ -2513,10 +3268,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_garca_cinzenta",
@@ -2525,10 +3293,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_laminada_de_taiyuan",
@@ -2537,10 +3318,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_calca_laminada"
+      "familyId": "v3_family_calca_laminada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_guarda_do_vale",
@@ -2549,10 +3343,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_tigre_de_jade",
@@ -2561,10 +3368,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_tigre",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 2,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% XP"
+      }
     },
     {
       "id": "v3_calca_calca_da_lua_partida",
@@ -2573,10 +3393,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 2,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_das_brasas_do_sul",
@@ -2585,10 +3418,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_montanha_escarlate",
@@ -2597,10 +3443,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_pico_supremo",
@@ -2609,10 +3468,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_sol_de_bronze",
@@ -2621,10 +3493,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_das_nove_montanhas",
@@ -2633,10 +3518,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "lendario",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 3,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_chama_celeste",
@@ -2644,11 +3542,24 @@
       "slot": "calca",
       "track": "murim",
       "origin": "new",
-      "rarity": "lendario",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 660,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 8
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 5,
+        "powerScore": 10,
+        "powerBonusLabel": "+5% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_ceu_sem_limites",
@@ -2657,10 +3568,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "lendario",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 6
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_silencio_eterno",
@@ -2669,10 +3593,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_calca_cultivo"
+      "familyId": "v3_family_calca_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 7
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_calca_calca_de_linho_do_recruta",
@@ -2681,10 +3618,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_calca_linho"
+      "familyId": "v3_family_calca_linho",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_patrulheiro",
@@ -2693,10 +3643,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_calca_patrulha"
+      "familyId": "v3_family_calca_patrulha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_de_la_do_batedor",
@@ -2705,10 +3668,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_calca_la"
+      "familyId": "v3_family_calca_la",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_de_couro_do_escudeiro",
@@ -2717,10 +3693,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_calca_couro"
+      "familyId": "v3_family_calca_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_ferreiro_errante",
@@ -2729,10 +3718,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_acolchoada_de_campo",
@@ -2741,10 +3743,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_calca_acolchoada"
+      "familyId": "v3_family_calca_acolchoada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_de_couro_curtido",
@@ -2753,10 +3768,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_calca_couro"
+      "familyId": "v3_family_calca_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_da_companhia_cinzenta",
@@ -2765,10 +3793,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_de_malha_do_mercenario",
@@ -2777,10 +3818,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_calca_malha"
+      "familyId": "v3_family_calca_malha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_reforcada_do_bastiao",
@@ -2789,10 +3843,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_calca_placas"
+      "familyId": "v3_family_calca_placas",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_vale_de_ferro",
@@ -2801,10 +3868,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_com_placas_de_cerco",
@@ -2813,10 +3893,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_calca_placas"
+      "familyId": "v3_family_calca_placas",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_vigilia",
@@ -2825,10 +3918,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 2,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_cavaleiro_errante",
@@ -2837,10 +3943,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 2,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_do_leao_de_prata",
@@ -2849,10 +3968,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 2,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_da_guarda_rubra",
@@ -2861,10 +3993,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_runica_do_explorador",
@@ -2873,10 +4018,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_bastiao_negro",
@@ -2885,10 +4043,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_eclipse",
@@ -2897,10 +4068,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_forja_estelar",
@@ -2908,11 +4092,24 @@
       "slot": "calca",
       "track": "cacador",
       "origin": "new",
-      "rarity": "lendario",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 5,
+        "powerScore": 10,
+        "powerBonusLabel": "+5% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_do_guardiao_de_prata",
@@ -2921,10 +4118,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "lendario",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_da_coroa_de_aco",
@@ -2933,10 +4143,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_calca_calca_da_ultima_vigilia",
@@ -2945,10 +4168,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_calca_calca_de_linho_cru",
@@ -2957,10 +4193,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_calca_linho"
+      "familyId": "v3_family_calca_linho",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_viajante_livre",
@@ -2969,10 +4220,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_calca_calca_do_peregrino",
@@ -2980,11 +4246,26 @@
       "slot": "calca",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "lendario",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 6,
+          "rankCacador": 6,
+          "reinoMurim": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_calca_calca_da_estrada_antiga",
@@ -2992,11 +4273,26 @@
       "slot": "calca",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "lendario",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_calca_elite"
+      "familyId": "v3_family_calca_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 6,
+          "rankCacador": 6,
+          "reinoMurim": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_botas_sapatos_de_treino_do_novico",
@@ -3005,10 +4301,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_botas_linho"
+      "familyId": "v3_family_botas_linho",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_linho_da_familia_jin",
@@ -3017,10 +4326,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_botas_linho"
+      "familyId": "v3_family_botas_linho",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_do_patio_de_bambu",
@@ -3029,10 +4351,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_botas_marcial"
+      "familyId": "v3_family_botas_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_palha_do_monge",
@@ -3041,10 +4376,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_botas_palha"
+      "familyId": "v3_family_botas_palha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_do_discipulo_errante",
@@ -3053,10 +4401,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_botas_marcial"
+      "familyId": "v3_family_botas_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_da_nuvem_branca",
@@ -3065,10 +4426,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_botas_marcial"
+      "familyId": "v3_family_botas_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_da_rota_de_seda",
@@ -3077,10 +4451,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_botas_marcial"
+      "familyId": "v3_family_botas_marcial",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_do_pinheiro_verde",
@@ -3089,10 +4476,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_lotus_de_ferro",
@@ -3101,10 +4501,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_botas_guerra"
+      "familyId": "v3_family_botas_guerra",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_nevoa_matinal",
@@ -3113,10 +4526,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_garca_cinzenta",
@@ -3125,10 +4551,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_reforcadas_de_taiyuan",
@@ -3137,10 +4576,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_botas_placas"
+      "familyId": "v3_family_botas_placas",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_guarda_do_vale",
@@ -3149,10 +4601,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_tigre_de_jade",
@@ -3161,10 +4626,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_tigre",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 2,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% XP"
+      }
     },
     {
       "id": "v3_botas_botas_da_lua_partida",
@@ -3173,10 +4651,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 2,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_das_brasas_do_sul",
@@ -3185,10 +4676,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_montanha_escarlate",
@@ -3197,10 +4701,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_pico_supremo",
@@ -3209,10 +4726,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_sol_de_bronze",
@@ -3221,10 +4751,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_das_nove_montanhas",
@@ -3233,10 +4776,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "lendario",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 3,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_chama_celeste",
@@ -3244,11 +4800,24 @@
       "slot": "botas",
       "track": "murim",
       "origin": "new",
-      "rarity": "lendario",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 660,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 8
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 5,
+        "powerScore": 10,
+        "powerBonusLabel": "+5% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_ceu_sem_limites",
@@ -3257,10 +4826,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "lendario",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 6
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_botas_botas_do_silencio_eterno",
@@ -3269,10 +4851,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_botas_cultivo"
+      "familyId": "v3_family_botas_cultivo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 7
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_couro_do_recruta",
@@ -3281,10 +4876,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_botas_couro"
+      "familyId": "v3_family_botas_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_patrulha",
@@ -3293,10 +4901,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_botas_patrulha"
+      "familyId": "v3_family_botas_patrulha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_campo_do_batedor",
@@ -3305,10 +4926,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_botas_patrulha"
+      "familyId": "v3_family_botas_patrulha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_do_escudeiro",
@@ -3317,10 +4951,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_botas_guerra"
+      "familyId": "v3_family_botas_guerra",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_ferreiro_errante",
@@ -3329,10 +4976,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_botas_guerra"
+      "familyId": "v3_family_botas_guerra",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_de_la_revestida",
@@ -3341,10 +5001,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_botas_la"
+      "familyId": "v3_family_botas_la",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 15,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_couro_curtido",
@@ -3353,10 +5026,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_botas_couro"
+      "familyId": "v3_family_botas_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_da_companhia_cinzenta",
@@ -3365,10 +5051,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_botas_guerra"
+      "familyId": "v3_family_botas_guerra",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_de_malha_do_mercenario",
@@ -3377,10 +5076,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_botas_malha"
+      "familyId": "v3_family_botas_malha",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_reforcadas_do_bastiao",
@@ -3389,10 +5101,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_botas_placas"
+      "familyId": "v3_family_botas_placas",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 1,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_vale_de_ferro",
@@ -3401,10 +5126,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_botas_guerra"
+      "familyId": "v3_family_botas_guerra",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 1,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_com_placas_de_cerco",
@@ -3413,10 +5151,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_botas_placas"
+      "familyId": "v3_family_botas_placas",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 100,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_vigilia",
@@ -3425,10 +5176,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 2,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% XP"
+      }
     },
     {
       "id": "v3_botas_botas_do_cavaleiro_errante",
@@ -3437,10 +5201,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 2,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_do_leao_de_prata",
@@ -3449,10 +5226,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 2,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_da_guarda_rubra",
@@ -3461,10 +5251,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_runicas_do_explorador",
@@ -3473,10 +5276,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_bastiao_negro",
@@ -3485,10 +5301,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_botas_guerra"
+      "familyId": "v3_family_botas_guerra",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_eclipse",
@@ -3497,10 +5326,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 240,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 5
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 2,
+        "powerScore": 4,
+        "powerBonusLabel": "+2% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_forja_estelar",
@@ -3508,11 +5350,24 @@
       "slot": "botas",
       "track": "cacador",
       "origin": "new",
-      "rarity": "lendario",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 5,
+        "powerScore": 10,
+        "powerBonusLabel": "+5% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_do_guardiao_de_prata",
@@ -3521,10 +5376,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "lendario",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_da_coroa_de_aco",
@@ -3533,10 +5401,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_botas_botas_da_ultima_vigilia",
@@ -3545,10 +5426,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "mitico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_botas_elite"
+      "familyId": "v3_family_botas_elite",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 510,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_botas_botas_de_couro_cru",
@@ -3557,10 +5451,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_botas_couro"
+      "familyId": "v3_family_botas_couro",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_do_viajante_livre",
@@ -3569,10 +5478,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_botas_viagem"
+      "familyId": "v3_family_botas_viagem",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 55,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 1,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 2,
+        "powerBonusLabel": "+1% XP"
+      }
     },
     {
       "id": "v3_botas_botas_do_peregrino",
@@ -3580,11 +5504,26 @@
       "slot": "botas",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "lendario",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_botas_viagem"
+      "familyId": "v3_family_botas_viagem",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 6,
+          "rankCacador": 6,
+          "reinoMurim": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_botas_botas_da_estrada_antiga",
@@ -3592,11 +5531,26 @@
       "slot": "botas",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "lendario",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_botas_viagem"
+      "familyId": "v3_family_botas_viagem",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 360,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 6,
+          "rankCacador": 6,
+          "reinoMurim": 6
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "arma_bastao_treino",
@@ -4515,10 +6469,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 25,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_arma_bastao_de_bambu_verde",
@@ -4527,10 +6494,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_nuvem",
-      "familyId": "v3_family_arma_bastao"
+      "familyId": "v3_family_arma_bastao",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_arma_sabre_do_discipulo_errante",
@@ -4539,10 +6519,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_errante",
-      "familyId": "v3_family_arma_sabre"
+      "familyId": "v3_family_arma_sabre",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 25,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_arma_leque_de_ferro_da_nevoa",
@@ -4551,10 +6544,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lotus",
-      "familyId": "v3_family_arma_leque"
+      "familyId": "v3_family_arma_leque",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_arma_lanca_do_pinheiro",
@@ -4563,10 +6569,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_pinheiro",
-      "familyId": "v3_family_arma_lanca"
+      "familyId": "v3_family_arma_lanca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_arma_espada_do_tigre_de_jade",
@@ -4575,10 +6594,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_tigre",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 3
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_arma_sabre_da_lua_partida",
@@ -4587,10 +6619,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_lua",
-      "familyId": "v3_family_arma_sabre"
+      "familyId": "v3_family_arma_sabre",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_arma_lanca_das_nove_montanhas",
@@ -4599,10 +6644,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_montanha",
-      "familyId": "v3_family_arma_lanca"
+      "familyId": "v3_family_arma_lanca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_arma_espada_da_chama_celeste",
@@ -4611,10 +6669,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_chama",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 6,
+        "powerScore": 12,
+        "powerBonusLabel": "+6% Chefe"
+      }
     },
     {
       "id": "v3_arma_sabre_do_silencio_eterno",
@@ -4623,10 +6694,23 @@
       "track": "murim",
       "origin": "new",
       "rarity": "epico",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_murim_bambu",
-      "familyId": "v3_family_arma_sabre"
+      "familyId": "v3_family_arma_sabre",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "reino_murim",
+          "valor": 4
+        },
+        "xpBonusPercent": 8,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% XP"
+      }
     },
     {
       "id": "v3_arma_espada_curta_do_recruta",
@@ -4635,10 +6719,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_recruta",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 3,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% XP"
+      }
     },
     {
       "id": "v3_arma_machado_do_lenhador_errante",
@@ -4647,10 +6744,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_batedor",
-      "familyId": "v3_family_arma_machado"
+      "familyId": "v3_family_arma_machado",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 3,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Moedas"
+      }
     },
     {
       "id": "v3_arma_maca_de_ferro_do_escudeiro",
@@ -4659,10 +6769,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "comum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_escudeiro",
-      "familyId": "v3_family_arma_maca"
+      "familyId": "v3_family_arma_maca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 25,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 1
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 3,
+        "powerScore": 6,
+        "powerBonusLabel": "+3% Chefe"
+      }
     },
     {
       "id": "v3_arma_espada_longa_do_mercenario",
@@ -4671,10 +6794,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_arma_lanca_do_bastiao",
@@ -4683,10 +6819,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_bastiao",
-      "familyId": "v3_family_arma_lanca"
+      "familyId": "v3_family_arma_lanca",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 4,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Chefe"
+      }
     },
     {
       "id": "v3_arma_machado_da_companhia_cinzenta",
@@ -4695,10 +6844,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_companhia",
-      "familyId": "v3_family_arma_machado"
+      "familyId": "v3_family_arma_machado",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_arma_martelo_da_vigilia",
@@ -4707,10 +6869,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_arma_martelo"
+      "familyId": "v3_family_arma_martelo",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_arma_espada_do_leao_de_prata",
@@ -4719,10 +6894,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_leao",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 4,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% Moedas"
+      }
     },
     {
       "id": "v3_arma_lamina_da_guarda_rubra",
@@ -4731,10 +6919,23 @@
       "track": "cacador",
       "origin": "new",
       "rarity": "raro",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_guarda",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 160,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 3
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 6,
+        "powerScore": 12,
+        "powerBonusLabel": "+6% Chefe"
+      }
     },
     {
       "id": "v3_arma_montante_da_forja_estelar",
@@ -4742,11 +6943,24 @@
       "slot": "arma",
       "track": "cacador",
       "origin": "new",
-      "rarity": "epico",
-      "balanceStatus": "pending",
+      "rarity": "divino",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_eclipse",
-      "familyId": "v3_family_arma_montante"
+      "familyId": "v3_family_arma_montante",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 14,
+        "powerScore": 28,
+        "powerBonusLabel": "+14% Chefe"
+      }
     },
     {
       "id": "v3_arma_espada_da_ultima_vigilia",
@@ -4754,11 +6968,24 @@
       "slot": "arma",
       "track": "cacador",
       "origin": "new",
-      "rarity": "epico",
-      "balanceStatus": "pending",
+      "rarity": "mitico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_cacador_vigilia",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 850,
+        "requirement": {
+          "tipo": "rank_cacador",
+          "valor": 7
+        },
+        "xpBonusPercent": 12,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 24,
+        "powerBonusLabel": "+12% XP"
+      }
     },
     {
       "id": "v3_arma_bastao_do_viajante_livre",
@@ -4767,10 +6994,25 @@
       "track": "universal",
       "origin": "new",
       "rarity": "incomum",
-      "balanceStatus": "pending",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_viajante_livre",
-      "familyId": "v3_family_arma_bastao"
+      "familyId": "v3_family_arma_bastao",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 90,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 2,
+          "rankCacador": 2,
+          "reinoMurim": 2
+        },
+        "xpBonusPercent": 4,
+        "coinBonusPercent": 0,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 8,
+        "powerBonusLabel": "+4% XP"
+      }
     },
     {
       "id": "v3_arma_adaga_do_peregrino",
@@ -4778,11 +7020,26 @@
       "slot": "arma",
       "track": "universal",
       "origin": "new",
-      "rarity": "mitico",
-      "balanceStatus": "pending",
+      "rarity": "epico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_arma_adaga"
+      "familyId": "v3_family_arma_adaga",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 4,
+          "rankCacador": 4,
+          "reinoMurim": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 8,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% Moedas"
+      }
     },
     {
       "id": "v3_arma_espada_da_estrada_antiga",
@@ -4790,11 +7047,26 @@
       "slot": "arma",
       "track": "universal",
       "origin": "new",
-      "rarity": "divino",
-      "balanceStatus": "pending",
+      "rarity": "epico",
+      "balanceStatus": "proposed",
       "modelStatus": "pending",
       "setId": "v3_set_universal_peregrino",
-      "familyId": "v3_family_arma_espada"
+      "familyId": "v3_family_arma_espada",
+      "balance": {
+        "acquisition": "purchase",
+        "priceCoins": 260,
+        "requirement": {
+          "tipo": "qualquer_trilha",
+          "valor": 4,
+          "rankCacador": 4,
+          "reinoMurim": 4
+        },
+        "xpBonusPercent": 0,
+        "coinBonusPercent": 8,
+        "bossDamageBonusPercent": 0,
+        "powerScore": 16,
+        "powerBonusLabel": "+8% Moedas"
+      }
     }
   ],
   "cosmetics": [
@@ -5901,7 +8173,23 @@
       "origin": "new",
       "themeColorHex": "#537b4b",
       "specialty": "xp",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_errante",
@@ -5910,7 +8198,23 @@
       "origin": "new",
       "themeColorHex": "#8b7358",
       "specialty": "coins",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_nuvem",
@@ -5919,7 +8223,23 @@
       "origin": "new",
       "themeColorHex": "#d5dce5",
       "specialty": "xp",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_pinheiro",
@@ -5928,7 +8248,23 @@
       "origin": "new",
       "themeColorHex": "#286456",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_lotus",
@@ -5937,7 +8273,23 @@
       "origin": "new",
       "themeColorHex": "#596174",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_tigre",
@@ -5946,7 +8298,23 @@
       "origin": "new",
       "themeColorHex": "#168c79",
       "specialty": "xp",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_lua",
@@ -5955,7 +8323,23 @@
       "origin": "new",
       "themeColorHex": "#9a6879",
       "specialty": "coins",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_montanha",
@@ -5964,7 +8348,23 @@
       "origin": "new",
       "themeColorHex": "#765b9a",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_murim_chama",
@@ -5973,7 +8373,23 @@
       "origin": "new",
       "themeColorHex": "#d26936",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_recruta",
@@ -5982,7 +8398,23 @@
       "origin": "new",
       "themeColorHex": "#737b87",
       "specialty": "xp",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_batedor",
@@ -5991,7 +8423,23 @@
       "origin": "new",
       "themeColorHex": "#6f805a",
       "specialty": "coins",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_escudeiro",
@@ -6000,7 +8448,23 @@
       "origin": "new",
       "themeColorHex": "#777e87",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_companhia",
@@ -6009,7 +8473,23 @@
       "origin": "new",
       "themeColorHex": "#76604d",
       "specialty": "coins",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_bastiao",
@@ -6018,7 +8498,23 @@
       "origin": "new",
       "themeColorHex": "#52647a",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_vigilia",
@@ -6027,7 +8523,23 @@
       "origin": "new",
       "themeColorHex": "#a4b1c2",
       "specialty": "xp",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_leao",
@@ -6036,7 +8548,23 @@
       "origin": "new",
       "themeColorHex": "#b9ab83",
       "specialty": "coins",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_guarda",
@@ -6045,7 +8573,23 @@
       "origin": "new",
       "themeColorHex": "#963d43",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_cacador_eclipse",
@@ -6054,7 +8598,23 @@
       "origin": "new",
       "themeColorHex": "#414563",
       "specialty": "boss",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 4,
+          "label": "+4% Chefe"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 10,
+          "label": "+10% Chefe"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_universal_viajante_livre",
@@ -6063,7 +8623,23 @@
       "origin": "new",
       "themeColorHex": "#927956",
       "specialty": "xp",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 4,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% XP"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 10,
+          "coinBonusPercent": 0,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% XP"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     },
     {
       "id": "v3_set_universal_peregrino",
@@ -6072,7 +8648,23 @@
       "origin": "new",
       "themeColorHex": "#a88c62",
       "specialty": "coins",
-      "bonusStatus": "pending"
+      "bonusStatus": "proposed",
+      "balance": {
+        "twoPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 4,
+          "bossDamageBonusPercent": 0,
+          "label": "+4% Moedas"
+        },
+        "fourPieceBonus": {
+          "xpBonusPercent": 0,
+          "coinBonusPercent": 10,
+          "bossDamageBonusPercent": 0,
+          "label": "+10% Moedas"
+        },
+        "fivePieceBonus": null,
+        "stacking": "highest_threshold_only"
+      }
     }
   ],
   "families": [
@@ -6496,5 +9088,80 @@
       "pattern": "gêmeas|presas",
       "modelStatus": "pending"
     }
-  ]
+  ],
+  "balancePolicy": {
+    "status": "proposed_not_live",
+    "rarityRedistribution": [
+      {
+        "slot": "elmo",
+        "universal": "v3_elmo_capuz_de_linho_cru",
+        "trackItem": "v3_elmo_coroa_do_leao_de_prata",
+        "from": "mitico",
+        "to": "epico"
+      },
+      {
+        "slot": "elmo",
+        "universal": "v3_elmo_mascara_do_peregrino",
+        "trackItem": "v3_elmo_aureola_do_silencio_eterno",
+        "from": "divino",
+        "to": "epico"
+      },
+      {
+        "slot": "peitoral",
+        "universal": "v3_peitoral_veste_da_estrada_antiga",
+        "trackItem": "v3_peitoral_peitoral_do_leao_de_prata",
+        "from": "divino",
+        "to": "epico"
+      },
+      {
+        "slot": "calca",
+        "universal": "v3_calca_calca_do_peregrino",
+        "trackItem": "v3_calca_calca_da_chama_celeste",
+        "from": "divino",
+        "to": "lendario"
+      },
+      {
+        "slot": "calca",
+        "universal": "v3_calca_calca_da_estrada_antiga",
+        "trackItem": "v3_calca_calca_da_forja_estelar",
+        "from": "divino",
+        "to": "lendario"
+      },
+      {
+        "slot": "botas",
+        "universal": "v3_botas_botas_do_peregrino",
+        "trackItem": "v3_botas_botas_da_chama_celeste",
+        "from": "divino",
+        "to": "lendario"
+      },
+      {
+        "slot": "botas",
+        "universal": "v3_botas_botas_da_estrada_antiga",
+        "trackItem": "v3_botas_botas_da_forja_estelar",
+        "from": "divino",
+        "to": "lendario"
+      },
+      {
+        "slot": "arma",
+        "universal": "v3_arma_adaga_do_peregrino",
+        "trackItem": "v3_arma_espada_da_ultima_vigilia",
+        "from": "mitico",
+        "to": "epico"
+      },
+      {
+        "slot": "arma",
+        "universal": "v3_arma_espada_da_estrada_antiga",
+        "trackItem": "v3_arma_montante_da_forja_estelar",
+        "from": "divino",
+        "to": "epico"
+      }
+    ],
+    "legacy": "unchanged",
+    "newItems": "purchase_only",
+    "universalRequirement": "either_track_meets_its_explicit_threshold",
+    "newSetBonus": "2/4 pieces, highest threshold only",
+    "legacyCape": "preserve until compatibility decision",
+    "integrationGate": "simulate aggregate bonuses and economy before activation; no changes to existing entitlements",
+    "auxiliarySlots": "reduced prices and bonuses"
+  }
 }
