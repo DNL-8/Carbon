@@ -1,0 +1,45 @@
+# Arsenal V3 — plano aprovado
+
+## Estrutura
+
+250 equipamentos principais, distribuídos em cinco slots. Os 26 mantos e capas existentes ficam fora dessa contagem, como cosméticos opcionais; a transição deve preservar propriedade, IDs e benefícios antigos até que a migração seja validada.
+
+| Slot | Murim | Caçador | Universal | Total | IDs antigos preservados | Novos IDs necessários |
+|---|---:|---:|---:|---:|---:|---:|
+| Elmo | 23 | 23 | 4 | 50 | 26 | 24 |
+| Peitoral | 23 | 23 | 4 | 50 | 26 | 24 |
+| Calça | 23 | 23 | 4 | 50 | 0 | 50 |
+| Botas | 23 | 23 | 4 | 50 | 0 | 50 |
+| Arma | 23 | 23 | 4 | 50 | 26 | 24 |
+| Total | 115 | 115 | 20 | 250 | 78 | 172 |
+
+Universais são equipamentos sem requisito exclusivo de uma trilha (não necessariamente gratuitos). Os dois itens iniciais continuam iniciais. A trilha de aquisição não restringe o personagem que pode usar uma peça já possuída.
+
+| Raridade | Por slot | Total |
+|---|---:|---:|
+| Comum | 13 | 65 |
+| Incomum | 11 | 55 |
+| Raro | 9 | 45 |
+| Épico | 7 | 35 |
+| Lendário | 5 | 25 |
+| Mítico | 3 | 15 |
+| Divino | 2 | 10 |
+
+A meta de cinco lendários por slot exige revisar alguns itens antigos: não reduzir silenciosamente sua raridade, preço pago ou benefícios. Planejar a classificação e comunicar diferenças antes da migração. Trinta conjuntos e sessenta famílias visuais são metas, não modelos já entregues.
+
+## Plano de compatibilidade e execução
+
+- [x] Decisão de estrutura, raridades e direção artística.
+- [x] Mapeamento dos 104 IDs existentes, em arsenal-v3-plan.json.
+- [ ] Criar 172 IDs principais adicionais, sem recriar os 78 principais existentes.
+- [ ] Preservar os 26 IDs de capas como cosméticos separados; definir compatibilidade dos bônus e conjuntos legados sem perda.
+- [ ] Definir raridades, aquisição, bônus e balanceamento dos 250 itens; testar todos os requisitos.
+- [ ] Atualizar contratos FastAPI e TypeScript, persistência e migração Alembic reversível, quando necessária.
+- [ ] Adicionar cinco slots no Arsenal e compatibilidade cruzada, validar todos os inventários e conjuntos anteriores.
+- [ ] Integrar modelos modulares, sockets, calças e botas, com testes de encaixe em ambos os personagens.
+- [ ] Carregar apenas os modelos equipados; Ultra 350 mil (corpo 200 mil, detalhes 150 mil), Alto 200 mil como padrão, Médio 100 mil, Econômico 50 mil. Perfis e adaptação gráfica ainda não implementados.
+- [ ] Testar em hardware real e homologar antes da main e do deploy.
+
+Referência Murim: Log-in Murim. Caçador: mercenário medieval europeu, pele marrom média quente. Arte original, não reproduções de ilustrações.
+
+Status: plano aprovado e mapeamento preparatório, sem alteração do catálogo ativo, banco, inventários ou produção.

@@ -1,0 +1,731 @@
+{
+  "version": 3,
+  "status": "approved_plan_not_live",
+  "mainEquipment": 250,
+  "legacyCosmetics": 26,
+  "slots": {
+    "elmo": {
+      "total": 50,
+      "murim": 23,
+      "cacador": 23,
+      "universal": 4,
+      "rarities": {
+        "comum": 13,
+        "incomum": 11,
+        "raro": 9,
+        "epico": 7,
+        "lendario": 5,
+        "mitico": 3,
+        "divino": 2
+      }
+    },
+    "peitoral": {
+      "total": 50,
+      "murim": 23,
+      "cacador": 23,
+      "universal": 4,
+      "rarities": {
+        "comum": 13,
+        "incomum": 11,
+        "raro": 9,
+        "epico": 7,
+        "lendario": 5,
+        "mitico": 3,
+        "divino": 2
+      }
+    },
+    "calca": {
+      "total": 50,
+      "murim": 23,
+      "cacador": 23,
+      "universal": 4,
+      "rarities": {
+        "comum": 13,
+        "incomum": 11,
+        "raro": 9,
+        "epico": 7,
+        "lendario": 5,
+        "mitico": 3,
+        "divino": 2
+      }
+    },
+    "botas": {
+      "total": 50,
+      "murim": 23,
+      "cacador": 23,
+      "universal": 4,
+      "rarities": {
+        "comum": 13,
+        "incomum": 11,
+        "raro": 9,
+        "epico": 7,
+        "lendario": 5,
+        "mitico": 3,
+        "divino": 2
+      }
+    },
+    "arma": {
+      "total": 50,
+      "murim": 23,
+      "cacador": 23,
+      "universal": 4,
+      "rarities": {
+        "comum": 13,
+        "incomum": 11,
+        "raro": 9,
+        "epico": 7,
+        "lendario": 5,
+        "mitico": 3,
+        "divino": 2
+      }
+    }
+  },
+  "legacyMapping": [
+    {
+      "id": "elmo_couro_novato",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "inicial"
+    },
+    {
+      "id": "elmo_faixa_taiyuan",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_visor_rank_f",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_bandana_novico",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_mercador_vidente",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_tiara_qi_basico",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_capacete_rank_d",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_sabio_abissal",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_presa_carmesim",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_mascara_pico",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_monarca",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_coroa_rei_fogo",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_diadema_vida_morte",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_tunica_couro",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_dobok_jin",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_colete_rank_e",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_placa_aco",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_traje_2_classe",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_guarda_taiyuan",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_liga_cacador_c",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_couraca_rubra",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_manto_alquimista",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_manto_pico_supremo",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_monarca",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_dragao_rank_s",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_celestial_vida_morte",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_pano_simples",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_manto_taiyuan",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_sobretudo_cacador",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_sabio_astral",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_estandarte_rank_d",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_flama_iniciante",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_mercador_sombrio",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_asa_carmesim",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_elite_rank_b",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_chama_sul",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_monarca",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_asas_chama_eterna",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_veu_espada_invisivel",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_bastao_treino",
+      "from": "arma",
+      "to": "arma",
+      "track": "inicial"
+    },
+    {
+      "id": "arma_faca_incursao_f",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_espada_ferro_jin",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_adaga_mercador",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_lanca_1_classe",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_katana_rank_c",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_cajado_abissal",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_espada_carmesim",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_espada_qi_pico",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_espada_rank_a_taekyung",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_lanca_rei_fogo",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_presas_monarca",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_espada_invisivel",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_v2_visor_de_reconhecimento",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_capacete_de_cerco",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_mascara_de_carbono",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_lente_de_ambar",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_diadema_de_circuitos",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_capacete_eclipse",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_visor_de_prisma",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_mascara_do_horizonte_negro",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "elmo_v2_faixa_das_folhas",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_v2_tiara_de_bronze_solar",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_v2_mascara_da_garca_rubra",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_v2_coroa_do_patio_celeste",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "elmo_v2_aureola_de_jade_branco",
+      "from": "elmo",
+      "to": "elmo",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_colete_de_patrulha",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_v2_couraca_de_ambar",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_v2_peitoral_de_cerco",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_v2_casaco_de_runas",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_v2_armadura_eclipse_de_campo",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_v2_exotraje_de_ambar_negro",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "armadura_v2_dobok_das_folhas",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_veste_de_cobre_solar",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_tunica_da_rota_de_seda",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_couraca_da_garca_rubra",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_veste_do_ceu_de_jade",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_traje_do_sol_de_bronze",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "armadura_v2_manto_de_jade_imortal",
+      "from": "armadura",
+      "to": "peitoral",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_manto_de_patrulha",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_v2_sobretudo_do_explorador",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_v2_estandarte_de_cerco",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_v2_veu_de_circuitos",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_v2_manto_eclipse_de_campo",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_v2_capa_de_ambar_negro",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "capa_v2_manto_das_folhas",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_faixa_de_seda_solar",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_veu_do_mercado_celeste",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_asas_da_garca_rubra",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_capa_do_ceu_de_jade",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_asas_do_sol_de_bronze",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "capa_v2_veu_de_jade_imortal",
+      "from": "capa",
+      "to": "cosmetico_capa",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_v2_adaga_de_patrulha",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_lamina_do_explorador",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_martelo_de_cerco",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_cajado_de_circuitos",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_sabre_eclipse",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_espada_de_prisma",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_laminas_gemeas_de_ambar",
+      "from": "arma",
+      "to": "arma",
+      "track": "rank_cacador"
+    },
+    {
+      "id": "arma_v2_bastao_das_folhas",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_v2_lanca_de_cobre_solar",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_v2_leque_de_seda_dourada",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_v2_sabre_da_garca_rubra",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_v2_espada_do_ceu_de_jade",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    },
+    {
+      "id": "arma_v2_lamina_de_jade_imortal",
+      "from": "arma",
+      "to": "arma",
+      "track": "reino_murim"
+    }
+  ],
+  "quality": {
+    "ultra": {
+      "body": 200000,
+      "details": 150000,
+      "total": 350000
+    },
+    "high": 200000,
+    "medium": 100000,
+    "economy": 50000,
+    "defaultProfile": "high"
+  },
+  "plannedFamilies": 60,
+  "plannedSets": 30,
+  "policy": {
+    "preserveIds": true,
+    "preserveOwnedItems": true,
+    "crossCharacterEquipment": true,
+    "loadOnlyEquipped": true,
+    "legacyCapeBenefits": "preserve until validated migration",
+    "rarityMigration": "review separately; no silent downgrade",
+    "productionMigration": false
+  }
+}
