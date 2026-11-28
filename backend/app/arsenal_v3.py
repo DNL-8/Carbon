@@ -7,8 +7,13 @@ from sqlalchemy.engine import Connection
 
 from .arsenal import ArmoryAction, mutate_arsenal, read_gear, read_requirement_stats, read_totals
 from .equipment_v3 import (
-    catalog_index, import_legacy_loadout, migrate_owned, preview_acquisition,
-    preview_bonuses, requirement_met, validate_loadout,
+    catalog_index,
+    import_legacy_loadout,
+    migrate_owned,
+    preview_acquisition,
+    preview_bonuses,
+    requirement_met,
+    validate_loadout,
 )
 
 
@@ -22,7 +27,7 @@ def read_v3(db: Connection, user: str, draft: dict) -> dict:
     try:
         equipped = (validate_loadout(row["equipped"], owned, draft) if row else
                     import_legacy_loadout(legacy["equipped"], owned, draft))
-    except ValueError:
+    except (TypeError, ValueError):
         raise HTTPException(409, "Inventário requer revisão; dados preservados") from None
     return {"owned": owned, "newOwned": extra, "equipped": equipped}
 

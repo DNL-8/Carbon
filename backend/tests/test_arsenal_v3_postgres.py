@@ -87,10 +87,9 @@ def test_concurrent_purchase_and_rollback(database):
         futures = [pool.submit(buy) for _ in range(2)]
         assert [f.result(timeout=20) for f in futures] == [{"id": ident}]*2
     other = next(x for x in DRAFT["equipment"] if x["origin"] == "new" and x["id"] != ident)
-    with pytest.raises(RuntimeError):
-        with engine.begin() as db:
-            mutate_v3(db, a, "buy", other["id"], DRAFT)
-            raise RuntimeError("force rollback")
+    with pytest.raises(RuntimeError), engine.begin() as db:
+        mutate_v3(db, a, "buy", other["id"], DRAFT)
+        raise RuntimeError("force rollback")
     with engine.begin() as db:
         assert read_totals(db, a)["coins"] == 10000-price
         assert read_v3(db, a, DRAFT)["newOwned"] == [ident]

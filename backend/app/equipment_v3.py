@@ -51,7 +51,7 @@ def validate_loadout(raw: Mapping, owned: list, draft: dict) -> dict:
 def import_legacy_loadout(raw: dict, owned: list, draft: dict) -> dict:
     """Preview conversion without modifying or overwriting the original saved loadout."""
     if not isinstance(raw, dict):
-        raise ValueError("Conjunto legado inválido")
+        raise TypeError("Conjunto legado inválido")
     legacy = migrate_gear(raw)
     converted = {
         "elmo": legacy["elmo"],
