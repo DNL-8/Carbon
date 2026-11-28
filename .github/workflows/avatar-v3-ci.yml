@@ -5,6 +5,7 @@ on:
     paths:
       - 'frontend/experiments/avatar-v3/anatomy.py'
       - 'frontend/experiments/avatar-v3/rig.py'
+      - 'frontend/experiments/avatar-v3/lod.py'
       - 'frontend/experiments/avatar-v3/validate_mesh.py'
       - 'frontend/experiments/avatar-v3/preview.html'
       - 'frontend/experiments/avatar-v3/desktop.spec.ts'
@@ -16,6 +17,7 @@ on:
       - 'frontend/lib/avatar-v3-pose.ts'
       - 'frontend/lib/avatar-v3-energy.ts'
       - 'frontend/lib/avatar-v3-materials.ts'
+      - 'frontend/lib/avatar-v3-quality.ts'
       - 'frontend/components/arsenal-v3.tsx'
       - 'frontend/tests/avatar-v3-integration.spec.ts'
       - '.github/workflows/avatar-v3-ci.yml'
@@ -102,6 +104,12 @@ jobs:
           assert doc.get('skins') and any(len(skin['joints'])>=21 for skin in doc['skins']), 'missing rig'
           (d/'compression-report.json').write_text(json.dumps({'original_bytes':raw,'optimized_bytes':len(data),'reduction_percent':round(100*(1-len(data)/raw),2)},indent=2))
           PY
+      - name: Comprimir níveis de detalhe
+        run: |
+          dir="$RUNNER_TEMP/avatar-v3/$STYLE"
+          for profile in high medium economy; do
+            npx --yes --package=@gltf-transform/cli@4.5.1 gltf-transform meshopt "$dir/$STYLE-$profile-rigged.glb" "$dir/$STYLE-$profile-optimized.glb" --level medium
+          done
       - name: Renderizar vistas no Blender
         run: |
           env -u LD_LIBRARY_PATH -u PYTHONHOME PYTHONPATH=/usr/lib/python3/dist-packages /usr/bin/blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python frontend/experiments/avatar-v3/anatomy.py -- "$RUNNER_TEMP/avatar-v3" "$STYLE" render
@@ -129,7 +137,7 @@ jobs:
         if: success()
         with:
           name: avatar-v3-runtime-${{ matrix.style }}
-          path: ${{ runner.temp }}/avatar-v3/${{ matrix.style }}/${{ matrix.style }}-optimized.glb
+          path: ${{ runner.temp }}/avatar-v3/${{ matrix.style }}/*-optimized.glb
           retention-days: 7
           if-no-files-found: error
   integration:

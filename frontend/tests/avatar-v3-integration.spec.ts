@@ -4,6 +4,7 @@ import { motionRotations, applyAvatarMotion, applyAvatarPose, MOTION_DURATION } 
 import * as THREE from 'three'
 import { createEnergyAura, ENERGY_COLORS } from '../lib/avatar-v3-energy'
 import { createSurfaceLibrary, createSurfaceTextures, SURFACE_KINDS, TEXTURE_SIZE, withSurfaceUV, surfaceKind } from '../lib/avatar-v3-materials'
+import { QUALITY_BUDGETS, QUALITY_ORDER, assetURL, nextLowerQuality, slowFrameCount } from '../lib/avatar-v3-quality'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
 import { readFileSync } from 'node:fs'
 
@@ -94,22 +95,47 @@ test('mapas PBR determinísticos, UV sem alteração da geometria e liberação 
   expect(library.bytes).toBe(0)
 })
 
+test('perfis e adaptação conservadora sem oscilação',()=>{
+  expect(QUALITY_ORDER.map(q=>QUALITY_BUDGETS[q])).toEqual([350000,200000,100000,50000])
+  expect(nextLowerQuality('ultra')).toBe('high')
+  expect(nextLowerQuality('economy')).toBe('economy')
+  expect(slowFrameCount(10,.016)).toBe(8)
+  expect(slowFrameCount(10,.08)).toBe(11)
+  expect(slowFrameCount(10,2)).toBe(0)
+  expect(assetURL('murim','economy')).toBe('/assets/avatar-v3/murim-economy.glb')
+})
+
 test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',async({page,request})=>{
   test.skip(process.env.MURIM_TEST_AVATAR_V3!=='true','V3 assets not packaged')
-  test.setTimeout(120_000)
+  test.setTimeout(240_000)
   expect((await request.post('http://127.0.0.1:38212/__fixture/reset')).ok()).toBeTruthy()
   page.on('pageerror',error=>console.error('Avatar page error:',error.message))
   page.on('console',message=>{if(message.type()==='error')console.error('Avatar console:',message.text())})
   await login(page,'a')
-  const asset=await page.request.get('/assets/avatar-v3/murim.glb')
+  const asset=await page.request.get('/assets/avatar-v3/murim-high.glb')
   expect(asset.ok()).toBeTruthy()
   expect((await asset.body()).subarray(0,4).toString()).toBe('glTF')
   await page.getByRole('link',{name:'Arsenal',exact:true}).filter({visible:true}).click()
   await page.getByRole('button',{name:'Abrir Arsenal V3 experimental'}).click()
   await page.getByRole('button',{name:'Abrir modelo 3D V3'}).click()
   const metric=page.locator('[data-avatar-v3-style]')
-  await expect.poll(async()=>Number(await metric.getAttribute('data-triangles')),{timeout:45000}).toBeGreaterThan(200000)
-  expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(350000)
+  await expect(metric).toHaveAttribute('data-quality','high')
+  await expect(metric).toHaveAttribute('data-loaded-quality','high',{timeout:45000})
+  expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(200000)
+  await page.getByRole('button',{name:'Ajuste automático'}).click()
+  for(const [label,quality,budget] of [['Econômico','economy',50000],['Médio','medium',100000],['Ultra','ultra',350000]] as const){
+    await page.getByRole('combobox',{name:'Qualidade gráfica'}).click()
+    await page.getByRole('option',{name:label,exact:true}).click()
+    await expect(metric).toHaveAttribute('data-loaded-quality',quality,{timeout:45000})
+    const total=Number(await metric.getAttribute('data-triangles'))
+    expect(total).toBeGreaterThan(0)
+    expect(total).toBeLessThanOrEqual(budget)
+    await expect(metric).toHaveAttribute('data-bones','21')
+    await page.getByRole('button',{name:'Guarda',exact:true}).click()
+    await expect(metric).toHaveAttribute('data-pose-changed','5')
+    await page.getByRole('button',{name:'Neutra',exact:true}).click()
+    await page.screenshot({path:test.info().outputPath('murim-'+quality+'.png'),animations:'disabled'})
+  }
   await expect(metric).toHaveAttribute('data-bones','21')
   const surfaces=JSON.parse(await metric.getAttribute('data-pbr-surfaces')||'[]')
   expect(surfaces).toContain('skin')
@@ -150,8 +176,15 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await page.getByRole('combobox',{name:'Personagem V3'}).click()
   await page.getByRole('option',{name:'Caçador',exact:true}).click()
   await expect(metric).toHaveAttribute('data-avatar-v3-style','cacador')
-  await expect.poll(async()=>Number(await metric.getAttribute('data-triangles')),{timeout:45000}).toBeGreaterThan(200000)
-  expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(350000)
+  await expect(metric).toHaveAttribute('data-loaded-quality','high',{timeout:45000})
+  expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(200000)
+  for(const [label,quality,budget] of [['Econômico','economy',50000],['Médio','medium',100000],['Ultra','ultra',350000]] as const){
+    await page.getByRole('combobox',{name:'Qualidade gráfica'}).click()
+    await page.getByRole('option',{name:label,exact:true}).click()
+    await expect(metric).toHaveAttribute('data-loaded-quality',quality,{timeout:45000})
+    expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(budget)
+    await expect(metric).toHaveAttribute('data-bones','21')
+  }
   await page.getByRole('button',{name:'Aura suave',exact:true}).click()
   await expect(metric).toHaveAttribute('data-energy-particles','24')
   await expect(page.getByText('Mana azul',{exact:true})).toBeVisible()

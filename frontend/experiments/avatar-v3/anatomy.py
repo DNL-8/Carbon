@@ -11,6 +11,7 @@ from pathlib import Path
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from rig import rig_avatar
+from lod import generate_lods
 
 ARGS = sys.argv[sys.argv.index("--")+1:]
 OUT = Path(ARGS[0]).resolve()
@@ -702,5 +703,6 @@ for style in STYLES:
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print('AVATAR_V3_ANATOMY',json.dumps(result),flush=True)
+    generate_lods(style,folder,rig,[desktop]+details)
 if MODE=='generate':
     (OUT/'metrics.json').write_text(json.dumps(reports,indent=2),encoding='utf-8')
