@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
+import { createSurfaceLibrary, surfaceKind, withSurfaceUV, type SurfaceKind } from './avatar-v3-materials'
 import type { ArsenalV3Item } from '../components/arsenal-v3'
 
 export type StyleV3 = 'murim'|'cacador'
@@ -90,7 +91,7 @@ const baseColor=(item:ArsenalV3Item)=>new THREE.Color(palettes[item.track]).lerp
 export function triangles(mesh:THREE.Mesh) {
   return (mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3
 }
-type Assembly = { scene:THREE.Group; triangles:number; visibleTriangles:number; equipment:Record<string,string>; families:Record<string,string>; dispose:()=>void }
+type Assembly = { surfaceKinds:SurfaceKind[];textureBytes:number;uvFallbacks:number;scene:THREE.Group; triangles:number; visibleTriangles:number; equipment:Record<string,string>; families:Record<string,string>; dispose:()=>void }
 
 // The shared high-poly sculpt remains original. The family variants below are procedural
 // prototype attachments, not final hand-sculpted meshes or certified collision-free armor.
@@ -101,8 +102,20 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   const equipment=Object.fromEntries(selected.map(item=>[item.slot,item.id]))
   const materials=new Set<THREE.Material>()
   const geometries=new Set<THREE.BufferGeometry>()
+  const surfaces=createSurfaceLibrary()
+  const uvCache=new Map<THREE.BufferGeometry,THREE.BufferGeometry>()
+  let uvFallbacks=0
+  const ensureUV=(object:THREE.Mesh)=>{
+    const original=object.geometry
+    let ready=uvCache.get(original)
+    if(!ready){ready=withSurfaceUV(original);uvCache.set(original,ready);if(ready!==original){geometries.add(ready);uvFallbacks++}}
+    object.geometry=ready
+  }
   const material=(item:ArsenalV3Item,metal=false,trim=false)=>{
     const m=new THREE.MeshStandardMaterial({color:trim?rarity[item.rarity]:baseColor(item),metalness:metal?.65:.06,roughness:metal?.36:.82})
+    const family=familyOf(item)
+    const kind:SurfaceKind=metal?'metal':['bastao','cajado'].includes(family)?'wood':['couro','capuz'].includes(family)||item.slot==='botas'?'leather':'fabric'
+    surfaces.apply(m,kind)
     materials.add(m);return m
   }
   const itemFor=(name:string)=>{
@@ -122,10 +135,17 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
     else if(name.startsWith('Armor_'))object.visible=Boolean(item&&heavy.has(familyOf(item)))
     else if(name.startsWith('Weapon_'))object.visible=false
     else if(name.startsWith('Cape_'))object.visible=Boolean(item)
-    if(item&&object.visible) {
+    if(object.visible) {
       const replace=(m:THREE.Material)=>{
+        if(!(m instanceof THREE.MeshStandardMaterial))return m
+        const kind=surfaceKind(name,m)
+        if(!kind&&!item)return m
         const clone=m.clone()
-        if(clone instanceof THREE.MeshStandardMaterial){clone.color.lerp(baseColor(item),.65);if(name.startsWith('Helm_')&&families.elmo==='capuz'){clone.metalness=0;clone.roughness=.95}}
+        if(item)clone.color.lerp(baseColor(item),.65)
+        const hood=name.startsWith('Helm_')&&families.elmo==='capuz'
+        if(hood){clone.metalness=0;clone.roughness=.95}
+        const surface=hood?'leather':kind
+        if(surface){surfaces.apply(clone,surface);ensureUV(object)}
         materials.add(clone);return clone
       }
       object.material=Array.isArray(object.material)?object.material.map(replace):replace(object.material)
@@ -222,7 +242,7 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   }
   let total=0,visible=0
   scene.traverse(o=>{if(o instanceof THREE.Mesh){const n=triangles(o);total+=n;if(o.visible)visible+=n}})
-  if(total>350000){for(const g of geometries)g.dispose();for(const m of materials)m.dispose();throw new Error('Orçamento V3 excedido')}
-  return {scene,triangles:total,visibleTriangles:visible,equipment,families,
-    dispose:()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose()}}
+  if(total>350000){for(const g of geometries)g.dispose();for(const m of materials)m.dispose();surfaces.dispose();throw new Error('Orçamento V3 excedido')}
+  return {scene,triangles:total,visibleTriangles:visible,equipment,families,surfaceKinds:surfaces.kinds,textureBytes:surfaces.bytes,uvFallbacks,
+    dispose:()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose();surfaces.dispose()}}
 }

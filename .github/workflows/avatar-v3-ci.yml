@@ -15,6 +15,7 @@ on:
       - 'frontend/lib/avatar-v3-visual.ts'
       - 'frontend/lib/avatar-v3-pose.ts'
       - 'frontend/lib/avatar-v3-energy.ts'
+      - 'frontend/lib/avatar-v3-materials.ts'
       - 'frontend/components/arsenal-v3.tsx'
       - 'frontend/tests/avatar-v3-integration.spec.ts'
       - '.github/workflows/avatar-v3-ci.yml'

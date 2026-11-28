@@ -3,6 +3,7 @@ import { login } from './google-login'
 import { motionRotations, applyAvatarMotion, applyAvatarPose, MOTION_DURATION } from '../lib/avatar-v3-pose'
 import * as THREE from 'three'
 import { createEnergyAura, ENERGY_COLORS } from '../lib/avatar-v3-energy'
+import { createSurfaceLibrary, createSurfaceTextures, SURFACE_KINDS, TEXTURE_SIZE, withSurfaceUV, surfaceKind } from '../lib/avatar-v3-materials'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
 import { readFileSync } from 'node:fs'
 
@@ -64,6 +65,34 @@ test('Qi e Mana têm geometria limitada, cores próprias e partículas finitas',
   }
 })
 
+test('mapas PBR determinísticos, UV sem alteração da geometria e liberação de memória',()=>{
+  const material=new THREE.MeshStandardMaterial({name:'Mercenary dark skin',color:'#996644'})
+  expect(surfaceKind('murim_desktop_blockout',material)).toBe('skin')
+  const original=material.color.clone(),library=createSurfaceLibrary()
+  for(const kind of SURFACE_KINDS){
+    const first=createSurfaceTextures(kind),second=createSurfaceTextures(kind)
+    expect(first.color.image.data).toEqual(second.color.image.data)
+    expect(first.normal.image.data.length).toBe(TEXTURE_SIZE*TEXTURE_SIZE*4)
+    expect(first.color.colorSpace).toBe(THREE.SRGBColorSpace)
+    expect(first.roughness.colorSpace).toBe(THREE.NoColorSpace)
+    library.apply(material,kind)
+    for(const maps of [first,second]){maps.color.dispose();maps.roughness.dispose();maps.normal.dispose()}
+  }
+  expect(material.color.equals(original)).toBe(true)
+  expect(library.kinds).toHaveLength(6)
+  expect(library.bytes).toBeLessThanOrEqual(1200000)
+  const source=new THREE.BoxGeometry()
+  source.deleteAttribute('uv')
+  const mapped=withSurfaceUV(source)
+  expect(mapped).not.toBe(source)
+  expect(source.getAttribute('uv')).toBeUndefined()
+  expect(mapped.getAttribute('uv').count).toBe(source.getAttribute('position').count)
+  expect(mapped.index?.count).toBe(source.index?.count)
+  expect(withSurfaceUV(mapped)).toBe(mapped)
+  mapped.dispose();source.dispose();material.dispose();library.dispose()
+  expect(library.bytes).toBe(0)
+})
+
 test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',async({page,request})=>{
   test.skip(process.env.MURIM_TEST_AVATAR_V3!=='true','V3 assets not packaged')
   test.setTimeout(120_000)
@@ -81,6 +110,11 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await expect.poll(async()=>Number(await metric.getAttribute('data-triangles')),{timeout:45000}).toBeGreaterThan(200000)
   expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(350000)
   await expect(metric).toHaveAttribute('data-bones','21')
+  const surfaces=JSON.parse(await metric.getAttribute('data-pbr-surfaces')||'[]')
+  expect(surfaces).toContain('skin')
+  expect(surfaces).toContain('fabric')
+  expect(Number(await metric.getAttribute('data-texture-bytes'))).toBeGreaterThan(0)
+  expect(Number(await metric.getAttribute('data-texture-bytes'))).toBeLessThanOrEqual(1200000)
   await page.getByRole('button',{name:'Guarda',exact:true}).click()
   await expect(metric).toHaveAttribute('data-pose-changed','5')
   await page.getByRole('button',{name:'Neutra',exact:true}).click()

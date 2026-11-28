@@ -10,7 +10,7 @@ import { applyAvatarPose, applyAvatarMotion, MOTION_DURATION, type AvatarMotion,
 import { createEnergyAura, type EnergyQuality } from '../lib/avatar-v3-energy'
 import type { ArsenalV3Item } from './arsenal-v3'
 
-type Metrics = {energyTriangles:number;particles:number;bones:number;poseChanged:number;triangles:number;visibleTriangles:number;equipment:Record<string,string>;families:Record<string,string>}
+type Metrics = {surfaceKinds:string[];textureBytes:number;uvFallbacks:number;energyTriangles:number;particles:number;bones:number;poseChanged:number;triangles:number;visibleTriangles:number;equipment:Record<string,string>;families:Record<string,string>}
 class AvatarError extends Component<{children:ReactNode},{failed:boolean}> {
   state={failed:false}
   static getDerivedStateFromError(){return {failed:true}}
@@ -44,7 +44,7 @@ function Model({style,selected,angle,pose,motion,energy,onMetrics,onFinished}:{s
     aura?.update(0,motion)
     const energyTriangles=aura?.triangles??0
     if(assembly.triangles+energyTriangles>350000)throw new Error('Orçamento V3 com energia excedido')
-    onMetrics({energyTriangles,particles:aura?.particles??0,bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles+energyTriangles,visibleTriangles:assembly.visibleTriangles+energyTriangles,equipment:assembly.equipment,families:assembly.families})
+    onMetrics({surfaceKinds:assembly.surfaceKinds,textureBytes:assembly.textureBytes,uvFallbacks:assembly.uvFallbacks,energyTriangles,particles:aura?.particles??0,bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles+energyTriangles,visibleTriangles:assembly.visibleTriangles+energyTriangles,equipment:assembly.equipment,families:assembly.families})
     invalidate()
   },[assembly,pose,motion,style,aura,onMetrics,invalidate])
   useEffect(()=>()=>assembly.dispose(),[assembly])
@@ -67,7 +67,7 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
   const startMotion=(next:AvatarMotion)=>{if(!reduced)setMotion(next)}
   const [metrics,setMetrics]=useState<Metrics>()
   return <Box component="section" aria-label="Modelo 3D V3" sx={{border:1,borderColor:'divider',p:1,minWidth:0}}>
-    <Typography variant="caption">Protótipo 3D V3 · somente os equipamentos selecionados · rig anatômico experimental</Typography>
+    <Typography variant="caption">Protótipo 3D V3 · somente os equipamentos selecionados · rig e materiais PBR experimentais</Typography>
     <ButtonGroup size="small" aria-label="Câmera V3">
       <Button onClick={()=>setAngle(v=>v-Math.PI/4)}>Girar esquerda</Button>
       <Button onClick={()=>setAngle(0)}>Frente</Button>
@@ -100,6 +100,7 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
       </Box>
     </AvatarError>
     <Typography role="status" data-avatar-v3-style={style} data-triangles={metrics?.triangles??0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
+      data-pbr-surfaces={JSON.stringify(metrics?.surfaceKinds??[])} data-texture-bytes={metrics?.textureBytes??0} data-uv-fallbacks={metrics?.uvFallbacks??0}
       data-visible-triangles={metrics?.visibleTriangles??0} data-equipment={JSON.stringify(metrics?.equipment??{})}
       data-families={JSON.stringify(metrics?.families??{})}>
       {metrics?metrics.triangles.toLocaleString('pt-BR')+' triângulos no protótipo':'Carregando modelo V3…'}
