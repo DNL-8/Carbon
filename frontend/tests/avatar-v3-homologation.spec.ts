@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { login, origin } from './google-login'
 import { assembleV3, equipmentColor, familyOf, triangles } from '../lib/avatar-v3-visual'
 import { maskCoveredSkin } from '../lib/avatar-v3-skin-mask'
+import { summarizeFrameTimes } from '../lib/avatar-v3-performance'
 import { applyAvatarMotion } from '../lib/avatar-v3-pose'
 import { QUALITY_BUDGETS, QUALITY_ORDER } from '../lib/avatar-v3-quality'
 import type { ArsenalV3Data, ArsenalV3Item } from '../components/arsenal-v3'
@@ -11,6 +12,12 @@ test.use({launchOptions:{args:['--use-angle=swiftshader','--enable-unsafe-swifts
 const path='/api/arsenal/v3'
 const slots=['elmo','peitoral','calca','botas','arma','cosmetico_capa'] as const
 const headers={Origin:origin,'X-Murim-Owner':'python-auth-browser-a'}
+
+test('estatísticas locais de intervalos de quadro',()=>{
+  expect(summarizeFrameTimes([])).toBeNull()
+  expect(summarizeFrameTimes([10,20,30,40,NaN,-1,0])).toEqual({frames:4,medianFps:40,p95Ms:40})
+  expect(summarizeFrameTimes(Array(60).fill(1000/60))).toEqual({frames:60,medianFps:60,p95Ms:16.7})
+})
 
 test('máscara preserva triângulos expostos e não modifica a malha original',()=>{
   const source=new THREE.BufferGeometry()
@@ -178,6 +185,22 @@ test('conjunto completo misto, compra real, persistência e dois personagens',as
     for(let i=0;i<2;i++)await page.getByRole('button',{name:'Girar direita'}).click()
     await canvas.screenshot({path:info.outputPath('misto-'+style+'-costas.png'),animations:'disabled'})
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  }
+  if(info.project.name==='desktop'){
+    await page.getByText('Diagnóstico de desempenho',{exact:true}).click()
+    await page.getByRole('button',{name:'Medir 30 segundos'}).click()
+    await expect(page.getByRole('button',{name:'Cancelar medição'})).toBeVisible()
+    await expect(page.getByRole('button',{name:'Girar direita'})).toBeDisabled()
+    await page.getByRole('button',{name:'Cancelar medição'}).click()
+    await expect(page.getByText('Medição interrompida. Inicie novamente.')).toBeVisible()
+    await page.getByRole('button',{name:'Medir 30 segundos'}).click()
+    const report=page.locator('[data-avatar-v3-audit]')
+    await expect(report).toBeVisible({timeout:60000})
+    const result=JSON.parse(await report.getAttribute('data-avatar-v3-audit')||'{}')
+    for(const key of ['frames','medianFps','p95Ms','width','height','drawCalls','geometries','textures'])expect(result[key],key).toBeGreaterThan(0)
+    await info.attach('software-renderer-frame-audit',{body:JSON.stringify(result,null,2),contentType:'application/json'})
+    console.log('AVATAR_V3_FRAME_AUDIT_SOFTWARE',JSON.stringify(result))
+    await expect(metric).toHaveAttribute('data-motion','stopped')
   }
   await page.getByRole('button',{name:'Fechar modelo 3D V3'}).click()
   await expect(page.locator('[data-avatar-v3-style]')).toHaveCount(0)

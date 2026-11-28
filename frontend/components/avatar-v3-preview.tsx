@@ -1,6 +1,6 @@
 'use client'
 
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, Box, Button, ButtonGroup, MenuItem, TextField, Typography } from '@mui/material'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -9,6 +9,7 @@ import { assembleV3, type StyleV3 } from '../lib/avatar-v3-visual'
 import { applyAvatarPose, applyAvatarMotion, MOTION_DURATION, type AvatarMotion, type AvatarPose } from '../lib/avatar-v3-pose'
 import { createEnergyAura, type EnergyQuality } from '../lib/avatar-v3-energy'
 import { QUALITY_BUDGETS, QUALITY_LABELS, QUALITY_ORDER, assetURL, nextLowerQuality, slowFrameCount, type AvatarQuality } from '../lib/avatar-v3-quality'
+import { AUDIT_MS, summarizeFrameTimes, type FrameAuditResult } from '../lib/avatar-v3-performance'
 import type { ArsenalV3Item } from './arsenal-v3'
 
 type Metrics = {exposedSkinRegions:{head:number;leftHand:number;rightHand:number};maskedSkinTriangles:number;quality:AvatarQuality;surfaceKinds:string[];textureBytes:number;uvFallbacks:number;energyTriangles:number;particles:number;bones:number;poseChanged:number;triangles:number;visibleTriangles:number;equipment:Record<string,string>;families:Record<string,string>}
@@ -17,7 +18,37 @@ class AvatarError extends Component<{children:ReactNode},{failed:boolean}> {
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed?<Alert severity="warning">Modelo V3 indisponível neste dispositivo ou pacote. O Arsenal clássico permanece disponível.</Alert>:this.props.children}
 }
-function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowngrade,onMetrics,onFinished}:{style:StyleV3;selected:readonly ArsenalV3Item[];angle:number;pose:AvatarPose;motion:AvatarMotion|null;energy:EnergyQuality;quality:AvatarQuality;adaptive:boolean;onDowngrade:()=>void;onMetrics:(value:Metrics)=>void;onFinished:()=>void}){
+function FrameAudit({active,onFinish,assemblyKey}:{active:boolean;onFinish:(result:FrameAuditResult|null)=>void;assemblyKey:string}){
+  const gl=useThree(state=>state.gl)
+  const sample=useRef<{start:number;last:number;frames:number[];done:boolean;key:string}>({start:0,last:0,frames:[],done:false,key:''})
+  useEffect(()=>{
+    sample.current={start:0,last:0,frames:[],done:false,key:''}
+    if(!active)return
+    const abort=()=>{if(!sample.current.done){sample.current.done=true;onFinish(null)}}
+    const visibility=()=>{if(document.hidden)abort()}
+    document.addEventListener('visibilitychange',visibility)
+    gl.domElement.addEventListener('webglcontextlost',abort)
+    visibility()
+    return ()=>{
+      document.removeEventListener('visibilitychange',visibility)
+      gl.domElement.removeEventListener('webglcontextlost',abort)
+    }
+  },[active,gl,onFinish])
+  useFrame(()=>{
+    if(!active||sample.current.done)return
+    const s=sample.current,now=performance.now()
+    if(!s.start){s.start=now;s.last=now;s.key=assemblyKey;return}
+    if(s.key!==assemblyKey){s.done=true;onFinish(null);return}
+    if(now-s.start<=1000){s.last=now;return}
+    s.frames.push(now-s.last);s.last=now
+    if(now-s.start<1000+AUDIT_MS)return
+    s.done=true
+    const result=summarizeFrameTimes(s.frames)
+    onFinish(result?{...result,width:gl.domElement.width,height:gl.domElement.height,drawCalls:gl.info.render.calls,geometries:gl.info.memory.geometries,textures:gl.info.memory.textures}:null)
+  })
+  return null
+}
+function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowngrade,onMetrics,onFinished,auditing,onAuditFinish}:{style:StyleV3;selected:readonly ArsenalV3Item[];angle:number;pose:AvatarPose;motion:AvatarMotion|null;energy:EnergyQuality;quality:AvatarQuality;adaptive:boolean;onDowngrade:()=>void;onMetrics:(value:Metrics)=>void;onFinished:()=>void;auditing:boolean;onAuditFinish:(result:FrameAuditResult|null)=>void}){
   const gltf=useLoader(GLTFLoader,assetURL(style,quality),loader=>loader.setMeshoptDecoder(MeshoptDecoder))
   const assembly=useMemo(()=>assembleV3(gltf.scene,style,selected),[gltf.scene,style,selected])
   const aura=useMemo(()=>createEnergyAura(style,energy),[style,energy])
@@ -34,7 +65,7 @@ function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowng
       if(slow.current>=45){finished.current=true;onDowngrade();return}
     }
     sample.current+=Math.min(delta,.1)
-    if(sample.current>=1/30||elapsed.current>=MOTION_DURATION[motion]){
+    if(sample.current>=1/30||(motion==='attack'&&elapsed.current>=MOTION_DURATION.attack)){
       sample.current=0
       applyAvatarMotion(assembly.scene,motion,elapsed.current,style)
       aura?.update(elapsed.current,motion)
@@ -56,7 +87,7 @@ function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowng
   },[assembly,pose,motion,style,aura,quality,onMetrics,invalidate])
   useEffect(()=>()=>assembly.dispose(),[assembly])
   useEffect(()=>()=>aura?.dispose(),[aura])
-  return <group rotation={[0,angle,0]}><primitive object={assembly.scene} dispose={null}/>{aura&&<primitive object={aura.group} dispose={null}/>}</group>
+  return <group rotation={[0,angle,0]}><primitive object={assembly.scene} dispose={null}/>{aura&&<primitive object={aura.group} dispose={null}/>}<FrameAudit active={auditing} assemblyKey={JSON.stringify(assembly.equipment)} onFinish={onAuditFinish}/></group>
 }
 export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonly ArsenalV3Item[]}){
   const [angle,setAngle]=useState(0)
@@ -66,45 +97,61 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
   const [quality,setQuality]=useState<AvatarQuality>('high')
   const [adaptive,setAdaptive]=useState(true)
   const [reduced,setReduced]=useState(false)
+  const [auditing,setAuditing]=useState(false)
+  const [auditResult,setAuditResult]=useState<FrameAuditResult|null>(null)
+  const [auditLabel,setAuditLabel]=useState('')
+  const [auditInterrupted,setAuditInterrupted]=useState(false)
+  const finishAudit=useCallback((result:FrameAuditResult|null)=>{setAuditing(false);setMotion(null);setAuditResult(result);setAuditInterrupted(!result)},[])
   useEffect(()=>{
     const media=window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync=()=>{setReduced(media.matches);if(media.matches)setMotion(null)}
+    const sync=()=>{setReduced(media.matches);if(media.matches){setMotion(null);setAuditing(false)}}
     sync();media.addEventListener('change',sync)
     return ()=>media.removeEventListener('change',sync)
   },[])
   const selectPose=(next:AvatarPose)=>{setMotion(null);setPose(next)}
   const startMotion=(next:AvatarMotion)=>{if(!reduced)setMotion(next)}
   const [metrics,setMetrics]=useState<Metrics>()
+  const startAudit=()=>{setAuditLabel(QUALITY_LABELS[quality]+' · aura '+energy);setAuditResult(null);setAuditInterrupted(false);setMotion('idle');setAuditing(true)}
   return <Box component="section" aria-label="Modelo 3D V3" sx={{border:1,borderColor:'divider',p:1,minWidth:0}}>
     <Typography variant="caption">Protótipo 3D V3 · somente os equipamentos selecionados · rig e materiais PBR experimentais</Typography>
     <ButtonGroup size="small" aria-label="Câmera V3">
-      <Button onClick={()=>setAngle(v=>v-Math.PI/4)}>Girar esquerda</Button>
-      <Button onClick={()=>setAngle(0)}>Frente</Button>
-      <Button onClick={()=>setAngle(v=>v+Math.PI/4)}>Girar direita</Button>
+      <Button disabled={auditing} onClick={()=>setAngle(v=>v-Math.PI/4)}>Girar esquerda</Button>
+      <Button disabled={auditing} onClick={()=>setAngle(0)}>Frente</Button>
+      <Button disabled={auditing} onClick={()=>setAngle(v=>v+Math.PI/4)}>Girar direita</Button>
     </ButtonGroup>
-    <ButtonGroup size="small" aria-label="Pose V3"><Button aria-pressed={pose==='rest'} onClick={()=>selectPose('rest')}>Neutra</Button><Button aria-pressed={pose==='guard'} onClick={()=>selectPose('guard')}>Guarda</Button></ButtonGroup>
+    <ButtonGroup size="small" aria-label="Pose V3"><Button disabled={auditing} aria-pressed={pose==='rest'} onClick={()=>selectPose('rest')}>Neutra</Button><Button disabled={auditing} aria-pressed={pose==='guard'} onClick={()=>selectPose('guard')}>Guarda</Button></ButtonGroup>
     <Box sx={{display:'flex',flexWrap:'wrap',gap:1}} role="group" aria-label="Animações V3">
-      <Button size="small" variant="outlined" disabled={reduced} aria-pressed={motion==='idle'} onClick={()=>startMotion('idle')}>Respiração</Button>
-      <Button size="small" variant="outlined" disabled={reduced||motion==='attack'} aria-pressed={motion==='attack'} onClick={()=>startMotion('attack')}>Ataque</Button>
-      <Button size="small" variant="outlined" disabled={reduced} aria-pressed={motion==='cultivate'} onClick={()=>startMotion('cultivate')}>{style==='murim'?'Cultivo':'Concentração'}</Button>
-      <Button size="small" disabled={!motion} onClick={()=>setMotion(null)}>Parar animação</Button>
+      <Button size="small" variant="outlined" disabled={reduced||auditing} aria-pressed={motion==='idle'} onClick={()=>startMotion('idle')}>Respiração</Button>
+      <Button size="small" variant="outlined" disabled={reduced||auditing||motion==='attack'} aria-pressed={motion==='attack'} onClick={()=>startMotion('attack')}>Ataque</Button>
+      <Button size="small" variant="outlined" disabled={reduced||auditing} aria-pressed={motion==='cultivate'} onClick={()=>startMotion('cultivate')}>{style==='murim'?'Cultivo':'Concentração'}</Button>
+      <Button size="small" disabled={!motion||auditing} onClick={()=>setMotion(null)}>Parar animação</Button>
     </Box>
     {reduced&&<Typography variant="caption">Movimento reduzido: use as poses estáticas.</Typography>}
     <Box sx={{display:'flex',flexWrap:'wrap',gap:1,alignItems:'center'}} role="group" aria-label="Energia V3">
       <Typography variant="caption">{style==='murim'?'Qi dourado':'Mana azul'}</Typography>
-      <Button size="small" aria-pressed={energy==='off'} onClick={()=>setEnergy('off')}>Sem aura</Button>
-      <Button size="small" aria-pressed={energy==='low'} onClick={()=>setEnergy('low')}>Aura suave</Button>
-      <Button size="small" aria-pressed={energy==='high'} onClick={()=>setEnergy('high')}>Aura intensa</Button>
+      <Button size="small" disabled={auditing} aria-pressed={energy==='off'} onClick={()=>setEnergy('off')}>Sem aura</Button>
+      <Button size="small" disabled={auditing} aria-pressed={energy==='low'} onClick={()=>setEnergy('low')}>Aura suave</Button>
+      <Button size="small" disabled={auditing} aria-pressed={energy==='high'} onClick={()=>setEnergy('high')}>Aura intensa</Button>
     </Box>
     <Box sx={{display:'flex',flexWrap:'wrap',gap:1,alignItems:'center'}} role="group" aria-label="Qualidade gráfica V3">
-      <TextField select size="small" label="Qualidade gráfica" value={quality} onChange={e=>{setMotion(null);setQuality(e.target.value as AvatarQuality)}}>
+      <TextField select disabled={auditing} size="small" label="Qualidade gráfica" value={quality} onChange={e=>{setMotion(null);setQuality(e.target.value as AvatarQuality)}}>
         {QUALITY_ORDER.map(q=><MenuItem key={q} value={q}>{QUALITY_LABELS[q]}</MenuItem>)}
       </TextField>
-      <Button size="small" variant="outlined" aria-pressed={adaptive} onClick={()=>setAdaptive(v=>!v)}>Ajuste automático</Button>
+      <Button size="small" variant="outlined" disabled={auditing} aria-pressed={adaptive} onClick={()=>setAdaptive(v=>!v)}>Ajuste automático</Button>
       <Typography variant="caption">Limite: {QUALITY_BUDGETS[quality].toLocaleString('pt-BR')} triângulos</Typography>
     </Box>
+    <Box component="details" sx={{p:1,border:1,borderColor:'divider',borderRadius:1}}>
+      <Typography component="summary" variant="body2" sx={{cursor:'pointer'}}>Diagnóstico de desempenho</Typography>
+      <Typography variant="caption" component="p">Mede 30 segundos de respiração com a qualidade atual, sem ajuste automático. Mantenha esta aba em primeiro plano. Nenhum dado é enviado.</Typography>
+      {auditing?<Button size="small" onClick={()=>finishAudit(null)}>Cancelar medição</Button>:<Button size="small" disabled={reduced||metrics?.quality!==quality} onClick={startAudit}>Medir 30 segundos</Button>}
+      {auditing&&<Typography role="status">Medição em andamento…</Typography>}
+      {auditInterrupted&&<Typography variant="caption" component="p">Medição interrompida. Inicie novamente.</Typography>}
+      {auditResult&&<Typography component="p" variant="caption" data-avatar-v3-audit={JSON.stringify(auditResult)}>
+        {auditLabel} · {auditResult.medianFps} FPS mediano · p95 {auditResult.p95Ms} ms · {auditResult.frames} quadros · {auditResult.width}×{auditResult.height} px · {auditResult.drawCalls} chamadas de desenho · {auditResult.geometries} geometrias / {auditResult.textures} texturas no renderer (não são bytes de VRAM).
+      </Typography>}
+    </Box>
     <AvatarError key={style+'-'+quality}>
-      <Box sx={{height:{xs:360,md:480},backgroundColor:'#15171d'}}>
+      <Box sx={{height:{xs:360,md:480},maxWidth:680,mx:'auto',backgroundColor:'#15171d'}}>
         <Canvas frameloop="demand" dpr={1} camera={{position:[0,1.0,3.5],fov:34,near:.01,far:30}}
           onCreated={({camera})=>camera.lookAt(0,.93,0)} fallback={<Typography>WebGL indisponível.</Typography>}>
           <color attach="background" args={['#15171d']}/>
@@ -112,7 +159,7 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
           <directionalLight position={[3,4,4]} color="#fff0db" intensity={2.6}/>
           <directionalLight position={[-3,2,2]} color="#c5d7ee" intensity={.65}/>
           <directionalLight position={[-3,2,-3]} color="#99baff" intensity={1.65}/>
-          <Suspense fallback={null}><Model style={style} selected={selected} angle={angle} pose={pose} motion={motion} energy={energy} quality={quality} adaptive={adaptive} onDowngrade={()=>{setMotion(null);setQuality(nextLowerQuality)}} onMetrics={setMetrics} onFinished={()=>{setPose('guard');setMotion(null)}}/></Suspense>
+          <Suspense fallback={null}><Model style={style} selected={selected} angle={angle} pose={pose} motion={motion} energy={energy} quality={quality} adaptive={adaptive&&!auditing} auditing={auditing} onAuditFinish={finishAudit} onDowngrade={()=>{setMotion(null);setQuality(nextLowerQuality)}} onMetrics={setMetrics} onFinished={()=>{setPose('guard');setMotion(null)}}/></Suspense>
         </Canvas>
       </Box>
     </AvatarError>
