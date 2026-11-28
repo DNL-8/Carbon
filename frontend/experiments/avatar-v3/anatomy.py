@@ -400,6 +400,87 @@ def clothing_details(style):
                 (.78,s*.126*w,.006,.116*w,.151*m),(.98,s*.103*w,0,.102*w,.157*m)],cloth,folds=10,amp=.055,n=48)
     return parts
 
+def armor_details(style):
+    """Removable, thick curved plates. Static prototype, not collision-certified."""
+    hunter=style=='cacador'
+    w=1.10 if hunter else .97
+    mass=1.12 if hunter else .95
+    parts=[]
+    def material(name,color,metal,rough):
+        mat=bpy.data.materials.new(name);mat.diffuse_color=(*color,1);mat.use_nodes=True
+        shader=mat.node_tree.nodes.get('Principled BSDF')
+        shader.inputs['Base Color'].default_value=(*color,1)
+        shader.inputs['Metallic'].default_value=metal
+        shader.inputs['Roughness'].default_value=rough
+        return mat
+    plate=material('Mercenary aged steel' if hunter else 'Murim dark bronze',(.27,.30,.34) if hunter else (.12,.076,.037),.81,.42)
+    edge=material('Mercenary steel edges' if hunter else 'Murim gilded bronze',(.40,.43,.46) if hunter else (.49,.26,.058),.75,.36)
+    leather=material('Armor dark leather',(.065,.037,.022),0,.85)
+    def attach(obj,mat):
+        obj.data.materials.append(mat)
+        for f in obj.data.polygons:f.use_smooth=True
+        parts.append(obj);return obj
+    def rivet(name,center,radii,mat=edge):
+        return attach(ellipsoid(name,center,radii,segments=12,rings=8),mat)
+    def patch(name,rings,start,end,mat,thick=.006,n=40):
+        # Each ring is z,x,y,rx,ry. A thick closed sector with bridged boundaries.
+        # The angular span is less than 360 degrees, even for the crown.
+        verts=[];faces=[];nr=len(rings);stride=n+1;layer=nr*stride
+        for inset in (0,thick):
+            for z,x,y,rx,ry in rings:
+                assert rx>inset and ry>inset
+                for i in range(stride):
+                    theta=start+(end-start)*i/n
+                    verts.append((x+(rx-inset)*math.sin(theta),y-(ry-inset)*math.cos(theta),z))
+        for k in range(nr-1):
+            for i in range(n):
+                a=k*stride+i;b=a+1;c=b+stride;d=a+stride
+                faces.append((a,b,c,d));faces.append((d+layer,c+layer,b+layer,a+layer))
+        for i in range(n):
+            for k in (0,nr-1):
+                a=k*stride+i;b=a+1;faces.append((a,b,b+layer,a+layer))
+        for k in range(nr-1):
+            for i in (0,n):
+                a=k*stride+i;b=a+stride;faces.append((a,b,b+layer,a+layer))
+        mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+        bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
+        obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj)
+        return attach(obj,mat)
+    # Open-faced medieval helm / martial headpiece. Brow is above eye line 1.733.
+    crown=[(1.766,0,.012,.129*w,.128),(1.804,0,.015,.134*w,.132),
+           (1.856,0,.015,.117*w,.112),(1.899,0,.016,.080*w,.078),
+           (1.925 if hunter else 1.918,0,.018,.027,.027)]
+    patch('Helm_Crown',crown,-math.pi+.025,math.pi-.025,plate,n=64)
+    patch('Helm_Brow',[(1.759,0,.012,.134*w,.135),(1.775,0,.012,.138*w,.137)],-1.40,1.40,edge,n=48)
+    patch('Helm_NeckGuard',[(1.665,0,.020,.117*w,.118),(1.723,0,.019,.132*w,.13),(1.762,0,.018,.133*w,.132)],1.38,4.88,plate,n=48)
+    for sign,side in [(-1,'L'),(1,'R')]:
+        patch('Helm_Cheek_'+side,[(1.675,0,.014,.113*w,.123),(1.709,0,.014,.127*w,.133),(1.747,0,.014,.135*w,.137)],sign*1.00-.22,sign*1.00+.22,edge,n=18)
+        for j in range(3):
+            theta=sign*(.57+j*.22)
+            rivet(f'Helm_Rivet_{side}_{j}',(.139*w*math.sin(theta),.012-.138*math.cos(theta),1.768),(.004,.004,.004))
+    rivet('Helm_Crest',(0,-.126,1.799),(.018,.011,.027),edge)
+    # Layered torso: steel breastplate for hunter, segmented martial cuirass for Murim.
+    for i,(lo,hi,rx,ry) in enumerate([(1.30,1.46,.270,.191),(1.19,1.32,.243,.183),(1.08,1.21,.208,.170)]):
+        rings=[(lo,0,.004,rx*w*.95,ry*mass*.95),((lo+hi)/2,0,.004,rx*w,ry*mass),(hi,0,.006,rx*w*.94,ry*mass*.95)]
+        patch(f'Armor_Chest_{i}',rings,-1.40,1.40,plate,n=64)
+        patch(f'Armor_Back_{i}',[(z,x,y,r,depth*.97) for z,x,y,r,depth in rings],1.63,4.65,plate,n=48)
+        patch(f'Armor_Edge_{i}',[(lo+.004,0,.004,rx*w*.96,ry*mass*.97),(lo+.017,0,.004,rx*w*.98,ry*mass*.99)],-1.40,1.40,edge,n=48)
+        for side in (-1,1):
+            for j in range(4):
+                theta=side*(.34+j*.27)
+                rivet(f'Armor_ChestRivet_{i}_{side}_{j}',(rx*w*math.sin(theta),.004-ry*mass*math.cos(theta), (lo+hi)/2),(.004,.005,.004))
+    for s,side in [(-1,'L'),(1,'R')]:
+        # Overlapping shoulder lames, bracers and greaves remain separate for future rig.
+        for i in range(3):
+            x=s*(.234+.032*i)*w;z=1.43-.052*i
+            patch(f'Armor_Pauldron_{side}_{i}',[(z-.04,x,0,.112*mass,.115*mass),(z,x,0,.118*mass,.119*mass),(z+.045,x,0,.077*mass,.081*mass)],-1.58,1.58,plate,n=36)
+        patch('Armor_Bracer_'+side,[(1.00,s*.447*w,-.009,.060*mass,.062*mass),(1.085,s*.407*w,0,.077*mass,.078*mass),(1.145,s*.378*w,0,.076*mass,.079*mass)],-1.57,1.57,plate,n=40)
+        patch('Armor_BracerRim_'+side,[(1.005,s*.444*w,-.008,.063*mass,.065*mass),(1.025,s*.435*w,-.006,.068*mass,.070*mass)],-1.62,1.62,edge,n=28)
+        patch('Armor_Greave_'+side,[(.33,s*.105*w,.01,.103*mass,.110*mass),(.43,s*.106*w,-.005,.092*mass,.101*mass),(.53,s*.107*w,-.010,.095*mass,.101*mass)],-1.45,1.45,plate,n=36)
+        rivet('Armor_Knee_'+side,(s*.107*w,-.113*mass,.53),(.075*mass,.024,.049),edge)
+        patch('Armor_Hip_'+side,[(.81,s*.14*w,.009,.117*w,.164*mass),(.90,s*.125*w,.005,.121*w,.173*mass),(.99,s*.107*w,0,.102*w,.169*mass)],-1.38,1.38,plate,n=36)
+    return parts
+
 def stats(obj):
     obj.data.calc_loop_triangles()
     bm=bmesh.new()
@@ -433,11 +514,16 @@ def render(body, style, folder):
     scene.camera=camera
     camera.data.type='ORTHO'
     camera.data.ortho_scale=2.12
+    for obj in scene.objects:
+        if obj.name.startswith('Hair_'):obj.hide_render=True
     for label,pos in [('front',(0,-5,.95)),('three-quarter',(3,-4,.95)),('back',(0,5,.95))]:
         camera.location=pos
         camera.rotation_euler=(Vector((0,0,.94))-camera.location).to_track_quat('-Z','Y').to_euler()
         scene.render.filepath=str(folder/(style+'-'+label+'.png'))
         bpy.ops.render.render(write_still=True)
+    for obj in scene.objects:
+        if obj.name.startswith(('Helm_','Armor_')):obj.hide_render=True
+        if obj.name.startswith('Hair_'):obj.hide_render=False
     camera.data.ortho_scale=.90
     camera.location=(0,-2,1.22)
     camera.rotation_euler=(Vector((0,0,1.22))-camera.location).to_track_quat('-Z','Y').to_euler()
@@ -490,7 +576,10 @@ for style in STYLES:
     facial=face_details(style,desktop.data.materials[0])
     hair=hair_details(style)
     clothing=clothing_details(style)
-    details=facial+hair+clothing
+    armor=armor_details(style)
+    armor_triangles=sum(stats(obj)['triangles'] for obj in armor)
+    assert armor_triangles<=40000,armor_triangles
+    details=facial+hair+clothing+armor
     detail_stats=[stats(obj) for obj in details]
     assert all(d['non_manifold_edges']==0 for d in detail_stats),detail_stats
     detail_triangles=sum(d['triangles'] for d in detail_stats)
@@ -502,9 +591,16 @@ for style in STYLES:
     path=folder/(style+'-desktop.glb')
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_materials='EXPORT',export_morph=True)
     assert path.stat().st_size<=20000000, path.stat().st_size
+    # Separate equipment assets for the future socket integration, no inventory mutation.
+    for prefix,slot in [('Helm_','helmet'),('Armor_','armor')]:
+        bpy.ops.object.select_all(action='DESELECT')
+        selected=[obj for obj in armor if obj.name.startswith(prefix)]
+        for obj in selected:obj.select_set(True)
+        bpy.context.view_layer.objects.active=selected[0]
+        bpy.ops.export_scene.gltf(filepath=str(folder/(style+'-'+slot+'.glb')),export_format='GLB',use_selection=True,export_materials='EXPORT')
     result={'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
-            'total_triangles':total_triangles,'body_triangle_budget':200000,'detail_triangles':detail_triangles,'detail_triangle_budget':150000,'triangle_budget':350000,'remaining_detail_triangles':150000-detail_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'clothing_parts':len(clothing),'clothing_triangles':sum(stats(obj)['triangles'] for obj in clothing),'expressions':['Blink','Focus','Smile'],
-            'stage':'procedural anatomy, face, hair and base garments; no final artistic approval, rig or baked textures'}
+            'total_triangles':total_triangles,'body_triangle_budget':200000,'detail_triangles':detail_triangles,'detail_triangle_budget':150000,'triangle_budget':350000,'remaining_detail_triangles':150000-detail_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'clothing_parts':len(clothing),'clothing_triangles':sum(stats(obj)['triangles'] for obj in clothing),'armor_parts':len(armor),'armor_triangles':armor_triangles,'helmet_parts':sum(obj.name.startswith('Helm_') for obj in armor),'expressions':['Blink','Focus','Smile'],
+            'stage':'procedural anatomy, face, hair, garments and modular armor; no final artistic approval, rig or baked textures'}
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print('AVATAR_V3_ANATOMY',json.dumps(result),flush=True)

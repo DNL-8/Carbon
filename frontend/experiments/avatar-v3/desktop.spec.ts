@@ -19,6 +19,16 @@ test('GLB Meshopt desktop: decode, orçamento e vistas',async({page},info)=>{
   }
   expect(metrics.expressions).toEqual(['Blink','Focus','Smile']);
   expect(metrics.hairParts).toBeGreaterThanOrEqual(20);
+  expect(metrics.helmetParts).toBeGreaterThanOrEqual(8);
+  expect(metrics.armorParts).toBeGreaterThanOrEqual(20);
+  expect(metrics.armorTriangles).toBeLessThanOrEqual(40000);
+  expect(await page.evaluate(()=> (window as any).equip(true,true))).toEqual({helmet:metrics.helmetParts,armor:metrics.armorParts,hair:0});
+  await page.evaluate(()=> (window as any).pose(Math.PI/4));
+  await page.locator('canvas').screenshot({path:info.outputPath('equipped.png')});
+  expect(await page.evaluate(()=> (window as any).equip(false,true))).toEqual({helmet:0,armor:metrics.armorParts,hair:metrics.hairParts});
+  await page.evaluate(()=> (window as any).face());
+  await page.locator('canvas').screenshot({path:info.outputPath('armor-no-helmet.png')});
+  expect(await page.evaluate(()=> (window as any).equip(false,false))).toEqual({helmet:0,armor:0,hair:metrics.hairParts});
   const hunter=process.env.STYLE==='cacador';
   expect(metrics.beardParts).toBe(hunter?7:0);
   expect(metrics.garmentParts.length).toBeGreaterThanOrEqual(15);

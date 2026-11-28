@@ -29,7 +29,12 @@ try{
  let beardParts=0;const skinColors=[];
  model.scene.traverse(o=>{if(!o.isMesh)return;if(o.name.startsWith('Beard_'))beardParts++;for(const m of (Array.isArray(o.material)?o.material:[o.material])){if(m?.name==='Mercenary dark skin'||m?.name==='Neutral sculpt clay')skinColors.push({name:m.name,rgb:m.color.toArray()})}});
  const garmentParts=[];const garmentMaterials=new Set();model.scene.traverse(o=>{if(o.isMesh&&o.name.startsWith('Cloth_')){garmentParts.push(o.name);for(const m of (Array.isArray(o.material)?o.material:[o.material]))garmentMaterials.add(m.name)}});
- window.avatarMetrics={triangles,dimensions:size.toArray(),expressions:[...expressions].sort(),hairParts:hair.length,beardParts,skinColors,garmentParts,garmentMaterials:[...garmentMaterials]};
+ const helmets=[],armor=[];model.scene.traverse(o=>{if(o.isMesh&&o.name.startsWith('Helm_'))helmets.push(o);if(o.isMesh&&o.name.startsWith('Armor_'))armor.push(o)});
+ const partTriangles=o=>(o.geometry.index?.count??o.geometry.attributes.position.count)/3;
+ const armorTriangles=[...helmets,...armor].reduce((sum,o)=>sum+partTriangles(o),0);
+ window.avatarMetrics={triangles,dimensions:size.toArray(),expressions:[...expressions].sort(),hairParts:hair.length,beardParts,skinColors,garmentParts,garmentMaterials:[...garmentMaterials],helmetParts:helmets.length,armorParts:armor.length,armorTriangles};
+ window.equip=(helm,bodyArmor)=>{for(const o of helmets)o.visible=helm;for(const o of armor)o.visible=bodyArmor;for(const o of hair)o.visible=!helm;renderer.render(scene,camera);return {helmet:helmets.filter(o=>o.visible).length,armor:armor.filter(o=>o.visible).length,hair:hair.filter(o=>o.visible).length}};
+ window.equip(false,false);
  window.garmentView=()=>{const target=new THREE.Vector3(center.x,1.20,center.z);camera.position.copy(target).add(new THREE.Vector3(0,0,1.75));camera.lookAt(target);renderer.render(scene,camera)};
  window.hairVisible=(visible)=>{for(const mesh of hair)mesh.visible=visible;renderer.render(scene,camera);return hair.filter(mesh=>mesh.visible).length};
  window.hairView=(angle)=>{const target=new THREE.Vector3(center.x,box.max.y-.30,center.z);camera.position.copy(target).add(new THREE.Vector3(Math.sin(angle)*1.25,0,Math.cos(angle)*1.25));camera.lookAt(target);renderer.render(scene,camera)};
