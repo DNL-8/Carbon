@@ -210,6 +210,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/arsenal/v3": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Arsenal V3 */
+        get: operations["get_arsenal_v3_api_arsenal_v3_get"];
+        put?: never;
+        /** Post Arsenal V3 */
+        post: operations["post_arsenal_v3_api_arsenal_v3_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/treinos/concluir": {
         parameters: {
             query?: never;
@@ -571,6 +589,111 @@ export interface components {
              * @enum {string}
              */
             action: "buy" | "equip";
+        };
+        /** ArmoryV3Action */
+        ArmoryV3Action: {
+            /** Id */
+            id: string;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "buy" | "equip" | "unequip";
+        };
+        /** ArmoryV3Item */
+        ArmoryV3Item: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "elmo" | "peitoral" | "calca" | "botas" | "arma" | "cosmetico_capa";
+            /**
+             * Track
+             * @enum {string}
+             */
+            track: "murim" | "cacador" | "universal";
+            /**
+             * Rarity
+             * @enum {string}
+             */
+            rarity: "comum" | "incomum" | "raro" | "epico" | "lendario" | "mitico" | "divino";
+            /** Familyid */
+            familyId: string | null;
+            /** Setid */
+            setId: string;
+            /** Pricecoins */
+            priceCoins: number;
+            /**
+             * Acquisition
+             * @enum {string}
+             */
+            acquisition: "starter" | "reward" | "purchase";
+            /** Requirement */
+            requirement: {
+                [key: string]: number | string;
+            };
+            /** Powerbonuslabel */
+            powerBonusLabel: string;
+            /** Owned */
+            owned: boolean;
+            /** Equipped */
+            equipped: boolean;
+            /** Unlocked */
+            unlocked: boolean;
+        };
+        /** ArmoryV3Preview */
+        ArmoryV3Preview: {
+            /** Bonuses */
+            bonuses: {
+                [key: string]: number;
+            };
+            /** Activesets */
+            activeSets: components["schemas"]["ArmoryV3SetPreview"][];
+            /** Cosmeticcape */
+            cosmeticCape: string | null;
+        };
+        /** ArmoryV3Response */
+        ArmoryV3Response: {
+            /**
+             * Version
+             * @constant
+             */
+            version: 3;
+            /**
+             * Rewardmode
+             * @constant
+             */
+            rewardMode: "legacy";
+            /** Coins */
+            coins: number;
+            /** Items */
+            items: components["schemas"]["ArmoryV3Item"][];
+            /** Equipped */
+            equipped: {
+                [key: string]: string | null;
+            };
+            preview: components["schemas"]["ArmoryV3Preview"];
+        };
+        /** ArmoryV3Result */
+        ArmoryV3Result: {
+            /** Id */
+            id: string;
+        };
+        /** ArmoryV3SetPreview */
+        ArmoryV3SetPreview: {
+            /** Id */
+            id: string;
+            /** Equippedcount */
+            equippedCount: number;
+            /**
+             * Threshold
+             * @enum {integer}
+             */
+            threshold: 2 | 4;
         };
         /** ChangeLoadout */
         ChangeLoadout: {
@@ -1311,6 +1434,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_arsenal_v3_api_arsenal_v3_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmoryV3Response"];
+                };
+            };
+        };
+    };
+    post_arsenal_v3_api_arsenal_v3_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArmoryV3Action"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmoryV3Result"];
                 };
             };
             /** @description Validation Error */

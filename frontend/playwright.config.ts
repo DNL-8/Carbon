@@ -20,7 +20,7 @@ export default defineConfig({
       command: `"${python}" tests/provider.py`, url: backend + '/api/ready',
       env: {
         PYTHONPATH: '../backend', DATABASE_URL: database, APP_ORIGIN: origin,
-        ENABLE_WRITES: 'true', GOOGLE_CLIENT_ID: 'browser-fixture',
+        ENABLE_WRITES: 'true', ENABLE_ARSENAL_V3: process.env.MURIM_TEST_ARSENAL_V3 ?? 'false', GOOGLE_CLIENT_ID: 'browser-fixture',
         GOOGLE_CLIENT_SECRET: 'fixture', PYTHON_AUTH_SECRET: 'browser-test-only-secret-not-for-production',
         GOOGLE_USERS: JSON.stringify({ 'browser-a': 'python-auth-browser-a', 'browser-b': 'python-auth-browser-b' }),
         GEMINI_API_KEY: 'fixture-gemini', GEMINI_MODEL: 'fixture-model',

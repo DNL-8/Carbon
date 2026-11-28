@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { ArsenalV3, useArsenalV3 } from './arsenal-v3'
 import { Alert, Button, ButtonBase, Chip, IconButton, MenuItem, Pagination, Tab, Tabs, TextField } from '@mui/material'
 import Link from 'next/link'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -30,9 +31,21 @@ function difference(value: number, unit: string) {
   return value === 0 ? 'Sem mudança' : (value > 0 ? '+' : '−') + number.format(Math.abs(value)) + ' ' + unit
 }
 
-type ArsenalProps = { coins?: number; heroName?: string; rank?: string; realm?: string; preferences: AvatarPreferences; onSettings: () => void; onLedger: () => void }
+type ArsenalProps = { owner: string; coins?: number; heroName?: string; rank?: string; realm?: string; preferences: AvatarPreferences; onSettings: () => void; onLedger: () => void }
 
-export function Arsenal({ coins, heroName, rank, realm, preferences, onSettings, onLedger }: ArsenalProps) {
+export function Arsenal(props: ArsenalProps) {
+  const [v3, setV3] = useState(false)
+  const query = useArsenalV3(props.owner)
+  return <>
+    {query.data && <Button size="small" variant="outlined" aria-pressed={v3}
+      onClick={() => setV3(value => !value)}>{v3 ? 'Voltar ao Arsenal clássico' : 'Abrir Arsenal V3 experimental'}</Button>}
+    {v3 && query.data
+      ? <ArsenalV3 owner={props.owner} data={query.data} preferences={props.preferences} />
+      : <ArsenalClassic {...props} />}
+  </>
+}
+
+function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings, onLedger }: ArsenalProps) {
   const client = useQueryClient()
   const items = useQuery({ queryKey: ['arsenal'], queryFn: async () => read(await api.GET('/api/arsenal'), itemsResult) })
   const loadouts = useQuery({ queryKey: ['loadouts'], queryFn: async () => read(await api.GET('/api/arsenal/conjuntos'), loadoutsResult) })
