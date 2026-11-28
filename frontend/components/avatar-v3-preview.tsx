@@ -22,7 +22,6 @@ function Model({style,selected,angle,pose,motion,onMetrics,onFinished}:{style:St
   const elapsed=useRef(0)
   const sample=useRef(0)
   const finished=useRef(false)
-  useEffect(()=>{elapsed.current=0;sample.current=0;finished.current=false;invalidate()},[motion,assembly,invalidate])
   useFrame((_,delta)=>{
     if(!motion||finished.current)return
     elapsed.current+=Math.min(delta,.1)
@@ -35,10 +34,13 @@ function Model({style,selected,angle,pose,motion,onMetrics,onFinished}:{style:St
     invalidate()
   })
   useEffect(()=>{
-    const rig=applyAvatarPose(assembly.scene,pose)
+    elapsed.current=0
+    sample.current=0
+    finished.current=false
+    const rig=motion?applyAvatarMotion(assembly.scene,motion,0,style):applyAvatarPose(assembly.scene,pose)
     onMetrics({bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles,visibleTriangles:assembly.visibleTriangles,equipment:assembly.equipment,families:assembly.families})
     invalidate()
-  },[assembly,pose,motion,onMetrics,invalidate])
+  },[assembly,pose,motion,style,onMetrics,invalidate])
   useEffect(()=>()=>assembly.dispose(),[assembly])
   return <primitive object={assembly.scene} rotation={[0,angle,0]} dispose={null}/>
 }
