@@ -20,6 +20,8 @@ on:
       - 'frontend/lib/avatar-v3-quality.ts'
       - 'frontend/components/arsenal-v3.tsx'
       - 'frontend/tests/avatar-v3-integration.spec.ts'
+      - 'frontend/tests/avatar-v3-homologation.spec.ts'
+      - 'frontend/tests/provider.py'
       - '.github/workflows/avatar-v3-ci.yml'
   workflow_dispatch:
 permissions:
@@ -190,7 +192,7 @@ jobs:
           bun run typecheck
           bun run build
           bunx playwright install --with-deps chromium
-          bunx playwright test tests/avatar-v3-integration.spec.ts tests/arsenal-v3.spec.ts
+          bunx playwright test tests/avatar-v3-integration.spec.ts tests/arsenal-v3.spec.ts tests/avatar-v3-homologation.spec.ts
       - uses: actions/upload-artifact@v7
         if: success()
         with:

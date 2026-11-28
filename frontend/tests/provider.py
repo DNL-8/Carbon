@@ -69,7 +69,7 @@ def oauth(settings, origin):
     return client
 
 
-def seed(profiles: bool = True):
+def seed(profiles: bool = True, funded: bool = False):
     with engine().begin() as conn:
         for person in ("a", "b"):
             uid = "python-auth-browser-" + person
@@ -78,6 +78,8 @@ def seed(profiles: bool = True):
                               "VALUES (:id,:name,:email,true)"),
                          {"id": uid, "name": "Browser " + person,
                           "email": "browser-" + person + "@example.test"})
+            if funded and person == "a":
+                conn.execute(text("INSERT INTO fitness_progress(user_id,xp,coins) VALUES (:id,50000,100000)"), {"id": uid})
             if profiles:
                 profile = {"name": "Hero " + person, "heroClass": "Guerreiro",
                            "objective": "Ambos", "experience": "Iniciante", "avatar": "⚔️"}

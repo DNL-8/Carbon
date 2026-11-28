@@ -114,7 +114,8 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   const material=(item:ArsenalV3Item,metal=false,trim=false)=>{
     const m=new THREE.MeshStandardMaterial({color:trim?rarity[item.rarity]:baseColor(item),metalness:metal?.65:.06,roughness:metal?.36:.82})
     const family=familyOf(item)
-    const kind:SurfaceKind=metal?'metal':['bastao','cajado'].includes(family)?'wood':['couro','capuz'].includes(family)||item.slot==='botas'?'leather':'fabric'
+    const kind:SurfaceKind=!trim&&['bastao','cajado'].includes(family)?'wood':metal?'metal':['couro','capuz'].includes(family)||item.slot==='botas'?'leather':'fabric'
+    if(kind==='wood'){m.metalness=0;m.roughness=.78}
     surfaces.apply(m,kind)
     materials.add(m);return m
   }
@@ -154,7 +155,7 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   const width=style==='cacador'?1.10:.97
   const extra=new THREE.Group();extra.name='V3_Family_Attachments';scene.add(extra)
   function mesh(parent:THREE.Group,g:THREE.BufferGeometry,m:THREE.Material,x=0,y=0,z=0) {
-    geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o
+    geometries.add(g);const o=new THREE.Mesh(g,m);o.userData.itemId=parent.userData.itemId;o.userData.slot=parent.userData.slot;o.position.set(x,y,z);parent.add(o);return o
   }
   const torus=(parent:THREE.Group,r:number,t:number,m:THREE.Material,x:number,y:number,z:number)=>{
     const o=mesh(parent,new THREE.TorusGeometry(r,t,8,32),m,x,y,z);o.rotation.x=Math.PI/2;return o
