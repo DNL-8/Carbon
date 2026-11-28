@@ -9,6 +9,8 @@ import math
 import sys
 from pathlib import Path
 from mathutils import Vector
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from rig import rig_avatar
 
 ARGS = sys.argv[sys.argv.index("--")+1:]
 OUT = Path(ARGS[0]).resolve()
@@ -686,9 +688,17 @@ for style in STYLES:
         for obj in selected:obj.select_set(True)
         bpy.context.view_layer.objects.active=selected[0]
         bpy.ops.export_scene.gltf(filepath=str(folder/(style+'-'+slot+'.glb')),export_format='GLB',use_selection=True,export_materials='EXPORT')
-    result={'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
+    rig,rig_report=rig_avatar(style,desktop,facial,hair,clothing,armor,gear)
+    activate(rig)
+    for obj in [desktop]+details: obj.select_set(True)
+    rig_path=folder/(style+'-rigged.glb')
+    bpy.ops.export_scene.gltf(filepath=str(rig_path),export_format='GLB',use_selection=True,export_materials='EXPORT',export_morph=True,export_skins=True)
+    assert rig_path.stat().st_size<=20000000,rig_path.stat().st_size
+    rig_report['glb_bytes']=rig_path.stat().st_size
+    (folder/'rig-report.json').write_text(json.dumps(rig_report,indent=2),encoding='utf-8')
+    result={'rig':rig_report,'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
             'total_triangles':total_triangles,'body_triangle_budget':200000,'detail_triangles':detail_triangles,'detail_triangle_budget':150000,'triangle_budget':350000,'remaining_detail_triangles':150000-detail_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'clothing_parts':len(clothing),'clothing_triangles':sum(stats(obj)['triangles'] for obj in clothing),'armor_parts':len(armor),'armor_triangles':armor_triangles,'weapon_cape_triangles':gear_triangles,'weapon_parts':sum(obj.name.startswith('Weapon_') for obj in gear),'cape_parts':sum(obj.name.startswith('Cape_') for obj in gear),'helmet_parts':sum(obj.name.startswith('Helm_') for obj in armor),'expressions':['Blink','Focus','Smile'],
-            'stage':'procedural anatomy, face, hair, garments and modular equipment; no final artistic approval, rig or baked textures'}
+            'stage':'procedural anatomy, face, hair, garments and modular equipment and prototype skin; no final artistic approval or baked textures'}
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print('AVATAR_V3_ANATOMY',json.dumps(result),flush=True)

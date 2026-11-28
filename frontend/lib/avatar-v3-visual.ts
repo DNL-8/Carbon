@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import type { ArsenalV3Item } from '../components/arsenal-v3'
 
 export type StyleV3 = 'murim'|'cacador'
@@ -94,7 +95,7 @@ type Assembly = { scene:THREE.Group; triangles:number; visibleTriangles:number; 
 // The shared high-poly sculpt remains original. The family variants below are procedural
 // prototype attachments, not final hand-sculpted meshes or certified collision-free armor.
 export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly ArsenalV3Item[]):Assembly {
-  const scene=source.clone(true)
+  const scene=clone(source) as THREE.Group
   const bySlot=new Map(selected.map(item=>[item.slot,item]))
   const families=Object.fromEntries(selected.map(item=>[item.slot,familyOf(item)]))
   const equipment=Object.fromEntries(selected.map(item=>[item.slot,item.id]))
@@ -200,6 +201,22 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
           box(group,family==='montante'?.24:.16,.026,.035,trim,0,.10)
           blade(group,family==='adaga'?.28:family==='montante'?.65:.58,family==='montante'?.045:.032,family==='sabre'?.09:0,trim)
         }
+      }
+    }
+  }
+  // Attach generated parts to the cloned skeleton, preserving their rest transforms.
+  scene.updateMatrixWorld(true)
+  const bones=new Map<string,THREE.Bone>()
+  scene.traverse(o=>{if(o instanceof THREE.Bone)bones.set(o.name,o)})
+  for(const group of [...extra.children]){
+    const slot=group.userData.slot
+    if(slot==='arma')bones.get('RIG_Hand_R')?.attach(group)
+    else if(slot==='elmo')bones.get('RIG_Head')?.attach(group)
+    else if(slot==='peitoral')bones.get('RIG_Chest')?.attach(group)
+    else if(slot==='calca'||slot==='botas'){
+      for(const child of [...group.children]){
+        const side=child.position.x>=0?'R':'L'
+        bones.get('RIG_'+(slot==='calca'?'Thigh_':'Shin_')+side)?.attach(child)
       }
     }
   }

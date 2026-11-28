@@ -17,6 +17,22 @@ test('GLB Meshopt desktop: decode, orçamento e vistas',async({page},info)=>{
     await page.evaluate(a=>(window as any).pose(a),angle);
     await page.locator('canvas').screenshot({path:info.outputPath(name+'.png')});
   }
+  expect(metrics.skinnedMeshes).toBeGreaterThan(30);
+  expect(metrics.bones).toContain('RIG_Hand_R');
+  expect(metrics.bones).toContain('RIG_CapeLower');
+  expect(metrics.bones.length).toBe(21);
+  expect(metrics.weightedVertices).toBeGreaterThan(100000);
+  expect(metrics.weightError).toBeLessThan(.01);
+  const rest=await page.evaluate(()=> (window as any).rigPose(false));
+  const guard=await page.evaluate(()=> (window as any).rigPose(true));
+  expect(guard.length).toBe(rest.length);
+  expect(guard.every(Number.isFinite)).toBe(true);
+  const maxDisplacement=guard.reduce((max:number,v:number,i:number)=>Math.max(max,Math.abs(v-rest[i])),0);
+  expect(maxDisplacement).toBeGreaterThan(.02);
+  expect(maxDisplacement).toBeLessThan(.65);
+  await page.locator('canvas').screenshot({path:info.outputPath('rig-guard.png')});
+  const restored=await page.evaluate(()=> (window as any).rigPose(false));
+  expect(restored).toEqual(rest);
   expect(metrics.expressions).toEqual(['Blink','Focus','Smile']);
   expect(metrics.hairParts).toBeGreaterThanOrEqual(20);
   expect(metrics.helmetParts).toBeGreaterThanOrEqual(8);
