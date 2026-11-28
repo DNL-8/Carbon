@@ -24,6 +24,9 @@ on:
       - 'backend/migrations/versions/**'
       - 'backend/tests/test_arsenal_v3_postgres.py'
       - 'backend/app/equipment.py'
+      - 'backend/app/completion.py'
+      - 'backend/app/training_progress.py'
+      - 'frontend/proxy.ts'
       - 'backend/app/progression.py'
       - 'backend/tests/test_equipment_v3.py'
       - '.github/workflows/arsenal-v3-ci.yml'
@@ -84,7 +87,7 @@ jobs:
         run: |
           bun install --frozen-lockfile
           bun run generate:api
-          git diff -- lib/api.generated.ts
+          git diff --exit-code -- lib/api.generated.ts
       - uses: actions/upload-artifact@v7
         with:
           name: arsenal-v3-api-generated

@@ -228,6 +228,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/arsenal/v3/mode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Arsenal V3 Mode */
+        post: operations["post_arsenal_v3_mode_api_arsenal_v3_mode_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/treinos/concluir": {
         parameters: {
             query?: never;
@@ -645,6 +662,14 @@ export interface components {
             /** Unlocked */
             unlocked: boolean;
         };
+        /** ArmoryV3Mode */
+        ArmoryV3Mode: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "legacy" | "v3";
+        };
         /** ArmoryV3Preview */
         ArmoryV3Preview: {
             /** Bonuses */
@@ -665,9 +690,9 @@ export interface components {
             version: 3;
             /**
              * Rewardmode
-             * @constant
+             * @enum {string}
              */
-            rewardMode: "legacy";
+            rewardMode: "legacy" | "v3";
             /** Coins */
             coins: number;
             /** Items */
@@ -1487,6 +1512,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ArmoryV3Result"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_arsenal_v3_mode_api_arsenal_v3_mode_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArmoryV3Mode"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmoryV3Mode"];
                 };
             };
             /** @description Validation Error */

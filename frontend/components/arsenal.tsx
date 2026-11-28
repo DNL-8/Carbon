@@ -39,6 +39,7 @@ export function Arsenal(props: ArsenalProps) {
   return <>
     {query.data && <Button size="small" variant="outlined" aria-pressed={v3}
       onClick={() => setV3(value => !value)}>{v3 ? 'Voltar ao Arsenal clássico' : 'Abrir Arsenal V3 experimental'}</Button>}
+    {!v3&&query.data?.rewardMode==='v3'&&<Alert severity="info">Bônus V3 ativos. Alterações no conjunto clássico não afetam as recompensas até retornar ao modo clássico pelo Arsenal V3.</Alert>}
     {v3 && query.data
       ? <ArsenalV3 owner={props.owner} data={query.data} preferences={props.preferences} />
       : <ArsenalClassic {...props} />}

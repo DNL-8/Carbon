@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { Alert, Box, Button, Chip, MenuItem, Pagination, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Pagination, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { api, number, read } from '../lib/api'
@@ -24,7 +24,7 @@ const itemSchema = z.object({
   powerBonusLabel:z.string(),owned:z.boolean(),equipped:z.boolean(),unlocked:z.boolean(),
 })
 const resultSchema = z.object({
-  version:z.literal(3),rewardMode:z.literal('legacy'),coins:z.number(),
+  version:z.literal(3),rewardMode:z.enum(['legacy','v3']),coins:z.number(),
   items:z.array(itemSchema),equipped:z.record(z.string(),z.string().nullable()),
   preview:z.object({bonuses:z.record(z.string(),z.number()),activeSets:z.array(z.object({
     id:z.string(),equippedCount:z.number(),threshold:z.union([z.literal(2),z.literal(4)]),
@@ -52,9 +52,14 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
   const [style,setStyle]=useState<'murim'|'cacador'>(preferences.style==='cacador'?'cacador':'murim')
   const [mixed,setMixed]=useState(preferences.mixed)
   const [showModel,setShowModel]=useState(false)
+  const [modeDialog,setModeDialog]=useState(false)
   const mutation=useMutation({
     mutationFn:async(body:Action)=>read(await api.POST('/api/arsenal/v3',{body,headers:{'X-Murim-Owner':owner}}),z.object({id:z.string()})),
     onSuccess:async()=>{await Promise.all([client.invalidateQueries({queryKey:['arsenal-v3',owner]}),refreshRpg(client,'arsenal','loadouts')])},
+  })
+  const modeMutation=useMutation({
+    mutationFn:async(mode:'legacy'|'v3')=>read(await api.POST('/api/arsenal/v3/mode',{body:{mode},headers:{'X-Murim-Owner':owner}}),z.object({mode:z.enum(['legacy','v3'])})),
+    onSuccess:async()=>{setModeDialog(false);await Promise.all([client.invalidateQueries({queryKey:['arsenal-v3',owner]}),refreshRpg(client,'arsenal','loadouts')])},
   })
   const selected=useMemo(()=>data.items.filter(item=>item.equipped),[data.items])
   const filtered=data.items.filter(item=>(slot==='all'?item.slot!=='cosmetico_capa':slot===item.slot)
@@ -66,7 +71,15 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
   const change=(setter:(v:string)=>void,value:string)=>{setter(value);setPage(1)}
   return <Stack spacing={2} component="section" aria-label="Arsenal V3">
     <Typography component="h1" variant="h5">Arsenal V3</Typography>
-    <Alert severity="info">Laboratório: bônus V3 são prévias. Os bônus reais de treino permanecem no Arsenal clássico. Capas preservadas como cosméticos.</Alert>
+    <Alert severity="info">{data.rewardMode==='v3'?'Bônus V3 ativos nos próximos treinos.':'Modo clássico ativo; bônus V3 são prévias.'} Capas são apenas cosméticas no V3.</Alert>
+    <Button variant="outlined" disabled={modeMutation.isPending||mutation.isPending} onClick={()=>setModeDialog(true)}>{data.rewardMode==='v3'?'Retornar bônus clássico':'Ativar bônus V3'}</Button>
+    <Dialog open={modeDialog} onClose={()=>{if(!modeMutation.isPending)setModeDialog(false)}}>
+      <DialogTitle>Alterar bônus dos próximos treinos?</DialogTitle>
+      <DialogContent><Typography>{data.rewardMode==='v3'?'Voltar aos bônus dos quatro slots clássicos.':'Usar somente os cinco slots V3 e seus conjuntos. Capas não concedem bônus no V3.'} A troca não apaga itens, moedas ou histórico e pode ser revertida.</Typography>
+        {modeMutation.isError&&<Alert severity="error">{errorMessage(modeMutation.error)}</Alert>}
+      </DialogContent>
+      <DialogActions><Button disabled={modeMutation.isPending} onClick={()=>setModeDialog(false)}>Cancelar</Button><Button disabled={modeMutation.isPending} onClick={()=>modeMutation.mutate(data.rewardMode==='v3'?'legacy':'v3')}>Confirmar alteração</Button></DialogActions>
+    </Dialog>
     <Typography>{number.format(data.coins)} moedas · 250 equipamentos + 26 capas</Typography>
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'1fr',sm:'1fr 1fr'},gap:1}}>
       <TextField select size="small" label="Personagem V3" value={style} onChange={e=>{setStyle(e.target.value==='cacador'?'cacador':'murim');setPage(1)}}>
@@ -82,7 +95,7 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
         <Typography>{selected.find(x=>x.slot===key)?.name??'Vazio'}</Typography>
       </Box>)}
     </Box>
-    <Typography component="p" role="status">Prévia de bônus: +{data.preview.bonuses.xpBonusPercent??0}% XP · +{data.preview.bonuses.coinBonusPercent??0}% moedas · +{data.preview.bonuses.bossDamageBonusPercent??0}% chefes</Typography>
+    <Typography component="p" role="status">{data.rewardMode==='v3'?'Bônus ativos':'Prévia de bônus'}: +{data.preview.bonuses.xpBonusPercent??0}% XP · +{data.preview.bonuses.coinBonusPercent??0}% moedas · +{data.preview.bonuses.bossDamageBonusPercent??0}% chefes</Typography>
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'1fr',sm:'1fr 1fr'},gap:1}}>
       <TextField size="small" label="Buscar equipamento V3" value={search} onChange={e=>change(setSearch,e.target.value)}/>
       <TextField select size="small" label="Slot V3" value={slot} onChange={e=>change(setSlot,e.target.value)}>
@@ -106,7 +119,7 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
         <Stack direction="row" flexWrap="wrap" gap={.5}><Chip size="small" label={slots[item.slot]}/><Chip size="small" label={rarities[item.rarity]}/><Chip size="small" label={tracks[item.track]}/></Stack>
         <Typography variant="body2">{item.powerBonusLabel} · {item.priceCoins===0?'Gratuito':number.format(item.priceCoins)+' moedas'}</Typography>
         <Typography variant="caption">{item.owned?'Adquirido':item.unlocked?'Desbloqueado':'Requisito pendente'}</Typography>
-        <Button variant="outlined" disabled={mutation.isPending||(!item.owned&&(!item.unlocked||data.coins<item.priceCoins))}
+        <Button variant="outlined" disabled={mutation.isPending||modeMutation.isPending||(!item.owned&&(!item.unlocked||data.coins<item.priceCoins))}
           onClick={()=>mutation.mutate({id:item.id,action:item.equipped?'unequip':item.owned?'equip':'buy'})}>
           {item.equipped?'Desequipar':item.owned?'Equipar':item.acquisition==='reward'?'Resgatar recompensa':'Comprar'}
         </Button>

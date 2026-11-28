@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/arsenal-104
+      - feature/avatar-v3-high-poly
   pull_request:
     branches:
       - main

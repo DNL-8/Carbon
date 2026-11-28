@@ -9,7 +9,7 @@ const business: Record<string, readonly string[]> = {
     'treinos/historico', 'treinos/personalizados', 'votos',
   ],
   POST: [
-    'arsenal', 'arsenal/v3', 'arsenal/conjuntos', 'missao', 'oracle/ask', 'saude/health-connect', 'saude/importar',
+    'arsenal', 'arsenal/v3', 'arsenal/v3/mode', 'arsenal/conjuntos', 'missao', 'oracle/ask', 'saude/health-connect', 'saude/importar',
     'strava/auth-url', 'strava/disconnect', 'strava/sync', 'treinos/concluir', 'votos',
   ],
   PUT: ['heroi', 'saude/peso'],

@@ -10,6 +10,7 @@ on:
       - 'frontend/experiments/avatar-v3/playwright.config.ts'
       - 'frontend/experiments/avatar-v3/package_assets.py'
       - 'frontend/components/avatar-v3-preview.tsx'
+      - 'frontend/proxy.ts'
       - 'frontend/lib/avatar-v3-visual.ts'
       - 'frontend/components/arsenal-v3.tsx'
       - 'frontend/tests/avatar-v3-integration.spec.ts'

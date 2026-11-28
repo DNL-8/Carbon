@@ -3,6 +3,8 @@ import { login } from './google-login'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
 import { readFileSync } from 'node:fs'
 
+test.use({launchOptions:{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}})
+
 test('60 famílias do catálogo têm mapeamento visual',()=>{
   const catalog=JSON.parse(readFileSync(new URL('../experiments/avatar-v3/arsenal-v3-catalog.json',import.meta.url),'utf8'))
   const expected=Object.entries(FAMILY_KEYS).flatMap(([slot,keys])=>keys.map(key=>'v3_family_'+slot+'_'+key)).sort()
@@ -14,7 +16,12 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   test.skip(process.env.MURIM_TEST_AVATAR_V3!=='true','V3 assets not packaged')
   test.setTimeout(120_000)
   expect((await request.post('http://127.0.0.1:38212/__fixture/reset')).ok()).toBeTruthy()
+  page.on('pageerror',error=>console.error('Avatar page error:',error.message))
+  page.on('console',message=>{if(message.type()==='error')console.error('Avatar console:',message.text())})
   await login(page,'a')
+  const asset=await page.request.get('/assets/avatar-v3/murim.glb')
+  expect(asset.ok()).toBeTruthy()
+  expect((await asset.body()).subarray(0,4).toString()).toBe('glTF')
   await page.getByRole('link',{name:'Arsenal',exact:true}).filter({visible:true}).click()
   await page.getByRole('button',{name:'Abrir Arsenal V3 experimental'}).click()
   await page.getByRole('button',{name:'Abrir modelo 3D V3'}).click()
