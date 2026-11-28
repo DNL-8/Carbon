@@ -1,6 +1,9 @@
 """Isolated V3 armory domain rules; no live route, persistence or reward changes."""
+import json
 from collections import Counter
 from collections.abc import Mapping
+from functools import lru_cache
+from pathlib import Path
 
 from .equipment import BONUS_KEYS, DEFAULT_GEAR, gear_bonus, migrate_equipment_id, migrate_gear
 from .progression import RANKS, REALMS
@@ -18,6 +21,13 @@ def catalog_index(draft: dict) -> dict:
     if len(records) != 276 or len(index) != len(records):
         raise ValueError("Identificadores de equipamentos inválidos")
     return index
+
+
+@lru_cache
+def load_catalog_v3() -> dict:
+    data = json.loads((Path(__file__).parent / "data/equipment_v3.json").read_text(encoding="utf-8"))
+    catalog_index(data)
+    return data
 
 
 def migrate_owned(raw: list) -> list:

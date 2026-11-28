@@ -8,7 +8,7 @@ from sqlalchemy.engine import Connection
 from .auth import require_user
 from .catalog import workout_catalog
 from .db import get_db
-from .equipment import DEFAULT_GEAR, gear_bonus
+from .equipment import DEFAULT_GEAR
 from .health_summary import today_in_sao_paulo
 from .progression import calculate_level, dual_progression, effective_streak
 
@@ -70,6 +70,8 @@ def read_training_progress(db: Connection, user: str, today: str) -> dict:
 
 
 def read_progress_response(db: Connection, user: str, today: str) -> dict:
+    from .arsenal_v3 import effective_bonuses
+
     stats = read_training_progress(db, user, today)
     gear = db.execute(text("""
         SELECT equipped FROM fitness_arsenal WHERE user_id = :uid
@@ -81,7 +83,7 @@ def read_progress_response(db: Connection, user: str, today: str) -> dict:
         "equippedGear": equipped, "coins": stats["goldCoins"],
         "rank": dual["hunter"]["current"]["rank"], "level": dual["hunter"]["level"],
         "realm": dual["murim"]["current"]["name"], "hp": stats["hunterHp"],
-        "bossDamageBonus": gear_bonus(equipped)["bossDamageBonusPercent"], "dual": dual,
+        "bossDamageBonus": effective_bonuses(db, user, equipped)["bossDamageBonusPercent"], "dual": dual,
     }
 
 

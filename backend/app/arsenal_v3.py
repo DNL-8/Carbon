@@ -6,9 +6,12 @@ from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
 from .arsenal import ArmoryAction, mutate_arsenal, read_gear, read_requirement_stats, read_totals
+from .config import get_settings
+from .equipment import gear_bonus
 from .equipment_v3 import (
     catalog_index,
     import_legacy_loadout,
+    load_catalog_v3,
     migrate_owned,
     preview_acquisition,
     preview_bonuses,
@@ -20,7 +23,7 @@ from .equipment_v3 import (
 def read_v3(db: Connection, user: str, draft: dict) -> dict:
     legacy = read_gear(db, user)
     row = db.execute(text(
-        "SELECT owned, equipped FROM fitness_arsenal_v3 WHERE user_id = :uid"
+        "SELECT owned, equipped, reward_mode FROM fitness_arsenal_v3 WHERE user_id = :uid"
     ), {"uid": user}).mappings().first()
     extra = list(row["owned"]) if row else []
     owned = migrate_owned([*legacy["owned"], *extra])
@@ -29,7 +32,8 @@ def read_v3(db: Connection, user: str, draft: dict) -> dict:
                     import_legacy_loadout(legacy["equipped"], owned, draft))
     except (TypeError, ValueError):
         raise HTTPException(409, "Inventário requer revisão; dados preservados") from None
-    return {"owned": owned, "newOwned": extra, "equipped": equipped}
+    return {"owned": owned, "newOwned": extra, "equipped": equipped,
+            "rewardMode": row["reward_mode"] if row else "legacy"}
 
 
 def save_v3(db: Connection, user: str, state: dict, draft: dict) -> None:
@@ -68,7 +72,7 @@ def view_v3(db: Connection, user: str, draft: dict) -> dict:
             "owned": item["id"] in owned, "equipped": equipped.get(item["slot"]) == item["id"],
             "unlocked": requirement_met(item, stats),
         })
-    return {"version": 3, "rewardMode": "legacy", "coins": totals["coins"],
+    return {"version": 3, "rewardMode": state["rewardMode"], "coins": totals["coins"],
             "items": items, "equipped": equipped,
             "preview": preview_bonuses(equipped, state["owned"], draft)}
 
@@ -114,3 +118,28 @@ def mutate_v3(db: Connection, user: str, action: str, item_id: str, draft: dict)
     else:
         raise HTTPException(400, "Ação inválida")
     return {"id": item_id}
+
+
+def set_reward_mode(db: Connection, user: str, mode: str, draft: dict) -> dict:
+    if mode not in ("legacy", "v3"):
+        raise HTTPException(400, "Modo inválido")
+    read_totals(db, user, lock=True)
+    state = read_v3(db, user, draft)
+    save_v3(db, user, state, draft)
+    db.execute(text("UPDATE fitness_arsenal_v3 SET reward_mode=:mode WHERE user_id=:uid"),
+               {"uid": user, "mode": mode})
+    return {"mode": mode}
+
+
+def effective_bonuses(db: Connection, user: str, legacy_equipped: dict | None = None,
+                      *, enabled: bool | None = None) -> dict:
+    if enabled is None:
+        enabled = get_settings().enable_arsenal_v3
+    if enabled:
+        mode = db.execute(text("SELECT reward_mode FROM fitness_arsenal_v3 WHERE user_id=:uid"),
+                          {"uid": user}).scalar_one_or_none()
+        if mode == "v3":
+            draft = load_catalog_v3()
+            state = read_v3(db, user, draft)
+            return preview_bonuses(state["equipped"], state["owned"], draft)["bonuses"]
+    return gear_bonus(legacy_equipped if legacy_equipped is not None else read_gear(db, user)["equipped"])

@@ -2,6 +2,7 @@
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Column,
     DateTime,
     ForeignKey,
@@ -113,6 +114,8 @@ fitness_arsenal_v3 = Table(
     ),
     Column("owned", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
     Column("equipped", JSONB, nullable=False),
+    Column("reward_mode", Text, nullable=False, server_default=text("'legacy'")),
+    CheckConstraint("reward_mode IN ('legacy', 'v3')", name="fitness_arsenal_v3_reward_mode_check"),
 )
 
 fitness_completion = Table(

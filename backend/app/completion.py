@@ -7,10 +7,10 @@ from pydantic import BaseModel, BeforeValidator, Field, field_validator
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
-from .arsenal import read_gear, read_totals
+from .arsenal import read_totals
+from .arsenal_v3 import effective_bonuses
 from .catalog import achievement_definitions, workout_catalog
 from .db import get_db
-from .equipment import gear_bonus
 from .health_summary import today_in_sao_paulo
 from .profile import js_length
 from .progression import calculate_level
@@ -130,7 +130,7 @@ def finish_training(db: Connection, user: str, body: FinishInput, today: str) ->
               best_volume_kg = EXCLUDED.best_volume_kg, estimated_1rm_kg = EXCLUDED.estimated_1rm_kg
         """), {**record_params, **metrics})
     reward = session_rewards(workout, sets, body.elapsedSeconds,
-                             gear_bonus(read_gear(db, user)["equipped"]), prs)
+                             effective_bonuses(db, user), prs)
     snapshot = {"name": workout["name"], "type": workout["type"], "elapsedSeconds": body.elapsedSeconds,
                 "exercises": {item["id"]: item["name"] for item in workout["exercises"]}}
     db.execute(text("""

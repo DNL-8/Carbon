@@ -65,3 +65,19 @@ def test_server_catalog_and_mutation(client, monkeypatch):
     mutate.assert_called_once_with(db,"owner","buy","item",draft)
     db.commit.assert_called_once()
     assert response.headers["cache-control"] == "private, no-store"
+
+
+def test_reward_mode_owner_and_validation(client, monkeypatch):
+    db = MagicMock()
+    app.dependency_overrides[get_db] = lambda: db
+    change = MagicMock(return_value={"mode": "v3"})
+    monkeypatch.setattr(arsenal_v3_routes, "set_reward_mode", change)
+    headers = {"Origin": ORIGIN, "X-Murim-Owner": "owner"}
+    assert client.post(PATH+"/mode", json={"mode":"v3"}).status_code == 403
+    assert client.post(PATH+"/mode", json={"mode":"invalid"}, headers=headers).status_code == 400
+    assert client.post(PATH+"/mode", json={"mode":"v3","owner":"other"}, headers=headers).status_code == 400
+    change.assert_not_called()
+    response = client.post(PATH+"/mode?user_id=other", json={"mode":"v3"}, headers=headers)
+    assert response.status_code == 200 and response.json() == {"mode":"v3"}
+    change.assert_called_once_with(db, "owner", "v3", arsenal_v3_routes.load_catalog_v3())
+    db.commit.assert_called_once()

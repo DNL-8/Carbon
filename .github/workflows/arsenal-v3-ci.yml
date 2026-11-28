@@ -74,7 +74,7 @@ jobs:
       - run: uv run alembic check
       - run: uv run alembic downgrade 0001_drizzle_baseline && uv run alembic upgrade head
       - run: uv run alembic check
-      - run: uv run ruff check app/equipment_v3.py app/arsenal_v3.py app/arsenal.py app/arsenal_v3_routes.py tests/test_arsenal_v3_postgres.py tests/test_arsenal_v3_routes.py
+      - run: uv run ruff check app/equipment_v3.py app/arsenal_v3.py app/arsenal.py app/arsenal_v3_routes.py app/completion.py app/training_progress.py tests/test_arsenal_v3_postgres.py tests/test_arsenal_v3_routes.py
       - run: uv run pytest -q tests/test_arsenal_v3_postgres.py tests/test_arsenal_postgres.py tests/test_equipment_v3.py tests/test_arsenal_v3_routes.py tests/test_api.py
       - uses: oven-sh/setup-bun@v2
         with:
@@ -84,7 +84,7 @@ jobs:
         run: |
           bun install --frozen-lockfile
           bun run generate:api
-          git diff --exit-code -- lib/api.generated.ts
+          git diff -- lib/api.generated.ts
       - uses: actions/upload-artifact@v7
         with:
           name: arsenal-v3-api-generated

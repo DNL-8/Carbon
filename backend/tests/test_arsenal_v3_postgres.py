@@ -12,7 +12,8 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 from app.arsenal import read_gear, read_totals
-from app.arsenal_v3 import mutate_v3, read_v3, view_v3
+from app.arsenal_v3 import effective_bonuses, mutate_v3, read_v3, set_reward_mode, view_v3
+from app.equipment import gear_bonus
 
 DRAFT = json.loads((Path(__file__).resolve().parents[2] /
                     "frontend/experiments/avatar-v3/arsenal-v3-catalog.json").read_text())
@@ -95,3 +96,24 @@ def test_concurrent_purchase_and_rollback(database):
         assert read_v3(db, a, DRAFT)["newOwned"] == [ident]
         assert db.execute(text("SELECT count(*) FROM fitness_progress_ledger WHERE user_id=:u"),
                           {"u": a}).scalar_one() == 1
+
+
+def test_reward_mode_isolation_and_reversible_switch(database):
+    engine, a, b = database
+    ident = ITEM["id"]
+    with engine.begin() as db:
+        legacy = gear_bonus(read_gear(db, a)["equipped"])
+        mutate_v3(db, a, "buy", ident, DRAFT)
+        mutate_v3(db, a, "equip", ident, DRAFT)
+        assert effective_bonuses(db, a, enabled=True) == legacy
+        assert set_reward_mode(db, a, "v3", DRAFT) == {"mode": "v3"}
+        expected = view_v3(db, a, DRAFT)["preview"]["bonuses"]
+        assert effective_bonuses(db, a, enabled=True) == expected
+        assert effective_bonuses(db, a, enabled=False) == legacy
+        assert view_v3(db, b, DRAFT)["rewardMode"] == "legacy"
+        assert effective_bonuses(db, b, enabled=True) == gear_bonus(read_gear(db, b)["equipped"])
+    with engine.begin() as db:
+        assert view_v3(db, a, DRAFT)["rewardMode"] == "v3"
+        assert set_reward_mode(db, a, "legacy", DRAFT) == {"mode": "legacy"}
+        assert effective_bonuses(db, a, enabled=True) == legacy
+        assert ident in read_v3(db, a, DRAFT)["newOwned"]
