@@ -59,7 +59,8 @@ def view_v3(db: Connection, user: str, draft: dict) -> dict:
         data = item.get("legacy") or item["balance"]
         items.append({
             "id": item["id"], "name": item["name"], "slot": item["slot"],
-            "track": item.get("track", "universal"),
+            "track": item.get("track", {"rank_cacador": "cacador", "reino_murim": "murim"}.get(
+                data["requirement"]["tipo"], "universal")),
             "rarity": item.get("rarity", data.get("rarityKey")),
             "familyId": item.get("familyId"), "setId": item["setId"],
             "priceCoins": data["priceCoins"], "acquisition": data["acquisition"],

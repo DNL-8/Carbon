@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: str = ""
     enable_writes: bool = False
+    enable_arsenal_v3: bool = False
     python_auth_secret: str = ""
     google_open_signup: bool = False
     google_users: dict[str, str] = Field(default_factory=dict)

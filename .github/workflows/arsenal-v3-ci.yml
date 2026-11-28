@@ -11,6 +11,10 @@ on:
       - 'backend/app/equipment_v3.py'
       - 'backend/app/arsenal*.py'
       - 'backend/app/schema.py'
+      - 'backend/app/config.py'
+      - 'backend/app/main.py'
+      - 'backend/app/data/equipment_v3.json'
+      - 'backend/tests/test_arsenal_v3_routes.py'
       - 'backend/migrations/versions/**'
       - 'backend/tests/test_arsenal_v3_postgres.py'
       - 'backend/app/equipment.py'
@@ -27,6 +31,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - run: cmp frontend/experiments/avatar-v3/arsenal-v3-catalog.json backend/app/data/equipment_v3.json
       - run: python3 frontend/experiments/avatar-v3/validate_arsenal.py
       - run: python3 frontend/experiments/avatar-v3/simulate_economy.py
       - name: Testar regras isoladas do backend V3
@@ -63,5 +68,19 @@ jobs:
       - run: uv run alembic check
       - run: uv run alembic downgrade 0001_drizzle_baseline && uv run alembic upgrade head
       - run: uv run alembic check
-      - run: uv run ruff check app/equipment_v3.py app/arsenal_v3.py app/arsenal.py tests/test_arsenal_v3_postgres.py
-      - run: uv run pytest -q tests/test_arsenal_v3_postgres.py tests/test_arsenal_postgres.py tests/test_equipment_v3.py
+      - run: uv run ruff check app/equipment_v3.py app/arsenal_v3.py app/arsenal.py app/arsenal_v3_routes.py tests/test_arsenal_v3_postgres.py tests/test_arsenal_v3_routes.py
+      - run: uv run pytest -q tests/test_arsenal_v3_postgres.py tests/test_arsenal_postgres.py tests/test_equipment_v3.py tests/test_arsenal_v3_routes.py tests/test_api.py
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Gerar contrato OpenAPI Web
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bun run generate:api
+          git diff -- lib/api.generated.ts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: arsenal-v3-api-generated
+          path: frontend/lib/api.generated.ts
+          retention-days: 7

@@ -11,6 +11,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
 from .arsenal import router as arsenal_router
+from .arsenal_v3_routes import router as arsenal_v3_router
 from .auth import current_user, require_user
 from .catalog import router as catalog_router
 from .completion import router as completion_router
@@ -44,6 +45,7 @@ app.include_router(catalog_router)
 app.include_router(history_router)
 app.include_router(progress_router)
 app.include_router(arsenal_router)
+app.include_router(arsenal_v3_router)
 app.include_router(completion_router)
 app.include_router(quests_router)
 app.include_router(state_router)
