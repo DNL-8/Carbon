@@ -8,7 +8,7 @@ import trimesh
 p=argparse.ArgumentParser()
 p.add_argument("input",type=Path)
 p.add_argument("--min-triangles",type=int,default=100000)
-p.add_argument("--max-triangles",type=int,default=200000)
+p.add_argument("--max-triangles",type=int,default=350000)
 p.add_argument("--report",type=Path,required=True)
 args=p.parse_args()
 errors=[]

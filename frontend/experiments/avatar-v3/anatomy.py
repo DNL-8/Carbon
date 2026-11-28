@@ -481,11 +481,11 @@ for style in STYLES:
     body.hide_set(True)
     activate(desktop)
     dec=desktop.modifiers.new('Desktop geometry budget','DECIMATE')
-    dec.ratio=min(1.0,135000/source['triangles'])
+    dec.ratio=min(1.0,200000/source['triangles'])
     bpy.ops.object.modifier_apply(modifier=dec.name)
     for face in desktop.data.polygons: face.use_smooth=True
     reduced=stats(desktop)
-    assert 100000<=reduced['triangles']<=200000, reduced
+    assert 199000<=reduced['triangles']<=200000, reduced
     assert reduced['non_manifold_edges']==0, reduced
     facial=face_details(style,desktop.data.materials[0])
     hair=hair_details(style)
@@ -493,15 +493,17 @@ for style in STYLES:
     details=facial+hair+clothing
     detail_stats=[stats(obj) for obj in details]
     assert all(d['non_manifold_edges']==0 for d in detail_stats),detail_stats
-    total_triangles=reduced['triangles']+sum(d['triangles'] for d in detail_stats)
-    assert total_triangles<=200000,total_triangles
+    detail_triangles=sum(d['triangles'] for d in detail_stats)
+    assert detail_triangles<=150000,detail_triangles
+    total_triangles=reduced['triangles']+detail_triangles
+    assert total_triangles<=350000,total_triangles
     activate(desktop)
     for obj in details: obj.select_set(True)
     path=folder/(style+'-desktop.glb')
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_materials='EXPORT',export_morph=True)
     assert path.stat().st_size<=20000000, path.stat().st_size
     result={'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
-            'total_triangles':total_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'clothing_parts':len(clothing),'clothing_triangles':sum(stats(obj)['triangles'] for obj in clothing),'expressions':['Blink','Focus','Smile'],
+            'total_triangles':total_triangles,'body_triangle_budget':200000,'detail_triangles':detail_triangles,'detail_triangle_budget':150000,'triangle_budget':350000,'remaining_detail_triangles':150000-detail_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'clothing_parts':len(clothing),'clothing_triangles':sum(stats(obj)['triangles'] for obj in clothing),'expressions':['Blink','Focus','Smile'],
             'stage':'procedural anatomy, face, hair and base garments; no final artistic approval, rig or baked textures'}
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')

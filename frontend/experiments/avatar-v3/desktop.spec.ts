@@ -9,6 +9,7 @@ test('GLB Meshopt desktop: decode, orçamento e vistas',async({page},info)=>{
   const metrics=await page.evaluate(()=> (window as any).avatarMetrics);
   const expected=JSON.parse(await readFile(process.env.VALIDATION_REPORT!,'utf8'));
   expect(metrics.triangles).toBe(expected.triangles);
+  expect(metrics.triangles).toBeLessThanOrEqual(350000);
   expect(metrics.dimensions[1]).toBeGreaterThan(1.75);
   expect(metrics.dimensions[1]).toBeLessThan(2);
   expect(errors).toEqual([]);
