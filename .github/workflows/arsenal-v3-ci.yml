@@ -1,0 +1,20 @@
+name: Arsenal V3 · catálogo experimental
+on:
+  push:
+    branches: ['feature/avatar-v3-high-poly']
+    paths:
+      - 'frontend/experiments/avatar-v3/arsenal-v3-*.json'
+      - 'frontend/experiments/avatar-v3/validate_arsenal.py'
+      - 'backend/app/data/equipment.json'
+      - '.github/workflows/arsenal-v3-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 frontend/experiments/avatar-v3/validate_arsenal.py

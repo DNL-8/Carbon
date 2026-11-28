@@ -31,7 +31,7 @@ A meta de cinco lendários por slot exige revisar alguns itens antigos: não red
 
 - [x] Decisão de estrutura, raridades e direção artística.
 - [x] Mapeamento dos 104 IDs existentes, em arsenal-v3-plan.json.
-- [ ] Criar 172 IDs principais adicionais, sem recriar os 78 principais existentes.
+- [x] Criar 172 IDs principais adicionais, sem recriar os 78 principais existentes.
 - [ ] Preservar os 26 IDs de capas como cosméticos separados; definir compatibilidade dos bônus e conjuntos legados sem perda.
 - [ ] Definir raridades, aquisição, bônus e balanceamento dos 250 itens; testar todos os requisitos.
 - [ ] Atualizar contratos FastAPI e TypeScript, persistência e migração Alembic reversível, quando necessária.
@@ -43,3 +43,6 @@ A meta de cinco lendários por slot exige revisar alguns itens antigos: não red
 Referência Murim: Log-in Murim. Caçador: mercenário medieval europeu, pele marrom média quente. Arte original, não reproduções de ilustrações.
 
 Status: plano aprovado e mapeamento preparatório, sem alteração do catálogo ativo, banco, inventários ou produção.
+
+## Catálogo experimental gerado
+`arsenal-v3-catalog.json`: 250 principais (78 antigos e 172 novos) e 26 cosméticos legados. Nomes originais preservados; novos nomes exclusivos por ID. Seis promoções de raridade propostas, sem aplicar mudança aos atributos, preços ou raridades do catálogo ativo. Novos itens têm balanceamento e modelo pendentes; não são compráveis. Validação independente em `validate_arsenal.py` e workflow `arsenal-v3-ci.yml`. A validação desta etapa é estrutural, não econômica. Nenhuma alteração em produção.
