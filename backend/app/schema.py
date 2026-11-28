@@ -104,6 +104,17 @@ fitness_arsenal = Table(
     Column("loadouts", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
 )
 
+fitness_arsenal_v3 = Table(
+    "fitness_arsenal_v3", metadata,
+    Column(
+        "user_id", Text,
+        ForeignKey("auth_user.id", name="fitness_arsenal_v3_user_id_auth_user_id_fk", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("owned", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    Column("equipped", JSONB, nullable=False),
+)
+
 fitness_completion = Table(
     "fitness_completion", metadata,
     Column(

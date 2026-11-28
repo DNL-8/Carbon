@@ -75,8 +75,7 @@ def read_gear(db: Connection, user: str) -> dict:
     }
 
 
-def get_equipment(db: Connection, user: str, totals: dict) -> dict:
-    gear = read_gear(db, user)
+def read_requirement_stats(db: Connection, user: str, totals: dict) -> dict:
     params = {"uid": user}
     workouts = db.execute(text("""
         SELECT CAST(CAST(timezone('America/Sao_Paulo', created_at) AS date) AS text) AS day,
@@ -94,6 +93,12 @@ def get_equipment(db: Connection, user: str, totals: dict) -> dict:
         "longestStreak": longest, "currentStreak": 0, "lastWorkoutDate": None, "totalMinutes": 0,
     }
     stats["dual"] = dual_progression(stats, "1970-01-01")
+    return stats
+
+
+def get_equipment(db: Connection, user: str, totals: dict) -> dict:
+    gear = read_gear(db, user)
+    stats = read_requirement_stats(db, user, totals)
     gear["items"] = [
         {**item, "owned": item["id"] in gear["owned"],
          "equipped": gear["equipped"].get(item["slot"]) == item["id"],

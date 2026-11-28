@@ -9,6 +9,10 @@ on:
       - 'backend/app/data/progression.json'
       - 'backend/app/data/equipment.json'
       - 'backend/app/equipment_v3.py'
+      - 'backend/app/arsenal*.py'
+      - 'backend/app/schema.py'
+      - 'backend/migrations/versions/**'
+      - 'backend/tests/test_arsenal_v3_postgres.py'
       - 'backend/app/equipment.py'
       - 'backend/app/progression.py'
       - 'backend/tests/test_equipment_v3.py'
@@ -28,3 +32,36 @@ jobs:
       - name: Testar regras isoladas do backend V3
         working-directory: backend
         run: python3 -m unittest discover -s tests -p test_equipment_v3.py -v
+  persistence:
+    needs: catalog
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: murim_fastapi_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      MURIM_TEST_DATABASE_URL: postgresql://ci:local-test-only@127.0.0.1:5432/murim_fastapi_test
+      MURIM_MIGRATION_DATABASE_URL: postgresql://ci:local-test-only@127.0.0.1:5432/murim_fastapi_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: MURIM_BOOTSTRAP_EMPTY=1 uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run alembic downgrade 0001_drizzle_baseline && uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run ruff check app/equipment_v3.py app/arsenal_v3.py app/arsenal.py tests/test_arsenal_v3_postgres.py
+      - run: uv run pytest -q tests/test_arsenal_v3_postgres.py tests/test_arsenal_postgres.py tests/test_equipment_v3.py
