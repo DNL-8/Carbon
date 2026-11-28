@@ -72,7 +72,8 @@ test('mapas PBR determinísticos, UV sem alteração da geometria e liberação 
   for(const kind of SURFACE_KINDS){
     const first=createSurfaceTextures(kind),second=createSurfaceTextures(kind)
     expect(first.color.image.data).toEqual(second.color.image.data)
-    expect(first.normal.image.data.length).toBe(TEXTURE_SIZE*TEXTURE_SIZE*4)
+    expect(first.normal.image.data).not.toBeNull()
+    expect(first.normal.image.data?.length).toBe(TEXTURE_SIZE*TEXTURE_SIZE*4)
     expect(first.color.colorSpace).toBe(THREE.SRGBColorSpace)
     expect(first.roughness.colorSpace).toBe(THREE.NoColorSpace)
     library.apply(material,kind)
