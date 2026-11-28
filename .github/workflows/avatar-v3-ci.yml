@@ -17,6 +17,7 @@ on:
       - 'frontend/lib/avatar-v3-pose.ts'
       - 'frontend/lib/avatar-v3-energy.ts'
       - 'frontend/lib/avatar-v3-materials.ts'
+      - 'frontend/lib/avatar-v3-skin-mask.ts'
       - 'frontend/lib/avatar-v3-quality.ts'
       - 'frontend/components/arsenal-v3.tsx'
       - 'frontend/tests/avatar-v3-integration.spec.ts'

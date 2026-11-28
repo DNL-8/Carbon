@@ -11,7 +11,7 @@ import { createEnergyAura, type EnergyQuality } from '../lib/avatar-v3-energy'
 import { QUALITY_BUDGETS, QUALITY_LABELS, QUALITY_ORDER, assetURL, nextLowerQuality, slowFrameCount, type AvatarQuality } from '../lib/avatar-v3-quality'
 import type { ArsenalV3Item } from './arsenal-v3'
 
-type Metrics = {quality:AvatarQuality;surfaceKinds:string[];textureBytes:number;uvFallbacks:number;energyTriangles:number;particles:number;bones:number;poseChanged:number;triangles:number;visibleTriangles:number;equipment:Record<string,string>;families:Record<string,string>}
+type Metrics = {maskedSkinTriangles:number;quality:AvatarQuality;surfaceKinds:string[];textureBytes:number;uvFallbacks:number;energyTriangles:number;particles:number;bones:number;poseChanged:number;triangles:number;visibleTriangles:number;equipment:Record<string,string>;families:Record<string,string>}
 class AvatarError extends Component<{children:ReactNode},{failed:boolean}> {
   state={failed:false}
   static getDerivedStateFromError(){return {failed:true}}
@@ -51,7 +51,7 @@ function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowng
     aura?.update(0,motion)
     const energyTriangles=aura?.triangles??0
     if(assembly.triangles+energyTriangles>QUALITY_BUDGETS[quality])throw new Error('Orçamento V3 com energia excedido')
-    onMetrics({quality,surfaceKinds:assembly.surfaceKinds,textureBytes:assembly.textureBytes,uvFallbacks:assembly.uvFallbacks,energyTriangles,particles:aura?.particles??0,bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles+energyTriangles,visibleTriangles:assembly.visibleTriangles+energyTriangles,equipment:assembly.equipment,families:assembly.families})
+    onMetrics({quality,maskedSkinTriangles:assembly.maskedSkinTriangles,surfaceKinds:assembly.surfaceKinds,textureBytes:assembly.textureBytes,uvFallbacks:assembly.uvFallbacks,energyTriangles,particles:aura?.particles??0,bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles+energyTriangles,visibleTriangles:assembly.visibleTriangles+energyTriangles,equipment:assembly.equipment,families:assembly.families})
     invalidate()
   },[assembly,pose,motion,style,aura,quality,onMetrics,invalidate])
   useEffect(()=>()=>assembly.dispose(),[assembly])
@@ -116,7 +116,7 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
       </Box>
     </AvatarError>
     <Typography role="status" data-avatar-v3-style={style} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
-      data-pbr-surfaces={JSON.stringify(metrics?.surfaceKinds??[])} data-texture-bytes={metrics?.textureBytes??0} data-uv-fallbacks={metrics?.uvFallbacks??0}
+      data-masked-skin-triangles={metrics?.maskedSkinTriangles??0} data-pbr-surfaces={JSON.stringify(metrics?.surfaceKinds??[])} data-texture-bytes={metrics?.textureBytes??0} data-uv-fallbacks={metrics?.uvFallbacks??0}
       data-visible-triangles={metrics?.visibleTriangles??0} data-equipment={JSON.stringify(metrics?.equipment??{})}
       data-families={JSON.stringify(metrics?.families??{})}>
       {metrics?.quality===quality?metrics.triangles.toLocaleString('pt-BR')+' triângulos no protótipo':'Carregando modelo V3…'}

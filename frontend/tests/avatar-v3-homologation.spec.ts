@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import * as THREE from 'three'
 import { login, origin } from './google-login'
 import { assembleV3, familyOf, triangles } from '../lib/avatar-v3-visual'
+import { maskCoveredSkin } from '../lib/avatar-v3-skin-mask'
 import { applyAvatarMotion } from '../lib/avatar-v3-pose'
 import { QUALITY_BUDGETS, QUALITY_ORDER } from '../lib/avatar-v3-quality'
 import type { ArsenalV3Data, ArsenalV3Item } from '../components/arsenal-v3'
@@ -10,6 +11,19 @@ test.use({launchOptions:{args:['--use-angle=swiftshader','--enable-unsafe-swifts
 const path='/api/arsenal/v3'
 const slots=['elmo','peitoral','calca','botas','arma','cosmetico_capa'] as const
 const headers={Origin:origin,'X-Murim-Owner':'python-auth-browser-a'}
+
+test('máscara preserva triângulos expostos e não modifica a malha original',()=>{
+  const source=new THREE.BufferGeometry()
+  source.setAttribute('position',new THREE.Float32BufferAttribute([0,1.7,0,.03,1.7,0,0,1.75,0,0,1.2,0,.03,1.2,0,0,1.25,0,.48,.91,0,.5,.91,0,.48,.95,0],3))
+  source.setIndex([0,1,2,3,4,5,6,7,8])
+  source.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(new Uint16Array(36),4))
+  const masked=maskCoveredSkin(source,new THREE.Matrix4(),1)
+  expect(masked.removed).toBe(1)
+  expect(Array.from(masked.geometry.index!.array)).toEqual([0,1,2,6,7,8])
+  expect(source.index!.count).toBe(9)
+  expect(masked.geometry.getAttribute('skinIndex').count).toBe(9)
+  masked.geometry.dispose();source.dispose()
+})
 
 test('catálogo completo: montagem cruzada e orçamento conservador de todos os itens',async({page,request},info)=>{
   test.skip(process.env.MURIM_TEST_AVATAR_V3!=='true'||info.project.name!=='desktop','asset audit once')
@@ -131,6 +145,7 @@ test('conjunto completo misto, compra real, persistência e dois personagens',as
     await page.getByRole('combobox',{name:'Qualidade gráfica'}).click()
     await page.getByRole('option',{name:'Econômico',exact:true}).click()
     await expect(metric).toHaveAttribute('data-loaded-quality','economy',{timeout:45000})
+    expect(Number(await metric.getAttribute('data-masked-skin-triangles'))).toBeGreaterThan(1000)
     await page.getByRole('button',{name:'Aura intensa',exact:true}).click()
     await expect(metric).toHaveAttribute('data-energy-particles','64')
     expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(50000)
