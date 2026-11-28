@@ -23,7 +23,7 @@ Escultura inicial >=300 mil triângulos, candidato PC 100–200 mil, GLB <=20 MB
 - [x] Protótipos de olhos, íris, pupilas, pálpebras, sobrancelhas, lábios e morph targets Blink/Focus/Smile implementados.
 - [x] CI facial aprovada em 1883655: 164.720 triângulos em ambos, 12 partes faciais, zero erros e três morph targets preservados.
 - [x] Protótipo de cabelos modulares implementado, estilos distintos.
-- [ ] CI de cabelos e revisão visual; compatibilidade física com elmos fica para a fase de equipamentos.
+- [x] CI de cabelos aprovada em 17acc76 (Murim e Caçador); revisão artística e compatibilidade com elmos continuam pendentes.
 - [ ] Anatomia artística, retopologia, rig, materiais, expressões e equipamentos.
 - [ ] Drei, pós-processamento, HDRI, texturas WebP/KTX2 quando houver ativos apropriados.
 - [ ] Testes de regressão visual com baselines aprovados e PC físico.
@@ -35,3 +35,6 @@ A anatomia recebe recessos orbitais e proporções de mandíbula diferenciadas; 
 
 ## Fase 3: cabelos
 Cabelos procedurais com coroa, mechas fechadas curvas e afuniladas, franja acima dos olhos, estilo curto penteado para Caçador e comprido com amarração para Murim. Malhas Hair_ independentes permitem ocultação futura com elmos. O teste Chromium verifica presença, visibilidade e capturas; não certifica colisões, dinâmica, cabelo por fios ou qualidade artística. Total de até 200 mil triângulos. Sem dependências novas.
+
+## Direção artística aprovada pelo proprietário — Caçador
+Mercenário de fantasia medieval europeia, pele negra (material marrom escuro em RGB linear), mandíbula quadrada, sobrancelhas marcadas, cabelo curto penteado para trás e barba aparada. Murim permanece inalterado. Paleta futura: couro gasto, aço envelhecido, tecido azul-escuro e Mana azul. A próxima etapa de vestimentas deve usar gambeson, cintos e peças funcionais de mercenário, não armadura futurista. Os testes do navegador conferem material de pele e sete peças de barba exclusivamente no Caçador; não substituem aprovação visual. Nenhuma alteração de identidade de usuários ou dados de perfil.

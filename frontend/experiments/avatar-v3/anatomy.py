@@ -58,13 +58,15 @@ def add_body(style):
     e('Jaw',(0,-.025,1.663),(.081*width if hunter else .075*width,.079,.086))
     e('Chin',(0,-.060,1.625),(.049 if hunter else .043,.054,.042))
     e('MuzzlePlane',(0,-.071,1.653),(.047,.040,.035))
-    e('NasalBridge',(0,-.090,1.716),(.022,.034,.047))
+    e('NasalBridge',(0,-.090,1.716),(.022,.034,.051 if hunter else .047))
     e('NasalTip',(0,-.116,1.686),(.023,.024,.022))
     for s in (-1,1):
         def q(x,y,z): return (s*x,y,z)
         e('Ear',q(.100*width,.004,1.716),(.020,.027,.045))
         e('BrowPlane',q(.046,-.083,1.753),(.048,.031,.020))
         e('CheekPlane',q(.056,-.064,1.691),(.037,.047,.038))
+        if hunter:
+            e('JawAngle',q(.059,-.018,1.642),(.037,.057,.049))
         # Chest, obliques and back, defined through broad continuous forms.
         e('Pectoral',q(.101*width,-.064,1.383),(.122*width,.085*mass,.092))
         m('Trapezius',q(.045,.04,1.53),q(.219*width,.025,1.428),.069*mass,.081)
@@ -125,11 +127,12 @@ def add_body(style):
     smooth.iterations=8
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     for face in body.data.polygons: face.use_smooth=True
-    material=bpy.data.materials.new('Neutral sculpt clay')
-    material.diffuse_color=(.37,.29,.24,1)
+    color=(.105,.048,.027,1) if hunter else (.37,.29,.24,1)
+    material=bpy.data.materials.new('Mercenary dark skin' if hunter else 'Neutral sculpt clay')
+    material.diffuse_color=color
     material.use_nodes=True
     bsdf=material.node_tree.nodes.get('Principled BSDF')
-    bsdf.inputs['Base Color'].default_value=(.37,.29,.24,1)
+    bsdf.inputs['Base Color'].default_value=color
     bsdf.inputs['Roughness'].default_value=.78
     body.data.materials.clear()
     body.data.materials.append(material)
@@ -151,7 +154,8 @@ def face_details(style, skin):
     white=material('Eye ivory',(.78,.75,.67),.34)
     iris=material('Iris blue' if hunter else 'Iris amber',(.055,.22,.37) if hunter else (.32,.12,.035),.32)
     dark=material('Pupil and brows',(.026,.017,.014),.47)
-    lips=material('Lip clay',(.26,.125,.105),.65)
+    lips=material('Lip clay',(.115,.043,.038) if hunter else (.26,.125,.105),.65)
+    beard=material('Mercenary beard',(.023,.014,.012),.83) if hunter else None
     def attach(obj,mat):
         obj.data.materials.append(mat)
         for f in obj.data.polygons: f.use_smooth=True
@@ -201,13 +205,23 @@ def face_details(style, skin):
         for obj in (eye,color,pupil,lid):
             shape(obj,'Blink',lambda v:(v.x,v.y,v.z*.09))
             shape(obj,'Focus',lambda v:(v.x,v.y,v.z*.63))
-        brow=attach(ellipsoid('Brow_'+side,(x,-.113,1.756),(.024,.004,.0038),
+        brow=attach(ellipsoid('Brow_'+side,(x,-.113,1.756),(.024,.004,.0052 if hunter else .0038),
                     Vector((0,1,0)).rotation_difference(Vector((0,1,0))),segments=32,rings=20),dark)
         shape(brow,'Focus',lambda v:(v.x,v.y,v.z+sign*v.x*.22-.003))
     mouth=part('LowerLip',(0,-.111,1.646),(.026,.006,.0046),lips)
     upper=part('UpperLip',(0,-.112,1.654),(.025,.005,.0038),lips)
     for obj in (mouth,upper):
         shape(obj,'Smile',lambda v:(v.x*1.08,v.y,v.z+.006*(abs(v.x)/.026)**2))
+    if hunter:
+        # Close-cropped beard: separate low-relief volumes along jaw and chin.
+        # Preserve mouth clearance and retain the existing Smile morph.
+        def beard_piece(name,center,radii):
+            return attach(ellipsoid(name,center,radii,segments=20,rings=12),beard)
+        beard_piece('Beard_Chin',(0,-.102,1.621),(.043,.017,.021))
+        for s,side in [(-1,'L'),(1,'R')]:
+            beard_piece('Beard_Jaw_'+side,(s*.047,-.079,1.629),(.030,.018,.022))
+            beard_piece('Beard_Side_'+side,(s*.072,-.052,1.658),(.016,.026,.037))
+            beard_piece('Beard_Moustache_'+side,(s*.016,-.113,1.664),(.014,.006,.004))
     return parts
 
 def hair_details(style):
@@ -231,7 +245,7 @@ def hair_details(style):
         parts.append(obj)
         return obj
     # Cap follows the upper cranium. A closed, flattened lower surface avoids open hair cards.
-    attach(ellipsoid('Hair_Crown',(0,.017,1.801),(.105*width,.107,.065),segments=40,rings=24),base)
+    attach(ellipsoid('Hair_Crown',(0,.017,1.801),(.105*width,.107,.058 if hunter else .065),segments=40,rings=24),base)
     def lock(name,points,radii,mat):
         # Catmull-Rom centreline, elliptical cross sections and closed end caps.
         # Build in metres with the local frame transported against the prior tangent.
@@ -273,21 +287,22 @@ def hair_details(style):
         t=2*math.pi*i/9
         x=.065*width*math.cos(t);y=.060*math.sin(t)
         if hunter:
-            # Swept, asymmetric crown spikes; leave eyes uncovered.
-            lock(f'Hair_Sweep_{i:02}',[(x,y,1.815),(x+.018,y+.014,1.867),(x+.043,y+.030,1.888-i*.001)], [.026,.019,.0018],sheen if i%3==0 else base)
+            # Close cropped textured crown swept back, no tall fantasy spikes.
+            lock(f'Hair_Sweep_{i:02}',[(x,y-.021,1.829),(x+.005,y+.012,1.863),(x+.010,y+.049,1.843)], [.022,.015,.002],sheen if i%3==0 else base)
         else:
             lock(f'Hair_Sweep_{i:02}',[(x,y,1.819),(x*.70,.047,1.872),(x*.20,.100,1.830)], [.023,.021,.002],sheen if i%3==0 else base)
     for sign,side in [(-1,'L'),(1,'R')]:
         for i in range(4):
             x=sign*(.079+.006*i)*width
             if hunter:
-                points=[(x,.006+i*.011,1.816),(x*1.10,-.015+i*.010,1.779),(x*.95,.002+i*.010,1.725+i*.008)]
+                points=[(x,.006+i*.011,1.816),(x*1.04,.015+i*.010,1.779),(x*.94,.035+i*.010,1.754+i*.004)]
             else:
                 points=[(x,.020+i*.014,1.820),(x*1.10,.040+i*.012,1.725),(x*.90,.081+i*.014,1.615-i*.013),(x*.65,.115+i*.010,1.510-i*.012)]
             lock(f'Hair_Side_{side}_{i:02}',points,[.019,.018,.002] if hunter else [.021,.020,.015,.002],sheen if i%2==0 else base)
         for i in range(3):
             # Forehead locks stop above the eye line.
-            lock(f'Hair_Fringe_{side}_{i:02}',[(sign*.025*width,-.047,1.847),(sign*(.039+.010*i)*width,-.088,1.809),(sign*(.073+.004*i)*width,-.093,1.772+i*.004)],[.021,.016,.0017],sheen if i==0 else base)
+            points=[(sign*.025*width,-.065,1.819),(sign*(.039+.010*i)*width,-.064,1.842),(sign*(.073+.004*i)*width,-.023,1.835)] if hunter else [(sign*.025*width,-.047,1.847),(sign*(.039+.010*i)*width,-.088,1.809),(sign*(.073+.004*i)*width,-.093,1.772+i*.004)]
+            lock(f'Hair_Fringe_{side}_{i:02}',points,[.018,.014,.0017] if hunter else [.021,.016,.0017],sheen if i==0 else base)
     if not hunter:
         attach(ellipsoid('Hair_Tie',(0,.108,1.802),(.038,.033,.031),segments=24,rings=16),sheen)
         for i in range(6):
@@ -390,7 +405,7 @@ for style in STYLES:
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_materials='EXPORT',export_morph=True)
     assert path.stat().st_size<=20000000, path.stat().st_size
     result={'style':style,'source':source,'desktop':reduced,'glb_bytes':path.stat().st_size,
-            'total_triangles':total_triangles,'facial_parts':len(facial),'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'expressions':['Blink','Focus','Smile'],
+            'total_triangles':total_triangles,'facial_parts':len(facial),'beard_parts':sum(obj.name.startswith('Beard_') for obj in facial),'skin_material':desktop.data.materials[0].name,'hair_parts':len(hair),'hair_triangles':sum(stats(obj)['triangles'] for obj in hair),'expressions':['Blink','Focus','Smile'],
             'stage':'procedural anatomy, face and modular hair prototype; no final artistic approval, rig or textures'}
     reports.append(result)
     (folder/'metrics.json').write_text(json.dumps(result,indent=2),encoding='utf-8')

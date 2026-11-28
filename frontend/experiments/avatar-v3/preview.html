@@ -26,7 +26,9 @@ try{
  const expressions=new Set();
  model.scene.traverse(o=>{if(o.isMesh&&o.morphTargetDictionary)for(const name of Object.keys(o.morphTargetDictionary))expressions.add(name)});
  const hair=[];model.scene.traverse(o=>{if(o.isMesh&&o.name.startsWith('Hair_'))hair.push(o)});
- window.avatarMetrics={triangles,dimensions:size.toArray(),expressions:[...expressions].sort(),hairParts:hair.length};
+ let beardParts=0;const skinColors=[];
+ model.scene.traverse(o=>{if(!o.isMesh)return;if(o.name.startsWith('Beard_'))beardParts++;for(const m of (Array.isArray(o.material)?o.material:[o.material])){if(m?.name==='Mercenary dark skin'||m?.name==='Neutral sculpt clay')skinColors.push({name:m.name,rgb:m.color.toArray()})}});
+ window.avatarMetrics={triangles,dimensions:size.toArray(),expressions:[...expressions].sort(),hairParts:hair.length,beardParts,skinColors};
  window.hairVisible=(visible)=>{for(const mesh of hair)mesh.visible=visible;renderer.render(scene,camera);return hair.filter(mesh=>mesh.visible).length};
  window.hairView=(angle)=>{const target=new THREE.Vector3(center.x,box.max.y-.30,center.z);camera.position.copy(target).add(new THREE.Vector3(Math.sin(angle)*1.25,0,Math.cos(angle)*1.25));camera.lookAt(target);renderer.render(scene,camera)};
  window.expression=(name)=>{let changed=0;model.scene.traverse(o=>{if(!o.morphTargetDictionary||!o.morphTargetInfluences)return;for(const [key,index] of Object.entries(o.morphTargetDictionary)){o.morphTargetInfluences[index]=key===name?1:0;if(key===name)changed++}});renderer.render(scene,camera);return changed};
