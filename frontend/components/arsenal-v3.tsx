@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { Alert, Box, Button, Chip, MenuItem, Pagination, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
@@ -39,6 +40,7 @@ export function useArsenalV3(owner: string) {
 
 const normalized = (value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const PAGE_SIZE=24
+const AvatarV3Preview=dynamic(()=>import('./avatar-v3-preview').then(m=>m.AvatarV3Preview),{ssr:false,loading:()=> <p role="status">Carregando visualizador 3D…</p>})
 export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3Data;preferences:AvatarPreferences}) {
   const client=useQueryClient()
   const [search,setSearch]=useState('')
@@ -49,11 +51,12 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
   const [page,setPage]=useState(1)
   const [style,setStyle]=useState<'murim'|'cacador'>(preferences.style==='cacador'?'cacador':'murim')
   const [mixed,setMixed]=useState(preferences.mixed)
+  const [showModel,setShowModel]=useState(false)
   const mutation=useMutation({
     mutationFn:async(body:Action)=>read(await api.POST('/api/arsenal/v3',{body,headers:{'X-Murim-Owner':owner}}),z.object({id:z.string()})),
     onSuccess:async()=>{await Promise.all([client.invalidateQueries({queryKey:['arsenal-v3',owner]}),refreshRpg(client,'arsenal','loadouts')])},
   })
-  const selected=data.items.filter(item=>item.equipped)
+  const selected=useMemo(()=>data.items.filter(item=>item.equipped),[data.items])
   const filtered=data.items.filter(item=>(slot==='all'?item.slot!=='cosmetico_capa':slot===item.slot)
     &&(track==='all'||track===item.track)&&(rarity==='all'||rarity===item.rarity)
     &&(mixed||item.track==='universal'||item.track===style)
@@ -71,6 +74,8 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
       </TextField>
       <Button variant="outlined" aria-pressed={mixed} onClick={()=>{setMixed(v=>!v);setPage(1)}}>Equipamentos dos dois mundos</Button>
     </Box>
+    <Button variant="outlined" aria-pressed={showModel} onClick={()=>setShowModel(v=>!v)}>{showModel?'Fechar modelo 3D V3':'Abrir modelo 3D V3'}</Button>
+    {showModel&&<AvatarV3Preview key={style} style={style} selected={selected}/>}
     <Box component="section" aria-label="Equipamentos V3 ativos" sx={{display:'grid',gridTemplateColumns:{xs:'1fr 1fr',md:'repeat(3,1fr)'},gap:1}}>
       {Object.entries(slots).map(([key,label])=><Box key={key} sx={{p:1,border:1,borderColor:'divider'}}>
         <Typography variant="caption">{label}</Typography>
