@@ -14,15 +14,15 @@ Atualização: 29/11/2026. Base auditada: [036fcacf](https://github.com/DNL-8/Ca
 
 ## Créditos
 
-Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes listados, nenhum identificado como Murim/Caçador. Nenhuma geração enviada nesta missão. Geometria T2.5/T2: 5 créditos; 7.1/7: 20; texturas 2K listadas: 10. Recomendação: Image-to-3D T2.5 + N1 (base color) para personagem rigável; T2 + N1 para famílias, com PBR refinado offline. Alternativa 7.1 + 7 para fonte detalhada PBR, exige retopologia. Confirmar escolha dos modelos antes da criação; custo de etapas CLI não consultado. Sem compras, assinaturas, retentativas pagas ou extrapolação do saldo. Referências artísticas devem respeitar aparência existente.
+Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes listados, nenhum identificado como Murim/Caçador. Geração iniciada após autorização explícita da opção 2. Geometria T2.5/T2: 5 créditos; 7.1/7: 20; texturas 2K listadas: 10. Recomendação: Image-to-3D T2.5 + N1 (base color) para personagem rigável; T2 + N1 para famílias, com PBR refinado offline. Alternativa 7.1 + 7 para fonte detalhada PBR, exige retopologia. Escolha autorizada: Meshy 7.1 geometria standard + Meshy 7 PBR 2K, 60 créditos previstos para dois personagens; custo de etapas CLI não consultado. Sem compras, assinaturas, retentativas pagas ou extrapolação do saldo. Referências artísticas devem respeitar aparência existente.
 
 ## Checklist da nova missão
 
 - [ ] 01. Auditar modelos existentes — inventário, código, documentação e CI consultados; inspeção GLB/capturas pendente.
 - [x] 02. Consultar saldo e custos de geração disponíveis no Meshy — 100 créditos e tabela consultados.
 - [ ] 03. Criar referências artísticas dos personagens existentes — direção recuperada; imagens ainda não geradas/aprovadas.
-- [ ] 04. Gerar Murim com Meshy.
-- [ ] 05. Gerar Caçador com Meshy.
+- [ ] 04. Gerar Murim com Meshy — preview iniciado, task `01a227a3-d690-740c-be3a-d4eed6acf6ee`.
+- [ ] 05. Gerar Caçador com Meshy — primeira submissão recusada por limite da fila; nenhuma tarefa criada. Executar após a conclusão da tarefa ativa.
 - [ ] 06. Validar/refinar modelos no Blender.
 - [ ] 07. Adaptar ao rig original de 21 ossos e preservar morphs.
 - [ ] 08. Gerar equipamentos modulares por famílias; preservar todos os IDs, sem gerar 250 modelos individualmente.
@@ -35,3 +35,10 @@ Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes lis
 - [ ] 15. Corrigir falhas e documentar resultados finais, incluindo inspeção artística e hardware físico quando disponível.
 
 Não alterar regras econômicas, inventários, rotas, autenticação, páginas não relacionadas, deploy, banco ou flag de produção. Não marcar etapas como concluídas sem evidência específica dos novos assets.
+
+## Execução Meshy — opção 2 autorizada
+
+- Geração direta por texto baseada na direção artística documentada, em vez de gastar 18 créditos em referências intermediárias. Esculturas-fonte em pose A sem arma, elmo ou capa, preservando identidade e modularidade. Etapa de referências independentes permanece aberta.
+- Murim: preview Meshy 7.1 standard sem remesh, tarefa `01a227a3-d690-740c-be3a-d4eed6acf6ee`; progresso observado 99%, ainda não concluído. Saldo consultado após criação: 80 créditos.
+- Caçador: primeira tentativa recusada por limite de fila, sem criação ou cobrança confirmada. Não reenviar enquanto tarefa ativa. Texturização 7 PBR ainda pendente.
+- Nenhum novo GLB integrado ou validado no Blender. Não publicar URLs temporárias assinadas ou substituir ativos existentes.
