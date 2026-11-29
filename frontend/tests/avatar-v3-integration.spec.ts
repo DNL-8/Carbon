@@ -6,6 +6,7 @@ import { createEnergyAura, ENERGY_COLORS } from '../lib/avatar-v3-energy'
 import { createSurfaceLibrary, createSurfaceTextures, SURFACE_KINDS, TEXTURE_SIZE, withSurfaceUV, surfaceKind } from '../lib/avatar-v3-materials'
 import { QUALITY_BUDGETS, QUALITY_ORDER, assetURL, nextLowerQuality, slowFrameCount } from '../lib/avatar-v3-quality'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
+import { avatarFraming, AVATAR_FOV } from '../lib/avatar-v3-framing'
 import { readFileSync } from 'node:fs'
 
 test.use({launchOptions:{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}})
@@ -95,6 +96,18 @@ test('mapas PBR determinísticos, UV sem alteração da geometria e liberação 
   expect(library.bytes).toBe(0)
 })
 
+test('câmera preserva enquadramento em telas estreitas e permite inspeção facial',()=>{
+  const wide=avatarFraming('full',680,480)
+  const narrow=avatarFraming('full',280,360)
+  expect(narrow.distance).toBeGreaterThan(wide.distance)
+  const visibleWidth=2*(narrow.distance-.32)*Math.tan(AVATAR_FOV*Math.PI/360)*280/360
+  expect(visibleWidth).toBeGreaterThanOrEqual(1.75-1e-9)
+  const face=avatarFraming('face',280,360)
+  expect(face.distance).toBeLessThan(narrow.distance)
+  expect(face.targetY).toBeGreaterThan(narrow.targetY)
+  expect(Number.isFinite(avatarFraming('full',0,0).distance)).toBe(true)
+})
+
 test('perfis e adaptação conservadora sem oscilação',()=>{
   expect(QUALITY_ORDER.map(q=>QUALITY_BUDGETS[q])).toEqual([350000,200000,100000,50000])
   expect(nextLowerQuality('ultra')).toBe('high')
@@ -122,6 +135,13 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await expect(metric).toHaveAttribute('data-quality','high')
   await expect(metric).toHaveAttribute('data-loaded-quality','high',{timeout:45000})
   expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(200000)
+  await expect(metric).toHaveAttribute('data-view','full')
+  await page.getByRole('button',{name:'Detalhe do rosto',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-view','face')
+  await expect(page.getByRole('button',{name:'Detalhe do rosto',exact:true})).toHaveAttribute('aria-pressed','true')
+  await page.getByRole('region',{name:'Modelo 3D V3',exact:true}).locator('canvas').screenshot({path:test.info().outputPath('murim-rosto.png'),animations:'disabled'})
+  await page.getByRole('button',{name:'Corpo inteiro',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-view','full')
   await page.getByRole('button',{name:'Ajuste automático'}).click()
   for(const [label,quality,budget] of [['Econômico','economy',50000],['Médio','medium',100000],['Ultra','ultra',350000]] as const){
     await page.getByRole('combobox',{name:'Qualidade gráfica'}).click()
@@ -189,6 +209,11 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
     expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(budget)
     await expect(metric).toHaveAttribute('data-bones','21')
   }
+  await page.getByRole('button',{name:'Detalhe do rosto',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-view','face')
+  await page.getByRole('region',{name:'Modelo 3D V3',exact:true}).locator('canvas').screenshot({path:test.info().outputPath('cacador-rosto.png'),animations:'disabled'})
+  await page.getByRole('button',{name:'Corpo inteiro',exact:true}).click()
+  await expect(metric).toHaveAttribute('data-view','full')
   await page.getByRole('button',{name:'Aura suave',exact:true}).click()
   await expect(metric).toHaveAttribute('data-energy-particles','24')
   await expect(page.getByText('Mana azul',{exact:true})).toBeVisible()

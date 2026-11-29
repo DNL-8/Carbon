@@ -5,6 +5,7 @@ import { Alert, Box, Button, ButtonGroup, MenuItem, TextField, Typography } from
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { avatarFraming, AVATAR_FOV, type AvatarView } from '../lib/avatar-v3-framing'
 import { assembleV3, type StyleV3 } from '../lib/avatar-v3-visual'
 import { applyAvatarPose, applyAvatarMotion, MOTION_DURATION, type AvatarMotion, type AvatarPose } from '../lib/avatar-v3-pose'
 import { createEnergyAura, type EnergyQuality } from '../lib/avatar-v3-energy'
@@ -17,6 +18,20 @@ class AvatarError extends Component<{children:ReactNode},{failed:boolean}> {
   state={failed:false}
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed?<Alert severity="warning">Modelo V3 indisponível neste dispositivo ou pacote. O Arsenal clássico permanece disponível.</Alert>:this.props.children}
+}
+function AvatarCamera({view}:{view:AvatarView}){
+  const camera=useThree(state=>state.camera)
+  const width=useThree(state=>state.size.width)
+  const height=useThree(state=>state.size.height)
+  const invalidate=useThree(state=>state.invalidate)
+  useEffect(()=>{
+    const frame=avatarFraming(view,width,height)
+    camera.position.set(0,frame.targetY,frame.distance)
+    camera.lookAt(0,frame.targetY,0)
+    camera.updateMatrixWorld()
+    invalidate()
+  },[camera,width,height,view,invalidate])
+  return null
 }
 function FrameAudit({active,onFinish,assemblyKey}:{active:boolean;onFinish:(result:FrameAuditResult|null)=>void;assemblyKey:string}){
   const gl=useThree(state=>state.gl)
@@ -91,6 +106,7 @@ function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowng
 }
 export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonly ArsenalV3Item[]}){
   const [angle,setAngle]=useState(0)
+  const [view,setView]=useState<AvatarView>('full')
   const [pose,setPose]=useState<AvatarPose>('rest')
   const [motion,setMotion]=useState<AvatarMotion|null>(null)
   const [energy,setEnergy]=useState<EnergyQuality>('off')
@@ -111,7 +127,7 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
   const selectPose=(next:AvatarPose)=>{setMotion(null);setPose(next)}
   const startMotion=(next:AvatarMotion)=>{if(!reduced)setMotion(next)}
   const [metrics,setMetrics]=useState<Metrics>()
-  const startAudit=()=>{setAuditLabel(QUALITY_LABELS[quality]+' · aura '+energy);setAuditResult(null);setAuditInterrupted(false);setMotion('idle');setAuditing(true)}
+  const startAudit=()=>{setAuditLabel(QUALITY_LABELS[quality]+' · aura '+energy+' · '+(view==='full'?'corpo inteiro':'rosto'));setAuditResult(null);setAuditInterrupted(false);setMotion('idle');setAuditing(true)}
   return <Box component="section" aria-label="Modelo 3D V3" sx={{border:1,borderColor:'divider',p:1,minWidth:0}}>
     <Typography variant="caption">Protótipo 3D V3 · somente os equipamentos selecionados · rig e materiais PBR experimentais</Typography>
     <ButtonGroup size="small" aria-label="Câmera V3">
@@ -119,6 +135,10 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
       <Button disabled={auditing} onClick={()=>setAngle(0)}>Frente</Button>
       <Button disabled={auditing} onClick={()=>setAngle(v=>v+Math.PI/4)}>Girar direita</Button>
     </ButtonGroup>
+    <Box sx={{display:'flex',flexWrap:'wrap',gap:1}} role="group" aria-label="Enquadramento V3">
+      <Button size="small" variant="outlined" disabled={auditing} aria-pressed={view==='full'} onClick={()=>setView('full')}>Corpo inteiro</Button>
+      <Button size="small" variant="outlined" disabled={auditing} aria-pressed={view==='face'} onClick={()=>{setMotion(null);setPose('rest');setAngle(0);setView('face')}}>Detalhe do rosto</Button>
+    </Box>
     <ButtonGroup size="small" aria-label="Pose V3"><Button disabled={auditing} aria-pressed={pose==='rest'} onClick={()=>selectPose('rest')}>Neutra</Button><Button disabled={auditing} aria-pressed={pose==='guard'} onClick={()=>selectPose('guard')}>Guarda</Button></ButtonGroup>
     <Box sx={{display:'flex',flexWrap:'wrap',gap:1}} role="group" aria-label="Animações V3">
       <Button size="small" variant="outlined" disabled={reduced||auditing} aria-pressed={motion==='idle'} onClick={()=>startMotion('idle')}>Respiração</Button>
@@ -152,18 +172,19 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
     </Box>
     <AvatarError key={style+'-'+quality}>
       <Box sx={{height:{xs:360,md:480},maxWidth:680,mx:'auto',backgroundColor:'#15171d'}}>
-        <Canvas frameloop="demand" dpr={1} camera={{position:[0,1.0,3.5],fov:34,near:.01,far:30}}
-          onCreated={({camera})=>camera.lookAt(0,.93,0)} fallback={<Typography>WebGL indisponível.</Typography>}>
+        <Canvas frameloop="demand" dpr={1} camera={{position:[0,.99,3.8],fov:AVATAR_FOV,near:.01,far:30}}
+          fallback={<Typography>WebGL indisponível.</Typography>}>
+          <AvatarCamera view={view}/>
           <color attach="background" args={['#15171d']}/>
-          <hemisphereLight args={['#e6edf9','#54483b',1.55]}/>
-          <directionalLight position={[3,4,4]} color="#fff0db" intensity={2.6}/>
-          <directionalLight position={[-3,2,2]} color="#c5d7ee" intensity={.65}/>
-          <directionalLight position={[-3,2,-3]} color="#99baff" intensity={1.65}/>
+          <hemisphereLight args={['#e6edf9','#54483b',.95]}/>
+          <directionalLight position={[3,4,4]} color="#fff0e1" intensity={2.1}/>
+          <directionalLight position={[-3,2,3]} color="#d9e5f6" intensity={.85}/>
+          <directionalLight position={[-3,2,-3]} color="#99baff" intensity={1.35}/>
           <Suspense fallback={null}><Model style={style} selected={selected} angle={angle} pose={pose} motion={motion} energy={energy} quality={quality} adaptive={adaptive&&!auditing} auditing={auditing} onAuditFinish={finishAudit} onDowngrade={()=>{setMotion(null);setQuality(nextLowerQuality)}} onMetrics={setMetrics} onFinished={()=>{setPose('guard');setMotion(null)}}/></Suspense>
         </Canvas>
       </Box>
     </AvatarError>
-    <Typography role="status" data-avatar-v3-style={style} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
+    <Typography role="status" data-avatar-v3-style={style} data-view={view} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
       data-exposed-skin-regions={JSON.stringify(metrics?.exposedSkinRegions??{})} data-masked-skin-triangles={metrics?.maskedSkinTriangles??0} data-pbr-surfaces={JSON.stringify(metrics?.surfaceKinds??[])} data-texture-bytes={metrics?.textureBytes??0} data-uv-fallbacks={metrics?.uvFallbacks??0}
       data-visible-triangles={metrics?.visibleTriangles??0} data-equipment={JSON.stringify(metrics?.equipment??{})}
       data-families={JSON.stringify(metrics?.families??{})}>
