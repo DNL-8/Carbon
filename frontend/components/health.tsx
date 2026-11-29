@@ -6,8 +6,7 @@ import { Button } from './ui/button'
 import { NativeSelect } from './ui/native-select'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
 import { useQuery } from '@tanstack/react-query'
-import { BarChart } from '@mui/x-charts/BarChart'
-import { tokens } from '../lib/theme-tokens'
+import { ActivityChart } from './ui/health-charts'
 import { z } from 'zod'
 import type { ProfileInput } from '../shared/training'
 import { api, dashboardResult, read } from '../lib/api'
@@ -92,10 +91,7 @@ export function Health({ owner, overview, profile, onProfile }: {
           {!data.trend.length && <p>Nenhuma atividade importada no período.</p>}
           {!!data.trend.length && <>
             {hasTrendMeasurements ? <div className="health-chart" role="group" aria-label="Gráfico de tendência de atividade">
-              <BarChart height={240} skipAnimation hideLegend
-                xAxis={[{ scaleType: 'band', data: trend.map(day => day.dateKey), valueFormatter: formatDay }]}
-                series={[{ data: trend.map(day => day.value), label: details[metric][0], color: tokens.orange, valueFormatter: value => formatMetric(value, unit) }]}
-              />
+              <ActivityChart points={trend} label={details[metric][0]} unit={unit} />
             </div> : <p>Sem medições para a métrica selecionada.</p>}
             <details><summary>Valores da tendência por dia</summary>
               <ul className="list">{trend.map(day => <li key={day.dateKey}>

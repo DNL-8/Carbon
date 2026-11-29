@@ -52,3 +52,8 @@ Modo visitante e catálogo de treinos migrados integralmente dos imports MUI par
 
 - Abas de saúde, filtros de período/origem/métrica, Health Connect, Strava e importação manual migrados para componentes Radix/HTML compartilhados. Contratos, consentimento OAuth, processamento em lotes, deduplicação e estados mantidos; gráficos MUI e formulário de peso ainda presentes.
 - Runner temporário somente leitura gera manifesto e lockfile reais para Recharts 3, Motion 12 e Sonner 2. Incorporar somente após sucesso e conferência de bytes; remover workflow temporário depois. Testes finais pendentes.
+
+## Gráficos e dependências complementares
+
+- Recharts 3.11.3, Motion 12.43.0 e Sonner 2.0.8 resolvidos pelo [runner Bun](https://github.com/DNL-8/Carbon/actions/runs/46319786777); manifesto e lockfile transferidos sem editar manualmente. Workflow temporário removido.
+- Gráficos de atividade e peso migrados para Recharts, preservando valores ausentes, eixo temporal de pesagens, unidades, histórico textual, contraste e animação desabilitada. MUI X ainda permanece no manifesto até inventário e remoção final. Motion e Sonner ainda precisam ser integrados nos componentes. Build, CSP e testes visuais pendentes.
