@@ -1,0 +1,798 @@
+{
+  "nodes": [
+    {
+      "id": "0000000000000001",
+      "type": "text",
+      "text": "# Murim — Carbon\nFitness RPG & Saúde\n\nPrimeira versão: 10 usuários\n\nSnapshot: 04030c0",
+      "x": 0,
+      "y": 0,
+      "width": 380,
+      "height": 220,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000002",
+      "type": "text",
+      "text": "# Navegação web",
+      "x": -1100,
+      "y": -2550,
+      "width": 360,
+      "height": 110,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000004",
+      "type": "text",
+      "text": "## Início — /\n\n- Herói, XP, moedas e HP\n- Treino em destaque, rascunho, missões e conquistas\n- Avatar V2 compacto",
+      "x": -1680,
+      "y": -3267.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000006",
+      "type": "text",
+      "text": "## Painel — /?tab=painel\n\n- Atividade de 7 dias, chefes, sequência e histórico",
+      "x": -1680,
+      "y": -3062.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000008",
+      "type": "text",
+      "text": "## Treinar — /?tab=treinar\n\n- Catálogo, treinos personalizados, séries, cargas, descanso\n- Rascunhos, envio pendente, recibo de recompensa",
+      "x": -1680,
+      "y": -2857.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000010",
+      "type": "text",
+      "text": "## Arsenal — /?tab=arsenal\n\n- Inventário, compra, resgate, equipar, comparar, conjuntos\n- Personalização, V2 e V3 experimental",
+      "x": -1680,
+      "y": -2652.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000012",
+      "type": "text",
+      "text": "## Saúde — /?tab=progresso\n\n- Passos, atividades, sono, frequência cardíaca, calorias\n- Peso, IMC, carga, recuperação, gráficos e importação",
+      "x": -1680,
+      "y": -2447.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000014",
+      "type": "text",
+      "text": "## Oráculo — /?tab=coach\n\n- Gemini, treino e recuperação\n- Dados de recuperação somente quando autorizados",
+      "x": -1680,
+      "y": -2242.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000016",
+      "type": "text",
+      "text": "## Extrato — /?tab=extrato\n\n- Movimentações de XP e moedas, saldo e paginação",
+      "x": -1680,
+      "y": -2037.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000018",
+      "type": "text",
+      "text": "## Perfil — /?tab=perfil\n\n- Ficha, preferências, aparência e logout",
+      "x": -1680,
+      "y": -1832.5,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000020",
+      "type": "text",
+      "text": "# RPG e economia",
+      "x": -1100,
+      "y": -850,
+      "width": 360,
+      "height": 110,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000022",
+      "type": "text",
+      "text": "## Progressão dual\n\n- Caçador: XP, níveis e ranks\n- Murim: Qi e reinos",
+      "x": -1680,
+      "y": -1157.5,
+      "width": 480,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000024",
+      "type": "text",
+      "text": "## Treino e recompensas\n\n- XP, moedas, chefes, missões e conquistas",
+      "x": -1680,
+      "y": -952.5,
+      "width": 480,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000026",
+      "type": "text",
+      "text": "## Arsenal V2\n\n- 104 itens, quatro slots, conjuntos e bônus\n- Compra ou resgate separados de equipar",
+      "x": -1680,
+      "y": -747.5,
+      "width": 480,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000028",
+      "type": "text",
+      "text": "## Arsenal V3 experimental\n\n- 276 itens: 250 principais e 26 capas\n- Elmo, peitoral, calça, botas, arma\n- Equipamento cruzado e IDs legados preservados\n- ENABLE_ARSENAL_V3=false por padrão",
+      "x": -1680,
+      "y": -542.5,
+      "width": 480,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000030",
+      "type": "text",
+      "text": "# Personagem e renderização",
+      "x": -1100,
+      "y": 850,
+      "width": 360,
+      "height": 110,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000032",
+      "type": "text",
+      "text": "## Avatar V2\n\n- Murim e Caçador; GLB, sete animações, câmera\n- WebGL e fallback SVG disponíveis",
+      "x": -1680,
+      "y": 542.5,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000034",
+      "type": "text",
+      "text": "## Avatar V3 experimental\n\n- Rig de 21 ossos, morphs, PBR, Qi e Mana\n- Oito GLBs: dois estilos e quatro perfis\n- Ultra 350k, Alto 200k, Médio 100k, Econômico 50k triângulos totais\n- Carregamento sob demanda, redução automática, diagnóstico",
+      "x": -1680,
+      "y": 747.5,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000036",
+      "type": "text",
+      "text": "## Pipeline 3D\n\n- Blender, glTF/GLB e Meshoptimizer\n- Three.js 0.186.0, React Three Fiber 9.8.2",
+      "x": -1680,
+      "y": 952.5,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000038",
+      "type": "text",
+      "text": "## Pendências 3D\n\n- GPU física e celular, revisão artística e clipping\n- Empacotamento runtime e ativação autorizada\n- Remoção de seleção manual SVG ainda não confirmada",
+      "x": -1680,
+      "y": 1157.5,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000040",
+      "type": "text",
+      "text": "# Arquitetura web",
+      "x": -1100,
+      "y": 2550,
+      "width": 360,
+      "height": 110,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000042",
+      "type": "text",
+      "text": "## Frontend\n\n- Next.js 16.4.6 App Router, React 19.3.1, TypeScript 5.9.3\n- Material UI 7, Emotion 11, MUI X Charts 8\n- TanStack Query, React Hook Form, Zod, OpenAPI Fetch\n- Node 24 e Bun 1.4.5 na CI",
+      "x": -1680,
+      "y": 2242.5,
+      "width": 480,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000044",
+      "type": "text",
+      "text": "## Fluxo\n\n- Web e Android → proxy Next.js → FastAPI → PostgreSQL",
+      "x": -1680,
+      "y": 2447.5,
+      "width": 480,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000046",
+      "type": "text",
+      "text": "## Backend\n\n- Python 3.13 na CI, FastAPI, Uvicorn, Pydantic\n- SQLAlchemy, psycopg, Alembic, Authlib, HTTPX\n- Cryptography, joserfc e uv",
+      "x": -1680,
+      "y": 2652.5,
+      "width": 480,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000048",
+      "type": "text",
+      "text": "## Estrutura\n\n- frontend/, backend/, android/, src/, scripts/, docs/\n- AGENTS.md e DESIGN.md",
+      "x": -1680,
+      "y": 2857.5,
+      "width": 480,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000050",
+      "type": "text",
+      "text": "# Dados e segurança",
+      "x": 780,
+      "y": -2550,
+      "width": 360,
+      "height": 110,
+      "color": "1"
+    },
+    {
+      "id": "0000000000000052",
+      "type": "text",
+      "text": "## PostgreSQL / Neon\n\n- Perfil, treinos, saúde, progresso, inventário e extrato\n- Alembic, revisões V3 0002 e 0003\n- Backup age, pg_dump e pg_restore",
+      "x": 1320,
+      "y": -2857.5,
+      "width": 480,
+      "height": 190,
+      "color": "1"
+    },
+    {
+      "id": "0000000000000054",
+      "type": "text",
+      "text": "## Autenticação\n\n- Google OAuth2/OIDC e Authlib\n- Sessões próprias, cookie HttpOnly, sem senha ou visitante\n- Cadastro fechado por padrão; modo aberto configurável",
+      "x": 1320,
+      "y": -2652.5,
+      "width": 480,
+      "height": 190,
+      "color": "1"
+    },
+    {
+      "id": "0000000000000056",
+      "type": "text",
+      "text": "## Integridade\n\n- Isolamento por proprietário, transações e idempotência\n- CSRF, autorização no servidor, segredos privados",
+      "x": 1320,
+      "y": -2447.5,
+      "width": 480,
+      "height": 190,
+      "color": "1"
+    },
+    {
+      "id": "0000000000000058",
+      "type": "text",
+      "text": "## Privacidade\n\n- LGPD, minimização e consentimento\n- Oráculo informativo, não diagnóstico",
+      "x": 1320,
+      "y": -2242.5,
+      "width": 480,
+      "height": 190,
+      "color": "1"
+    },
+    {
+      "id": "0000000000000060",
+      "type": "text",
+      "text": "# Integrações e Android",
+      "x": 780,
+      "y": -850,
+      "width": 360,
+      "height": 110,
+      "color": "2"
+    },
+    {
+      "id": "0000000000000062",
+      "type": "text",
+      "text": "## Google e Gemini\n\n- Login verificado e Oráculo de treino e recuperação",
+      "x": 1320,
+      "y": -1157.5,
+      "width": 480,
+      "height": 190,
+      "color": "2"
+    },
+    {
+      "id": "0000000000000064",
+      "type": "text",
+      "text": "## Strava\n\n- OAuth e importação de atividades",
+      "x": 1320,
+      "y": -952.5,
+      "width": 480,
+      "height": 190,
+      "color": "2"
+    },
+    {
+      "id": "0000000000000066",
+      "type": "text",
+      "text": "## Importação de arquivos\n\n- Apple Health, Samsung Health, GPX, CSV",
+      "x": 1320,
+      "y": -747.5,
+      "width": 480,
+      "height": 190,
+      "color": "2"
+    },
+    {
+      "id": "0000000000000068",
+      "type": "text",
+      "text": "## Android\n\n- Kotlin, Compose, Material 3, SDK 35, Java 17, Gradle\n- Health Connect, WorkManager, armazenamento criptografado\n- Mínimo API 26; integração pelo proxy web",
+      "x": 1320,
+      "y": -542.5,
+      "width": 480,
+      "height": 190,
+      "color": "2"
+    },
+    {
+      "id": "0000000000000070",
+      "type": "text",
+      "text": "# CI/CD e infraestrutura",
+      "x": 780,
+      "y": 850,
+      "width": 360,
+      "height": 110,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000072",
+      "type": "text",
+      "text": "## Infraestrutura\n\n- GitHub, Vercel web/API, Neon\n- Deploy automático bloqueado por configuração versionada",
+      "x": 1320,
+      "y": 235,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000074",
+      "type": "text",
+      "text": "## Backend CI\n\n- Ruff, pytest, oráculos, Alembic, Docker, backup e pip-audit",
+      "x": 1320,
+      "y": 440,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000076",
+      "type": "text",
+      "text": "## Frontend CI\n\n- Biome, TypeScript, OpenAPI, Bun Audit, build e Playwright",
+      "x": 1320,
+      "y": 645,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000078",
+      "type": "text",
+      "text": "## Android CI\n\n- JUnit, Gradle, emulador API 35 e APK",
+      "x": 1320,
+      "y": 850,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000080",
+      "type": "text",
+      "text": "## Arsenal V3 CI\n\n- Catálogo, economia, migrações, persistência e navegador",
+      "x": 1320,
+      "y": 1055,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000082",
+      "type": "text",
+      "text": "## Avatar V3 CI\n\n- Blender, Meshoptimizer, prévia e integração GLB",
+      "x": 1320,
+      "y": 1260,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000084",
+      "type": "text",
+      "text": "## Evidência\n\n- 04030c0: cinco workflows aprovados\n- PR 31; não comprova deploy ou hardware físico",
+      "x": 1320,
+      "y": 1465,
+      "width": 480,
+      "height": 190,
+      "color": "4"
+    },
+    {
+      "id": "0000000000000086",
+      "type": "text",
+      "text": "# Roadmap e fontes",
+      "x": 780,
+      "y": 2550,
+      "width": 360,
+      "height": 110,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000088",
+      "type": "text",
+      "text": "## Primeira versão: 10 usuários\n\n- Filtros por alterações, caches e segurança\n- Carga com 10 e 20 usuários simultâneos\n- Deploy seguro, rollback e homologação final",
+      "x": 1320,
+      "y": 2345,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000090",
+      "type": "text",
+      "text": "## Homologação real\n\n- Google, Gemini, Health Connect em aparelho físico\n- V3: revisão artística, GPU física e ativação autorizada",
+      "x": 1320,
+      "y": 2550,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000092",
+      "type": "text",
+      "text": "## Fontes\n\n- frontend/components/murim.tsx e frontend/app/page.tsx\n- Manifests, READMEs, docs/ci.md e AGENTS.md\n- Snapshot 04030c0 de 29/11/2026",
+      "x": 1320,
+      "y": 2755,
+      "width": 480,
+      "height": 190,
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "0000000000000003",
+      "fromNode": "0000000000000001",
+      "fromSide": "left",
+      "toNode": "0000000000000002",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000005",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000004",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000007",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000006",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000009",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000008",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000011",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000010",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000013",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000012",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000015",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000014",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000017",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000016",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000019",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "0000000000000018",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000021",
+      "fromNode": "0000000000000001",
+      "fromSide": "left",
+      "toNode": "0000000000000020",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000023",
+      "fromNode": "0000000000000020",
+      "fromSide": "left",
+      "toNode": "0000000000000022",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000025",
+      "fromNode": "0000000000000020",
+      "fromSide": "left",
+      "toNode": "0000000000000024",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000027",
+      "fromNode": "0000000000000020",
+      "fromSide": "left",
+      "toNode": "0000000000000026",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000029",
+      "fromNode": "0000000000000020",
+      "fromSide": "left",
+      "toNode": "0000000000000028",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000031",
+      "fromNode": "0000000000000001",
+      "fromSide": "left",
+      "toNode": "0000000000000030",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000033",
+      "fromNode": "0000000000000030",
+      "fromSide": "left",
+      "toNode": "0000000000000032",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000035",
+      "fromNode": "0000000000000030",
+      "fromSide": "left",
+      "toNode": "0000000000000034",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000037",
+      "fromNode": "0000000000000030",
+      "fromSide": "left",
+      "toNode": "0000000000000036",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000039",
+      "fromNode": "0000000000000030",
+      "fromSide": "left",
+      "toNode": "0000000000000038",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000041",
+      "fromNode": "0000000000000001",
+      "fromSide": "left",
+      "toNode": "0000000000000040",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000043",
+      "fromNode": "0000000000000040",
+      "fromSide": "left",
+      "toNode": "0000000000000042",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000045",
+      "fromNode": "0000000000000040",
+      "fromSide": "left",
+      "toNode": "0000000000000044",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000047",
+      "fromNode": "0000000000000040",
+      "fromSide": "left",
+      "toNode": "0000000000000046",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000049",
+      "fromNode": "0000000000000040",
+      "fromSide": "left",
+      "toNode": "0000000000000048",
+      "toSide": "right"
+    },
+    {
+      "id": "0000000000000051",
+      "fromNode": "0000000000000001",
+      "fromSide": "right",
+      "toNode": "0000000000000050",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000053",
+      "fromNode": "0000000000000050",
+      "fromSide": "right",
+      "toNode": "0000000000000052",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000055",
+      "fromNode": "0000000000000050",
+      "fromSide": "right",
+      "toNode": "0000000000000054",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000057",
+      "fromNode": "0000000000000050",
+      "fromSide": "right",
+      "toNode": "0000000000000056",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000059",
+      "fromNode": "0000000000000050",
+      "fromSide": "right",
+      "toNode": "0000000000000058",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000061",
+      "fromNode": "0000000000000001",
+      "fromSide": "right",
+      "toNode": "0000000000000060",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000063",
+      "fromNode": "0000000000000060",
+      "fromSide": "right",
+      "toNode": "0000000000000062",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000065",
+      "fromNode": "0000000000000060",
+      "fromSide": "right",
+      "toNode": "0000000000000064",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000067",
+      "fromNode": "0000000000000060",
+      "fromSide": "right",
+      "toNode": "0000000000000066",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000069",
+      "fromNode": "0000000000000060",
+      "fromSide": "right",
+      "toNode": "0000000000000068",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000071",
+      "fromNode": "0000000000000001",
+      "fromSide": "right",
+      "toNode": "0000000000000070",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000073",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000072",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000075",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000074",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000077",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000076",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000079",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000078",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000081",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000080",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000083",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000082",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000085",
+      "fromNode": "0000000000000070",
+      "fromSide": "right",
+      "toNode": "0000000000000084",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000087",
+      "fromNode": "0000000000000001",
+      "fromSide": "right",
+      "toNode": "0000000000000086",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000089",
+      "fromNode": "0000000000000086",
+      "fromSide": "right",
+      "toNode": "0000000000000088",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000091",
+      "fromNode": "0000000000000086",
+      "fromSide": "right",
+      "toNode": "0000000000000090",
+      "toSide": "left"
+    },
+    {
+      "id": "0000000000000093",
+      "fromNode": "0000000000000086",
+      "fromSide": "right",
+      "toNode": "0000000000000092",
+      "toSide": "left"
+    }
+  ]
+}
