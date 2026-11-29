@@ -7,6 +7,29 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { sessionChangeKey } from '../lib/auth'
 import { tokens } from '../lib/theme-tokens'
 
+// Semantic CSS tokens for the incremental UI migration. Keep the existing
+// legacy variables (notably --muted and --border) unchanged while MUI remains.
+const semanticTokens = {
+  '--ui-background': tokens.base,
+  '--ui-foreground': tokens.text,
+  '--ui-card': tokens.surface,
+  '--ui-card-foreground': tokens.text,
+  '--ui-popover': tokens.surface,
+  '--ui-popover-foreground': tokens.text,
+  '--ui-primary': tokens.orange,
+  '--ui-primary-foreground': tokens.base,
+  '--ui-secondary': tokens.inset,
+  '--ui-secondary-foreground': tokens.text,
+  '--ui-muted': tokens.inset,
+  '--ui-muted-foreground': tokens.muted,
+  '--ui-accent': tokens.surface,
+  '--ui-accent-foreground': tokens.text,
+  '--ui-border': tokens.border,
+  '--ui-ring': tokens.focus,
+  '--ui-success': tokens.green,
+  '--ui-radius': '6px',
+} as const
+
 const theme = createTheme({
   palette: {
     mode: 'dark', primary: { main: tokens.orange, contrastText: tokens.base },
@@ -38,7 +61,7 @@ export function Providers({ children, nonce }: { children: ReactNode; nonce?: st
     window.addEventListener('storage', syncSession)
     return () => window.removeEventListener('storage', syncSession)
   }, [queryClient])
-  return <AppRouterCacheProvider options={{enableCssLayer: true, nonce}}><ThemeProvider theme={theme}><CssBaseline /><GlobalStyles styles={{ ':root': Object.fromEntries(Object.entries(tokens).map(([key, value]) => ['--' + key, value])) }} />
+  return <AppRouterCacheProvider options={{enableCssLayer: true, nonce}}><ThemeProvider theme={theme}><CssBaseline /><GlobalStyles styles={{ ':root': { ...Object.fromEntries(Object.entries(tokens).map(([key, value]) => ['--' + key, value])), ...semanticTokens } }} />
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   </ThemeProvider></AppRouterCacheProvider>
 }
