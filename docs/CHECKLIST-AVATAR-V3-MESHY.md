@@ -102,3 +102,25 @@ Cabeçalhos GLB 2.0, índices, atributos POSITION/NORMAL/TEXCOORD_0 e coordenada
 - [ ] Validar Blender, transferir pesos para os 21 ossos, preservar expressões e animações, validar encaixes e LODs; executar CI real dos novos candidatos.
 
 Blender/bpy e ferramenta de simplificação de malha não estão presentes no ambiente desta auditoria. Nenhum novo rig, LOD ou GLB runtime foi produzido. A flag, o fallback V2 e o catálogo permanecem intactos. Esta atualização é documental; não representa CI dos novos modelos.
+
+## Segunda geração Hunyuan V3.1 — candidatos base (v1.zip), 29/11/2026
+
+Recebidos e inspecionados os dois GLBs do novo ZIP. Manter os anteriores como referências de vestimenta; preferir os novos como candidatos à adaptação anatômica, sem substituir runtime.
+
+| Métrica | Murim | Caçador |
+| --- | ---: | ---: |
+| Triângulos | 498.860 | 500.000 |
+| Vértices | 299.753 | 293.521 |
+| Bytes | 43.989.388 | 39.379.748 |
+| Componentes após soldagem exata | 1 | 1 |
+| Arestas abertas / não manifold | 0 / 0 | 0 / 0 |
+| Faces degeneradas (área <= 1e-12) | 0 | 0 |
+| Altura em unidades glTF | 1,08716 | 1,13799 |
+| Skins / animações / morph targets | 0 / 0 / 0 | 0 / 0 / 0 |
+| Mapas PBR incorporados | 3 PNG 4K | 3 PNG 4K |
+
+SHA256 Murim: `99bccc1f60ed5df7dba7a1354f3a0cd9895448517c452a01a46165f33efa03ad`.
+
+SHA256 Caçador: `2af824707237ff89e47aedc8b8789603787914b9e12ede8e3fa25123352daa3e`.
+
+Índices e posições finitas validados. Projeções diagnósticas texturizadas frente/costas/perfil inspecionadas, não equivalentes a render PBR completo: ambos sem armadura, capa ou pedestal aparentes; Caçador com camisa azul e calça escura, braços baixos, pele marrom; Murim com roupa marcial escura, braços mais afastados e cabelo comprido projetado para trás. Não são T-pose nem malhas modulares: corpo, roupas e cabelo permanecem unidos. Necessário ajustar pose de repouso ao rig A existente, separar ou reconstruir cabelo/roupas conforme encaixes e avaliar tom de pele do Caçador sob iluminação neutra. Nenhuma garantia de ausência de autointerseções. Ambos excedem orçamento Ultra total e limite de 20 MB do runtime. Não gerar novamente sem necessidade. Nenhuma integração, alteração de catálogo, rigging, decimação ou CI de novos modelos executada nesta revisão; verificar licença antes de publicação.
