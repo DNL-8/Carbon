@@ -1,7 +1,7 @@
 name: Arsenal V3 · catálogo experimental
 on:
   push:
-    branches: ['feature/avatar-v3-high-poly']
+    branches: ['main', 'feature/**']
     paths:
       - 'frontend/experiments/avatar-v3/arsenal-v3-*.json'
       - 'frontend/experiments/avatar-v3/validate_arsenal.py'
