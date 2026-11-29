@@ -1,22 +1,40 @@
 <div align="center">
 
-<img src="frontend/public/assets/mascote-murim.svg" width="160" alt="Mascote do Murim: robô guerreiro de armadura grafite com espada de treino e esfera de Qi">
+<img src="frontend/public/assets/mascote-murim.svg" width="116" alt="Mascote guerreiro Murim com esfera de Qi">
 
 # Murim — Fitness RPG & Saúde
 
-**Treine no mundo real, evolua seu personagem no jogo.**
+**Treine no mundo real. Evolua seu personagem no jogo.**
 
-[![backend CI](https://github.com/DNL-8/Carbon/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/backend-ci.yml) [![frontend CI](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml) [![android CI](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml) [![arsenal CI](https://github.com/DNL-8/Carbon/actions/workflows/arsenal-v3-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/arsenal-v3-ci.yml) [![avatar CI](https://github.com/DNL-8/Carbon/actions/workflows/avatar-v3-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/avatar-v3-ci.yml)
+Treinos, saúde e progressão RPG em um aplicativo web e Android.
 
-[Acessar aplicativo](https://carbon-web-nine.vercel.app) · [Funcionalidades](#funcionalidades) · [Arquitetura](#arquitetura) · [Como rodar](#como-rodar-localmente) · [Testes](#testes-e-qualidade) · [Status](#status-do-projeto) · [Documentação](#documentação) · [Mapa mental](docs/mapa-mental/README.md)
+![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?logo=nextdotjs) ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white) ![Kotlin](https://img.shields.io/badge/Android-Kotlin-7F52FF?logo=kotlin&logoColor=white) ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel)
+
+[![Backend CI](https://github.com/DNL-8/Carbon/actions/workflows/backend-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/backend-ci.yml) [![Frontend CI](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml) [![Android CI](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml) [![Arsenal V3 CI](https://github.com/DNL-8/Carbon/actions/workflows/arsenal-v3-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/arsenal-v3-ci.yml) [![Avatar V3 CI](https://github.com/DNL-8/Carbon/actions/workflows/avatar-v3-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/avatar-v3-ci.yml) [![Security CI](https://github.com/DNL-8/Carbon/actions/workflows/security-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/security-ci.yml) [![Load CI](https://github.com/DNL-8/Carbon/actions/workflows/load-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/load-ci.yml) [![Release CI](https://github.com/DNL-8/Carbon/actions/workflows/release-ci.yml/badge.svg?branch=feature%2Farsenal-v3-layout)](https://github.com/DNL-8/Carbon/actions/workflows/release-ci.yml)
+
+[**Acessar aplicativo**](https://carbon-web-nine.vercel.app) · [Funcionalidades](#funcionalidades) · [Arquitetura](#arquitetura) · [Quickstart](#como-rodar-localmente) · [Testes](#testes-e-qualidade) · [Roadmap](#status-do-projeto) · [Documentação](#documentação)
 
 </div>
 
 ---
 
-Aplicação web e Android de treinos, saúde e progressão de personagem, inspirada no universo Murim. As atividades físicas alimentam duas trilhas de evolução, a de **Caçador (XP)** e a de **cultivo (Qi)**, com batalhas, missões e acompanhamento de recuperação.
+## Prévia visual
 
-O projeto é de uso privado, destinado inicialmente a dez usuários, com foco em simplicidade, desempenho, segurança, baixo custo e manutenção. O cadastro é fechado por padrão; GOOGLE_OPEN_SIGNUP=true permite cadastro automático com Google verificado, sem lista manual. Não há login por senha nem modo visitante.
+<div align="center">
+  <img src="frontend/public/assets/mascote-murim.svg" width="120" alt="Arte do mascote Murim">
+  <p><strong>Murim e Caçador · evolução, treinos e equipamentos</strong></p>
+</div>
+
+| Web | Android |
+| --- | --- |
+| [Abrir app web](https://carbon-web-nine.vercel.app) | [Guia do app Android](android/README.md) |
+| [Capturas reais de homologação Playwright](https://github.com/DNL-8/Carbon/actions/runs/46243737874) | [Capturas e APK de teste do emulador](https://github.com/DNL-8/Carbon/actions/runs/46243737778) |
+
+As capturas são geradas com contas e dados sintéticos. Os arquivos ficam nos artefatos das execuções, com retenção limitada (sete dias); não são imagens permanentes versionadas no repositório. O mascote é uma arte do projeto, não uma captura de tela. Consulte também [Avatar 3D](docs/avatar-3d.md) e o [mapa mental](docs/mapa-mental/README.md).
+
+## Sobre o projeto
+
+Carbon é a base do Murim, voltado inicialmente a dez usuários, com foco em simplicidade, desempenho, segurança, baixo custo e manutenção. A atividade física alimenta duas trilhas de evolução: **Caçador (XP)** e **cultivo (Qi)**. O cadastro Google é fechado por padrão, com abertura opcional para identidades verificadas; não há senha nem modo visitante.
 
 ## Funcionalidades
 
@@ -79,59 +97,35 @@ flowchart TD
 
 A web e o Android falam com a API pelo proxy do Next.js. O FastAPI concentra autenticação, autorização, regras de negócio e persistência. O diagrama descreve a arquitetura do código, não um ambiente de produção homologado.
 
-### Stack
+
+## Stack técnica
 
 | Camada | Tecnologias |
 | --- | --- |
-| Web | Next.js (App Router), React, TypeScript |
-| Interface | Material UI, Emotion, MUI X Charts Community |
-| Avatar 3D | Three.js 0.186.0, React Three Fiber 9.8.2, GLB/glTF 2.0, Blender no laboratório; WebGL procedural e SVG como alternativas |
-| Estado e formulários | TanStack Query, React Hook Form, Zod |
-| API | Python, FastAPI, Pydantic, Uvicorn |
-| Autenticação | Google OAuth2/OIDC com Authlib e sessões próprias |
+| Frontend | Next.js App Router, React, TypeScript, Material UI, Emotion, MUI X Charts |
+| Estado, formulários e API | TanStack Query, React Hook Form, Zod, OpenAPI Fetch |
+| Renderização 3D | Three.js 0.186.0, React Three Fiber 9.8.2, GLB/glTF, Blender |
+| Backend | Python 3.13 na CI, FastAPI, Pydantic, Uvicorn, Authlib, OAuth2/OIDC |
 | Banco de dados | PostgreSQL / Neon, SQLAlchemy, psycopg, Alembic |
 | Android | Kotlin, Jetpack Compose, Material 3, Health Connect, WorkManager |
-| Qualidade | Biome, Ruff, pytest, Playwright, axe-core, JUnit, GitHub Actions |
-| Dependências | Bun e uv, com lockfiles versionados |
+| Infraestrutura | Vercel (web e API), Neon, GitHub Actions |
+| Qualidade e segurança | Biome, Ruff, pytest, Playwright, axe-core, JUnit, CodeQL, pip-audit, Bun Audit, k6 |
+| Gerenciamento | Bun e uv com lockfiles; Gradle wrapper |
 
-### Estrutura do repositório
+## Estrutura de pastas
 
 ```text
 Carbon/
-├── frontend/           # Next.js, componentes, gráficos e testes Playwright
-├── backend/            # FastAPI, regras de negócio, Alembic e testes
-├── android/            # App Kotlin, Health Connect e Gradle wrapper
-├── src/                # Tipos e regras RPG de referência em TypeScript
-├── scripts/            # Verificações de paridade e backup
-├── docs/               # Documentação técnica e homologação
-├── .github/workflows/  # CI e backup do PostgreSQL
-├── AGENTS.md           # Instruções para agentes de desenvolvimento
-└── DESIGN.md           # Identidade visual e acessibilidade
+├── frontend/           # Next.js, interface web e testes
+├── backend/            # FastAPI, regras de negócio e migrações
+├── android/            # Kotlin e Health Connect
+├── src/                # Regras e tipos RPG compartilhados
+├── scripts/            # Paridade, carga, backup e gates
+├── docs/               # Guias, homologação e mapa mental
+├── .github/workflows/  # Integração contínua
+├── AGENTS.md           # Instruções de desenvolvimento
+└── DESIGN.md           # Identidade visual
 ```
-
-## Avatar V2
-
-- No Arsenal, abra a engrenagem e escolha **Abrir laboratório GLB**. A prévia não compra, equipa nem altera bônus por si só.
-- Em Início/Painel e durante o treino, use **Exibir Avatar V2** para a visualização compacta sob demanda.
-- Escolha Murim, Caçador ou Automático, personalize a aparência e permita equipamentos dos dois mundos. A aparência é cosmética; propriedade e bônus continuam validados pelo FastAPI.
-- Modelos atuais: Murim 733.532 bytes; Caçador 741.412 bytes; total 1.474.944 bytes (aprox. 1,47 MB). O orçamento de laboratório é de até 1,5 MB e 18.000 triângulos por GLB.
-- Sete clips: repouso, ataque, vitória, descanso, defesa, esquiva e canalização de Qi/Mana. Consulte [guia técnico](docs/avatar-3d.md) e [homologação do Avatar V2](docs/HOMOLOGACAO-AVATAR-V2.md).
-
-## Avatar/Arsenal V3 — integrado à main
-
-Em 28/11/2026, a main recebeu o commit `0bbab99` por fast-forward. V2 permanece disponível; V3 é experimental e `ENABLE_ARSENAL_V3=false` por padrão. A integração não constitui deploy nem ativação em produção.
-
-V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 capas cosméticas, com 104 IDs legados preservados, equipamento cruzado Murim/Caçador, rig de 21 ossos, morphs, animações procedurais e PBR. LOD real com limites totais Ultra 350 mil, Alto 200 mil (padrão), Médio 100 mil e Econômico 50 mil triângulos, incluindo acessórios e efeitos. Seleção manual e redução automática conservadora; carregamento sob demanda.
-
-Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
-
-[Plano e evidências V3](frontend/experiments/avatar-v3/ARSENAL-V3.md).
-
-## Hospedagem
-
-A arquitetura utiliza Vercel (Next.js e FastAPI) e PostgreSQL Neon. [Aplicativo web](https://carbon-web-nine.vercel.app).
-
-**Publicações pausadas por solicitação do proprietário:** os arquivos `vercel.json` na raiz, em `frontend/` e em `backend/` desabilitam deploys automáticos de `main`, `feature/avatar-v2-glb` `feature/avatar-v2-final-publish` e `feature/avatar-v3-high-poly`. A configuração está versionada; sua aplicação pela Vercel deve ser confirmada antes de afirmar que o bloqueio está efetivo. Não solicitar deploy manual, remover o bloqueio ou criar release sem autorização. A versão disponível no endereço público pode ser anterior à main.
 
 ## Como rodar localmente
 
@@ -145,7 +139,12 @@ A arquitetura utiliza Vercel (Next.js e FastAPI) e PostgreSQL Neon. [Aplicativo 
 | Login | Cliente OAuth no Google Cloud |
 | Android (opcional) | JDK 17 e Android SDK 35 |
 
-Os comandos usam **Windows PowerShell**. Comece na raiz do repositório; as etapas 2 a 4 continuam no diretório `backend/`.
+Os comandos usam **Windows PowerShell**. Clone o repositório e entre na raiz; as etapas 2 a 4 continuam em `backend/`.
+
+```powershell
+git clone https://github.com/DNL-8/Carbon.git
+cd Carbon
+```
 
 > [!CAUTION]
 > Nunca aponte o ambiente local, os testes ou o bootstrap para o banco de produção.
@@ -193,7 +192,7 @@ Substitua os valores de exemplo pela conexão privada de desenvolvimento e confi
 
 No modo aberto, configure GOOGLE_OPEN_SIGNUP=true; o primeiro login cria a conta.
 
-O login não cria contas. Em um banco de desenvolvimento novo, após confirmar a identidade e o e-mail verificado de cada conta Google, insira o usuário com o mesmo e-mail:
+No modo fechado, o login não cria contas. Em um banco de desenvolvimento novo, após confirmar a identidade e o e-mail verificado de cada conta Google, insira o usuário com o mesmo e-mail:
 
 ```sql
 INSERT INTO auth_user (id, name, email, email_verified)
@@ -206,7 +205,7 @@ Depois, associe o `sub` verificado dessa conta ao ID no `.env`:
 GOOGLE_USERS={"SEU_GOOGLE_SUB":"jogador-dev"}
 ```
 
-Use IDs distintos para as duas contas autorizadas. Nunca vincule automaticamente uma conta apenas pelo e-mail nem versione as identidades reais.
+Use IDs distintos para todas as contas autorizadas. Nunca vincule automaticamente uma conta apenas pelo e-mail nem versione as identidades reais.
 
 ### 4. Iniciar a API
 
@@ -255,13 +254,50 @@ No Linux ou macOS, use `./gradlew`. Instalação e permissões estão no [guia A
 | --- | --- |
 | `backend/` | `uv run ruff check .` · `uv run pytest -q` |
 | `frontend/` | `bun run lint` · `bun run typecheck` · `bun run build` · `bun run test` |
-| `android/` | `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` |
+| `android/` | `.\\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` |
 
-- **Integração:** exige um PostgreSQL descartável em loopback, com banco `murim_fastapi_test` já inicializado, informado em `MURIM_TEST_DATABASE_URL`. Sem a variável, o pytest pula esses testes de integração.
-- **Playwright:** além do banco acima em `127.0.0.1`, requer `uv sync --locked` no backend, `bun run build`, o Chromium (`bunx playwright install chromium`) e as portas 38200 e 38212 livres. Os provedores Google, Gemini e Strava são simulados.
-- **Contrato da API:** ao mudar o OpenAPI, execute `bun run generate:api` em `frontend/`.
+Os testes de integração exigem PostgreSQL descartável em loopback, banco `murim_fastapi_test` inicializado e `MURIM_TEST_DATABASE_URL`. Sem essa variável, o pytest pula testes de integração. Playwright requer `uv sync --locked` no backend, `bun run build`, `bunx playwright install chromium` e portas 38200 e 38212 livres. Google, Gemini e Strava são simulados. Ao mudar OpenAPI, execute `bun run generate:api` no frontend.
 
-A CI principal tem dois jobs, **Aplicação** (FastAPI + Next.js) e **Android**, que cobrem paridade das regras RPG, lint, testes, auditoria de dependências, migrations, backup e restauração em banco descartável, builds, testes web em desktop e mobile e testes de interface no emulador. Veja [CI](docs/ci.md). O laboratório Avatar V2 possui CI separada com variantes rígida, deformável e Blender, além de integração autenticada; não executa deploy.
+| Workflow | Cobertura |
+| --- | --- |
+| Backend CI | Regras de negócio, PostgreSQL, Alembic, backup e restauração sintética |
+| Frontend CI | OpenAPI, tipagem, lint, build e Playwright |
+| Android CI | Testes unitários, emulador e APK debug |
+| Arsenal V3 | Catálogo, economia, persistência e navegador |
+| Avatar V3 | Blender, rig, GLB, prévia e integração |
+| Security CI | CodeQL e auditoria de dependências |
+| Load CI | k6 autenticado, 10 e 20 usuários |
+| Release CI | Gate de publicação e smoke tests manuais |
+
+### Desempenho — ambiente descartável
+
+| Indicador | 10 usuários | 20 usuários |
+| --- | ---: | ---: |
+| Requisições | 2.016 | 4.032 |
+| Latência p95 | 29,57 ms | 40,77 ms |
+| Latência p99 | 70,40 ms | 106,07 ms |
+| Erros HTTP | 0% | 0% |
+| Checks aprovados | 100% | 100% |
+
+[Resultados k6 — 561ebff](https://github.com/DNL-8/Carbon/actions/runs/46242103454). Uma única cobrança por proprietário e conta observadora intacta. Esses resultados medem FastAPI com PostgreSQL local, não produção ou renderização 3D. Consulte [CI](docs/ci.md) e [publicação segura](docs/publicacao-segura.md).
+
+## Avatar V2
+
+- No Arsenal, abra a engrenagem e escolha **Abrir laboratório GLB**. A prévia não compra, equipa nem altera bônus por si só.
+- Em Início/Painel e durante o treino, use **Exibir Avatar V2** para a visualização compacta sob demanda.
+- Escolha Murim, Caçador ou Automático, personalize a aparência e permita equipamentos dos dois mundos. A aparência é cosmética; propriedade e bônus continuam validados pelo FastAPI.
+- Modelos atuais: Murim 733.532 bytes; Caçador 741.412 bytes; total 1.474.944 bytes (aprox. 1,47 MB). O orçamento de laboratório é de até 1,5 MB e 18.000 triângulos por GLB.
+- Sete clips: repouso, ataque, vitória, descanso, defesa, esquiva e canalização de Qi/Mana. Consulte [guia técnico](docs/avatar-3d.md) e [homologação do Avatar V2](docs/HOMOLOGACAO-AVATAR-V2.md).
+
+## Avatar/Arsenal V3 — integrado à main
+
+Em 28/11/2026, a main recebeu o commit `0bbab99` por fast-forward. V2 permanece disponível; V3 é experimental e `ENABLE_ARSENAL_V3=false` por padrão. A integração não constitui deploy nem ativação em produção.
+
+V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 capas cosméticas, com 104 IDs legados preservados, equipamento cruzado Murim/Caçador, rig de 21 ossos, morphs, animações procedurais e PBR. LOD real com limites totais Ultra 350 mil, Alto 200 mil (padrão), Médio 100 mil e Econômico 50 mil triângulos, incluindo acessórios e efeitos. Seleção manual e redução automática conservadora; carregamento sob demanda.
+
+Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A homologação física continua separada dos testes automatizados. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
+
+[Plano e evidências V3](frontend/experiments/avatar-v3/ARSENAL-V3.md).
 
 ## Health Connect
 
@@ -283,20 +319,30 @@ A sincronização manual consulta os últimos 30 dias. Com conexão e permissão
 - Nunca versione segredos, tokens, IDs de contas autorizadas ou dados pessoais de saúde.
 - O backup criptografado do PostgreSQL tem workflow próprio; sua configuração e a restauração real precisam ser verificadas.
 
+## Hospedagem e publicação
+
+- Web: [carbon-web-nine.vercel.app](https://carbon-web-nine.vercel.app).
+- API: [carbon-api-indol.vercel.app](https://carbon-api-indol.vercel.app).
+- Banco: Neon PostgreSQL.
+- Produção verificada anteriormente no Vercel como READY no commit `628c97b`; isso não comprova homologação funcional.
+- Os três arquivos `vercel.json` mantêm o deploy automático da main desabilitado. A publicação é manual, autorizada e condicionada à CI do SHA exato, backup real restaurável, compatibilidade e smoke tests; [guia de rollback](docs/publicacao-segura.md).
+
 ## Status do projeto
 
-O resultado atual da integração contínua está no selo no topo e em [Actions](https://github.com/DNL-8/Carbon/actions). Em 28/11/2026, a revisão do Avatar V2 `c36846f` foi aprovada em quatro jobs na [CI 46173361553](https://github.com/DNL-8/Carbon/actions/runs/46173361553) e integrada em `e55aec8` após a [transferência 46174356809](https://github.com/DNL-8/Carbon/actions/runs/46174356809). A [CI da integração na main](https://github.com/DNL-8/Carbon/actions/runs/46174423506) deve ser consultada pelo SHA exato. CI aprovada não equivale a homologação com serviços reais.
+A CI dos sete workflows de homologação passou no commit [561ebff](https://github.com/DNL-8/Carbon/commit/561ebff80584349303017a69c8ffaa058d69c9d3) (20 jobs). O gate de publicação foi implementado no commit [82406ec](https://github.com/DNL-8/Carbon/commit/82406ec0ba07baf2e52f7c45254b5c91e1f4b7a5). Consulte os checks atuais no [PR #31](https://github.com/DNL-8/Carbon/pull/31/checks); os badges mostram a branch de desenvolvimento, não a produção.
 
-Ainda falta confirmar:
+- [x] Arquitetura Next.js + FastAPI + PostgreSQL + Kotlin
+- [x] Catálogo V3 experimental integrado, preservando o V2
+- [x] CI separada, filtros, caches e Security CI
+- [x] Carga sintética com 10 e 20 usuários
+- [x] Gate de publicação e plano de rollback implementados
+- [ ] Finalizar acabamento visual e desempenho físico do Avatar/Arsenal V3
+- [ ] Homologar Google, Gemini e Strava reais
+- [ ] Homologar Health Connect em Android físico
+- [ ] Verificar backup e restauração reais, schema e migrações autorizadas
+- [ ] Homologar a produção e publicar versão estável
 
-- [ ] Login Google, Gemini e Strava com provedores reais
-- [ ] Health Connect em aparelho físico
-- [ ] Restauração de um backup real em ambiente isolado
-- [ ] Compatibilidade do banco de destino (há um [schema legado](docs/neon-postgresql.md) documentado)
-- [ ] Correspondência entre o deployment de produção e esta versão
-- [ ] Validação visual manual do Arsenal, dos encaixes 3D e do fallback SVG em desktop e mobile
-
-Antes de usar dados reais, siga o [roteiro de homologação](docs/homologacao.md).
+V3 permanece desativado por padrão. Antes de usar dados reais, consulte o [roteiro de homologação](docs/homologacao.md).
 
 ## Documentação
 
@@ -304,6 +350,8 @@ Antes de usar dados reais, siga o [roteiro de homologação](docs/homologacao.md
 | --- | --- |
 | Aplicações | [Frontend](frontend/README.md) · [Backend](backend/README.md) · [Android](android/README.md) |
 | Configuração e dados | [Autenticação Google](docs/python-auth-cutover.md) · [PostgreSQL / Neon](docs/neon-postgresql.md) · [Migração legada](docs/migracao-legado.md) |
+| Publicação | [Gate, smoke tests e rollback](docs/publicacao-segura.md) |
+| Mapa mental | [Mermaid no GitHub](docs/mapa-mental/README.md) · [Markmap](docs/mapa-mental/Murim-Mapa-Mental.md) · [Obsidian Canvas](docs/mapa-mental/Murim-Mapa-Mental.canvas) |
 | Qualidade | [CI](docs/ci.md) · [Homologação](docs/homologacao.md) · [Auditoria](docs/auditoria.md) |
 | Avatar/Arsenal V3 | [Guia do laboratório](frontend/experiments/avatar-v3/README.md) · [Plano e homologação](frontend/experiments/avatar-v3/ARSENAL-V3.md) |
 | Produto e design | [Arsenal V2](docs/plano-arsenal.md) · [Avatar 3D](docs/avatar-3d.md) · [Checklist Avatar V2](docs/CHECKLIST-AVATAR-V2.md) · [Homologação Avatar V2](docs/HOMOLOGACAO-AVATAR-V2.md) · [Roteiro visual](docs/roteiro-visual-murim.md) · [Design system](DESIGN.md) |
