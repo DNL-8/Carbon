@@ -1,0 +1,85 @@
+name: Security CI
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  changes:
+    uses: ./.github/workflows/ci-changes.yml
+    with:
+      scope: security
+  dependencies:
+    name: Auditoria de dependências Python e Web
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-py313-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/uv.lock') }}
+      - run: python -m pip install uv
+      - name: Auditar dependências Python de produção
+        run: |
+          uv export --locked --no-dev --no-hashes --no-emit-project --format requirements-txt --output-file /tmp/murim-python-requirements.txt
+          uvx --from pip-audit==2.9.0 pip-audit --no-deps --disable-pip -r /tmp/murim-python-requirements.txt
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-1.4.5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
+      - name: Auditar dependências web de produção
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bun audit --production --audit-level high
+  codeql:
+    name: CodeQL · ${{ matrix.language }}
+    needs: changes
+    if: needs.changes.outputs.run == 'true' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

@@ -14,6 +14,10 @@ Frontend CI centraliza lint e typecheck em pushes e PRs. Os workflows V3 preserv
 
 O Android usa origem fictícia no APK e fixtures sintéticas. A rotina de backup PostgreSQL criptografado continua independente. Não altere a proteção da main. Testes nunca usam produção.
 
+## Segurança
+
+`security-ci.yml` concentra pip-audit e Bun Audit com os critérios existentes e acrescenta CodeQL para Python e JavaScript/TypeScript. CodeQL executa em PRs para main, pushes na main, execução manual e rotina semanal; auditorias de dependências também executam em pushes relevantes de feature. A permissão de escrita de alertas limita-se ao job CodeQL. Os gates antigos de auditoria permanecem durante a primeira homologação para evitar regressão; remover duplicação somente após confirmar a aprovação do novo workflow. A configuração do Dependabot cobre Bun, uv, Gradle, Docker e GitHub Actions; não implica atualização automática nem comprova cobertura de alertas Android. Trate achados de segurança antes da publicação; execução bem-sucedida do CodeQL não comprova ausência de vulnerabilidades. Não alterar configurações do repositório, segredos ou produção.
+
 ## Caches de dependências
 
 - Python: cache de downloads e builds do uv (`~/.cache/uv`), indexado por sistema, arquitetura, Python 3.13 e hash de `backend/uv.lock`.

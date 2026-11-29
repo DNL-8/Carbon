@@ -55,7 +55,7 @@ jobs:
               docs/*|README.md|AGENTS.md|DESIGN.md|frontend/README.md|backend/README.md|android/README.md)
                 continue ;;
               android/*)
-                [[ "$SCOPE" == android ]] && run=true ;;
+                [[ "$SCOPE" == android || "$SCOPE" == security ]] && run=true ;;
               *)
                 # Dependências cruzadas e caminhos novos são tratados conservadoramente.
                 run=true ;;
