@@ -55,7 +55,7 @@ android {
 
 dependencies {
     constraints {
-        implementation("com.google.guava:guava:33.7.2-android") {
+        implementation("com.google.guava:guava:33.8.0-android") {
             because("Health Connect brings an older Guava with published security advisories")
         }
     }
