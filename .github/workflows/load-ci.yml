@@ -50,7 +50,6 @@ jobs:
       ENABLE_WRITES: 'true'
       ENABLE_ARSENAL_V3: 'true'
       LOAD_USERS: ${{ matrix.users }}
-      LOAD_FIXTURE: ${{ runner.temp }}/carbon-load-users.json
       K6_NO_USAGE_REPORT: 'true'
     steps:
       - uses: actions/checkout@v7
@@ -66,6 +65,8 @@ jobs:
       - uses: grafana/setup-k6-action@v1
         with:
           k6-version: '1.0.0'
+      - name: Definir caminho temporário da fixture
+        run: echo "LOAD_FIXTURE=$RUNNER_TEMP/carbon-load-users.json" >> "$GITHUB_ENV"
       - name: Preparar banco e sessões sintéticas
         working-directory: backend
         run: |
@@ -85,7 +86,8 @@ jobs:
           uv run python -m scripts.load_fixture verify
       - name: Limpar sessões de teste
         if: always()
-        run: rm -f "$LOAD_FIXTURE"
+        run: |
+          if [[ -n "${LOAD_FIXTURE:-}" ]]; then rm -f "$LOAD_FIXTURE"; fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:
