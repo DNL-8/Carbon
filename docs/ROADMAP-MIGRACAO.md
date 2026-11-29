@@ -81,3 +81,7 @@ Restaurados os IDs públicos das abas Saúde e relações aria-controls/aria-lab
 ## Peso, missões, conquistas e Oráculo
 
 Removidos imports diretos MUI de weight.tsx, missions.tsx e oracle.tsx. Campos RHF/Zod com labels, aria-invalid e mensagens associadas; diálogos Radix preservam bloqueio em mutação, foco de retorno e confirmação de penalidade. Checkbox nativo mantém consentimento explícito, inicialmente desmarcado e resetado após envio/erro. Mantidos API, cache, idempotência dos votos, recompensas e fallback. Revisão estática; build/Playwright do novo SHA pendentes. CI intermediária do modo foco ainda em execução na consulta; CI completa no final. As cinco skills externas solicitadas não constam na lista instalada; React Best Practices consultada.
+
+## Visualizadores Avatar V2 e V3
+
+Controles dos dois visualizadores migrados para Button/Alert/NativeSelect e HTML sem imports MUI. Mantidos carregamento dinâmico, Canvas, GLBs, rig, animações, diagnóstico local, limites LOD, fallback, atributos data-* e flag experimental. Testes de seleção de qualidade V3 adaptados para select nativo (mesmos valores e asserts de orçamento/carregamento). Revisão estática; validação CI pendente. SHA 4f1c3f7 teve cinco workflows aprovados e três cancelados; não equivale a homologação. Arsenal clássico e V3 ainda precisam migrar os painéis de catálogo. React Best Practices consultada; cinco skills solicitadas ausentes na lista instalada.

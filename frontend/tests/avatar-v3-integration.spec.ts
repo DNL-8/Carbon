@@ -170,8 +170,7 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await expect(metric).toHaveAttribute('data-view','full')
   await page.getByRole('button',{name:'Ajuste automático'}).click()
   for(const [label,quality,budget] of [['Econômico','economy',50000],['Médio','medium',100000],['Ultra','ultra',350000]] as const){
-    await page.getByRole('combobox',{name:'Qualidade gráfica'}).click()
-    await page.getByRole('option',{name:label,exact:true}).click()
+    await page.getByRole('combobox',{name:'Qualidade gráfica'}).selectOption({label})
     await expect(metric).toHaveAttribute('data-loaded-quality',quality,{timeout:45000})
     const total=Number(await metric.getAttribute('data-triangles'))
     expect(total).toBeGreaterThan(0)

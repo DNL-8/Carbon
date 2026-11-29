@@ -1,7 +1,9 @@
 'use client'
 
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Alert, Box, Button, ButtonGroup, MenuItem, TextField, Typography } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { NativeSelect } from './ui/native-select'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
@@ -136,53 +138,55 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
   const startMotion=(next:AvatarMotion)=>{if(!reduced)setMotion(next)}
   const [metrics,setMetrics]=useState<Metrics>()
   const startAudit=()=>{setAuditLabel(QUALITY_LABELS[quality]+' · aura '+energy+' · '+(view==='full'?'corpo inteiro':'rosto'));setAuditResult(null);setAuditInterrupted(false);setMotion('idle');setAuditing(true)}
-  return <Box component="section" aria-label="Modelo 3D V3" sx={{border:1,borderColor:'divider',p:1,minWidth:0}}>
-    <Typography variant="caption">Protótipo 3D V3 · somente os equipamentos selecionados · rig e materiais PBR experimentais</Typography>
-    <ButtonGroup size="small" aria-label="Câmera V3">
-      <Button disabled={auditing} onClick={()=>setAngle(v=>v-Math.PI/4)}>Girar esquerda</Button>
-      <Button disabled={auditing} onClick={()=>setAngle(0)}>Frente</Button>
-      <Button disabled={auditing} onClick={()=>setAngle(v=>v+Math.PI/4)}>Girar direita</Button>
-    </ButtonGroup>
-    <Box sx={{display:'flex',flexWrap:'wrap',gap:1}} role="group" aria-label="Enquadramento V3">
-      <Button size="small" variant="outlined" disabled={auditing} aria-pressed={view==='full'} onClick={()=>setView('full')}>Corpo inteiro</Button>
-      <Button size="small" variant="outlined" disabled={auditing} aria-pressed={view==='face'} onClick={()=>{setMotion(null);setPose('rest');setAngle(0);setView('face')}}>Detalhe do rosto</Button>
-    </Box>
-    <ButtonGroup size="small" aria-label="Pose V3"><Button disabled={auditing} aria-pressed={pose==='rest'} onClick={()=>selectPose('rest')}>Neutra</Button><Button disabled={auditing} aria-pressed={pose==='guard'} onClick={()=>selectPose('guard')}>Guarda</Button></ButtonGroup>
-    <Box sx={{display:'flex',flexWrap:'wrap',gap:1}} role="group" aria-label="Animações V3">
-      <Button size="small" variant="outlined" disabled={reduced||auditing} aria-pressed={motion==='idle'} onClick={()=>startMotion('idle')}>Respiração</Button>
-      <Button size="small" variant="outlined" disabled={reduced||auditing||motion==='attack'} aria-pressed={motion==='attack'} onClick={()=>startMotion('attack')}>Ataque</Button>
-      <Button size="small" variant="outlined" disabled={reduced||auditing} aria-pressed={motion==='cultivate'} onClick={()=>startMotion('cultivate')}>{style==='murim'?'Cultivo':'Concentração'}</Button>
-      <Button size="small" disabled={!motion||auditing} onClick={()=>setMotion(null)}>Parar animação</Button>
-    </Box>
-    {reduced&&<Typography variant="caption">Movimento reduzido: use as poses estáticas.</Typography>}
-    <Box sx={{display:'flex',flexWrap:'wrap',gap:1,alignItems:'center'}} role="group" aria-label="Energia V3">
-      <Typography variant="caption">{style==='murim'?'Qi dourado':'Mana azul'}</Typography>
-      <Button size="small" disabled={auditing} aria-pressed={energy==='off'} onClick={()=>setEnergy('off')}>Sem aura</Button>
-      <Button size="small" disabled={auditing} aria-pressed={energy==='low'} onClick={()=>setEnergy('low')}>Aura suave</Button>
-      <Button size="small" disabled={auditing} aria-pressed={energy==='high'} onClick={()=>setEnergy('high')}>Aura intensa</Button>
-    </Box>
-    <Box sx={{display:'flex',flexWrap:'wrap',gap:1,alignItems:'center'}} role="group" aria-label="Qualidade gráfica V3">
-      <TextField select disabled={auditing} size="small" label="Qualidade gráfica" value={quality} onChange={e=>{setMotion(null);setQuality(e.target.value as AvatarQuality)}}>
-        {QUALITY_ORDER.map(q=><MenuItem key={q} value={q}>{QUALITY_LABELS[q]}</MenuItem>)}
-      </TextField>
-      <Button size="small" variant="outlined" disabled={auditing} aria-pressed={adaptive} onClick={()=>setAdaptive(v=>!v)}>Ajuste automático</Button>
-      <Typography variant="caption">Limite: {QUALITY_BUDGETS[quality].toLocaleString('pt-BR')} triângulos</Typography>
-    </Box>
-    <Box component="details" sx={{p:1,border:1,borderColor:'divider',borderRadius:1}}>
-      <Typography component="summary" variant="body2" sx={{cursor:'pointer'}}>Diagnóstico de desempenho</Typography>
-      <Typography variant="caption" component="p">Mede 30 segundos de respiração com a qualidade atual, sem ajuste automático. Mantenha esta aba em primeiro plano. Nenhum dado é enviado.</Typography>
-      {auditing?<Button size="small" onClick={()=>finishAudit(null)}>Cancelar medição</Button>:<Button size="small" disabled={reduced||metrics?.quality!==quality} onClick={startAudit}>Medir 30 segundos</Button>}
-      {auditing&&<Typography role="status">Medição em andamento…</Typography>}
-      {auditInterrupted&&<Typography variant="caption" component="p">Medição interrompida. Inicie novamente.</Typography>}
-      {auditResult&&<Typography component="p" variant="caption" data-avatar-v3-audit={JSON.stringify(auditResult)}>
+  return <section className="surface inset avatar-v3-controls" aria-label="Modelo 3D V3">
+    <p className="avatar-caption">Protótipo 3D V3 · somente os equipamentos selecionados · rig e materiais PBR experimentais</p>
+    <div className="avatar-control-group" role="group" aria-label="Câmera V3">
+      <Button variant="outline" disabled={auditing} onClick={()=>setAngle(v=>v-Math.PI/4)}>Girar esquerda</Button>
+      <Button variant="outline" disabled={auditing} onClick={()=>setAngle(0)}>Frente</Button>
+      <Button variant="outline" disabled={auditing} onClick={()=>setAngle(v=>v+Math.PI/4)}>Girar direita</Button>
+    </div>
+    <div className="avatar-control-group" role="group" aria-label="Enquadramento V3">
+      <Button  variant="outline" disabled={auditing} aria-pressed={view==='full'} onClick={()=>setView('full')}>Corpo inteiro</Button>
+      <Button  variant="outline" disabled={auditing} aria-pressed={view==='face'} onClick={()=>{setMotion(null);setPose('rest');setAngle(0);setView('face')}}>Detalhe do rosto</Button>
+    </div>
+    <div className="avatar-control-group" role="group" aria-label="Pose V3"><Button variant="outline" disabled={auditing} aria-pressed={pose==='rest'} onClick={()=>selectPose('rest')}>Neutra</Button><Button variant="outline" disabled={auditing} aria-pressed={pose==='guard'} onClick={()=>selectPose('guard')}>Guarda</Button></div>
+    <div className="avatar-control-group" role="group" aria-label="Animações V3">
+      <Button  variant="outline" disabled={reduced||auditing} aria-pressed={motion==='idle'} onClick={()=>startMotion('idle')}>Respiração</Button>
+      <Button  variant="outline" disabled={reduced||auditing||motion==='attack'} aria-pressed={motion==='attack'} onClick={()=>startMotion('attack')}>Ataque</Button>
+      <Button  variant="outline" disabled={reduced||auditing} aria-pressed={motion==='cultivate'} onClick={()=>startMotion('cultivate')}>{style==='murim'?'Cultivo':'Concentração'}</Button>
+      <Button variant="outline"  disabled={!motion||auditing} onClick={()=>setMotion(null)}>Parar animação</Button>
+    </div>
+    {reduced&&<p className="avatar-caption">Movimento reduzido: use as poses estáticas.</p>}
+    <div className="avatar-control-group" role="group" aria-label="Energia V3">
+      <p className="avatar-caption">{style==='murim'?'Qi dourado':'Mana azul'}</p>
+      <Button variant="outline"  disabled={auditing} aria-pressed={energy==='off'} onClick={()=>setEnergy('off')}>Sem aura</Button>
+      <Button variant="outline"  disabled={auditing} aria-pressed={energy==='low'} onClick={()=>setEnergy('low')}>Aura suave</Button>
+      <Button variant="outline"  disabled={auditing} aria-pressed={energy==='high'} onClick={()=>setEnergy('high')}>Aura intensa</Button>
+    </div>
+    <div className="avatar-control-group" role="group" aria-label="Qualidade gráfica V3">
+      <label className="profile-field">Qualidade gráfica
+        <NativeSelect disabled={auditing} value={quality} onChange={e=>{setMotion(null);setQuality(e.target.value as AvatarQuality)}}>
+          {QUALITY_ORDER.map(q=><option key={q} value={q}>{QUALITY_LABELS[q]}</option>)}
+        </NativeSelect>
+      </label>
+      <Button  variant="outline" disabled={auditing} aria-pressed={adaptive} onClick={()=>setAdaptive(v=>!v)}>Ajuste automático</Button>
+      <p className="avatar-caption">Limite: {QUALITY_BUDGETS[quality].toLocaleString('pt-BR')} triângulos</p>
+    </div>
+    <details className="surface inset avatar-v3-diagnostic">
+      <summary>Diagnóstico de desempenho</summary>
+      <p className="avatar-caption">Mede 30 segundos de respiração com a qualidade atual, sem ajuste automático. Mantenha esta aba em primeiro plano. Nenhum dado é enviado.</p>
+      {auditing?<Button variant="outline"  onClick={()=>finishAudit(null)}>Cancelar medição</Button>:<Button variant="outline"  disabled={reduced||metrics?.quality!==quality} onClick={startAudit}>Medir 30 segundos</Button>}
+      {auditing&&<p role="status">Medição em andamento…</p>}
+      {auditInterrupted&&<p className="avatar-caption">Medição interrompida. Inicie novamente.</p>}
+      {auditResult&&<p className="avatar-caption" data-avatar-v3-audit={JSON.stringify(auditResult)}>
         {auditLabel} · {auditResult.medianFps} FPS mediano · p95 {auditResult.p95Ms} ms · {auditResult.frames} quadros · {auditResult.width}×{auditResult.height} px · {auditResult.drawCalls} chamadas de desenho · {auditResult.geometries} geometrias / {auditResult.textures} texturas no renderer (não são bytes de VRAM).
-      </Typography>}
-    </Box>
-    <Button size="small" disabled={auditing} onClick={()=>stageRef.current?.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'})}>Centralizar modelo 3D</Button>
+      </p>}
+    </details>
+    <Button variant="outline"  disabled={auditing} onClick={()=>stageRef.current?.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'})}>Centralizar modelo 3D</Button>
     <AvatarError key={style+'-'+quality}>
-      <Box ref={stageRef} className="avatar-v3-stage" sx={{maxWidth:680,mx:'auto',backgroundColor:'#15171d'}}>
+      <div ref={stageRef} className="avatar-v3-stage carbon-avatar-stage">
         <Canvas frameloop="demand" dpr={1} camera={{position:[0,.99,3.8],fov:AVATAR_FOV,near:.01,far:30}}
-          fallback={<Typography>WebGL indisponível.</Typography>}>
+          fallback={<p>WebGL indisponível.</p>}>
           <AvatarCamera view={view}/>
           <color attach="background" args={['#15171d']}/>
           <hemisphereLight args={['#e6edf9','#54483b',.95]}/>
@@ -191,13 +195,13 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
           <directionalLight position={[-3,2,-3]} color="#99baff" intensity={1.35}/>
           <Suspense fallback={null}><Model style={style} selected={selected} angle={angle} pose={pose} motion={motion} energy={energy} quality={quality} adaptive={adaptive&&!auditing} auditing={auditing} onAuditFinish={finishAudit} onDowngrade={()=>{setMotion(null);setQuality(nextLowerQuality)}} onMetrics={setMetrics} onFinished={()=>{setPose('guard');setMotion(null)}}/></Suspense>
         </Canvas>
-      </Box>
+      </div>
     </AvatarError>
-    <Typography role="status" data-avatar-v3-style={style} data-view={view} data-contact-shadow-triangles={CONTACT_SHADOW_TRIANGLES} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
+    <p role="status" data-avatar-v3-style={style} data-view={view} data-contact-shadow-triangles={CONTACT_SHADOW_TRIANGLES} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
       data-exposed-skin-regions={JSON.stringify(metrics?.exposedSkinRegions??{})} data-masked-skin-triangles={metrics?.maskedSkinTriangles??0} data-pbr-surfaces={JSON.stringify(metrics?.surfaceKinds??[])} data-texture-bytes={metrics?.textureBytes??0} data-uv-fallbacks={metrics?.uvFallbacks??0}
       data-visible-triangles={metrics?.visibleTriangles??0} data-equipment={JSON.stringify(metrics?.equipment??{})}
       data-families={JSON.stringify(metrics?.families??{})}>
       {metrics?.quality===quality?metrics.triangles.toLocaleString('pt-BR')+' triângulos no protótipo':'Carregando modelo V3…'}
-    </Typography>
-  </Box>
+    </p>
+  </section>
 }

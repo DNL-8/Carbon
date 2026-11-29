@@ -365,3 +365,12 @@ summary { cursor: pointer; color: #d4d4d8; }
 .carbon-check-label:has(input:disabled) { opacity: .55; cursor: not-allowed; }
 .carbon-progress-success::-webkit-progress-value { background: var(--ui-success); }
 .carbon-progress-success::-moz-progress-bar { background: var(--ui-success); }
+
+/* Avatar controls: shared UI, keeping renderer and metrics unchanged. */
+.avatar-control-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.avatar-v3-controls { display: grid; gap: 8px; min-width: 0; padding: 8px; }
+.avatar-caption { color: var(--ui-muted-foreground); font-size: 12px; }
+.avatar-v3-diagnostic { padding: 8px; }
+.avatar-v3-diagnostic > :not(summary) { margin-top: 8px; }
+.avatar-v3-diagnostic summary { cursor: pointer; }
+.carbon-avatar-stage { max-width: 680px; margin-inline: auto; width: 100%; background: #15171d; }
