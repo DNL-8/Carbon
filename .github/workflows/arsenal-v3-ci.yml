@@ -30,6 +30,8 @@ on:
       - 'backend/app/progression.py'
       - 'backend/tests/test_equipment_v3.py'
       - '.github/workflows/arsenal-v3-ci.yml'
+  pull_request:
+    branches: ['main']
   workflow_dispatch:
 permissions:
   contents: read

@@ -25,6 +25,8 @@ on:
       - 'frontend/tests/avatar-v3-homologation.spec.ts'
       - 'frontend/tests/provider.py'
       - '.github/workflows/avatar-v3-ci.yml'
+  pull_request:
+    branches: ['main']
   workflow_dispatch:
 permissions:
   contents: read
