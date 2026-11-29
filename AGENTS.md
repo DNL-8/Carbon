@@ -30,6 +30,19 @@ Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em
 - Ao alterar o OpenAPI, regenere os tipos web com `bun run generate:api` em `frontend/`; não edite manualmente o arquivo gerado.
 - Prefira recursos nativos da stack. Reutilize TanStack Query onde cache, invalidação ou sincronização de estado remoto justificarem seu uso. Não imponha ARQ, Celery, Redis, filas externas, microsserviços ou Kubernetes sem necessidade comprovada e autorização.
 
+
+### Stack-alvo aprovada em 29/11/2026
+
+- Web: Next.js App Router (Turbopack), React, TypeScript, shadcn/ui, Tailwind CSS 4, Radix UI, Motion, Recharts, Sonner, TanStack Query, React Hook Form, Zod, OpenAPI Fetch e Iconify local (Solar Bold Duotone, Health Icons e Game Icons, com licenças).
+- API e dados: Python, FastAPI, Pydantic, Authlib, SQLAlchemy, Alembic, Uvicorn, PostgreSQL/Neon.
+- Android: Kotlin, Jetpack Compose, Health Connect, WorkManager, Gradle.
+- Criação 3D sem Meshy: Blender, Blender Cloud para sessões autorizadas, bpy/Python, Geometry Nodes, Rigify, Mixamo opcional para animações com licença adequada, Cloth e Texture Paint. Reaproveitar personagens, esqueletos, materiais, clipes e equipamentos existentes; preservar IDs, inventários e encaixes. Exportar GLB/glTF, validar com glTF Validator, otimizar com glTF Transform, Meshoptimizer, KTX2/Basis Universal e LOD conforme medições.
+- Runtime 3D: Three.js, React Three Fiber, AnimationMixer, PBR e WebGL 2; Drei somente quando simplificar recursos existentes. V3 continua experimental até homologação artística, física e de desempenho.
+- Integrações: Google OAuth, Gemini, Strava, Health Connect; avaliar Wger, Free Exercise DB, Open Food Facts, Open-Meteo, OpenAQ e Resend segundo necessidade, licença, custo, limites e privacidade. Não enviar dados pessoais a serviços não autorizados.
+- Ferramentas: Bun, Turbopack, Biome, uv, Ruff, pytest, Playwright, axe-core, k6, CodeQL, Dependabot, GitHub Actions, pg_dump/pg_restore, age, Vercel e Neon.
+- Rust é opcional, não uma dependência obrigatória: WebAssembly/wasm-bindgen no frontend ou PyO3/Maturin no backend somente após perfil de desempenho demonstrar ganho líquido, com fallback, testes e custo de manutenção justificados. Não substituir React/Next.js nem FastAPI por Rust; Cargo só se um módulo for realmente aprovado para implementação.
+- Esta é a arquitetura de destino, não evidência de instalação ou homologação. Não instalar ferramentas redundantes, não usar Meshy no fluxo de modelagem, não adicionar serviços pagos sem aprovação. Validar a migração atual antes de remover MUI/Emotion/MUI X e executar CI completa no SHA final.
+
 ## 3. Ambiente local e comandos
 
 Execute cada comando em seu diretório. As versões abaixo seguem a CI e os READMEs atuais; confirme os manifests e lockfiles do checkout antes de mudar versões. Preserve os lockfiles e use os gerenciadores já adotados.

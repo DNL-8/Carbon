@@ -57,3 +57,10 @@ Modo visitante e catálogo de treinos migrados integralmente dos imports MUI par
 
 - Recharts 3.11.3, Motion 12.43.0 e Sonner 2.0.8 resolvidos pelo [runner Bun](https://github.com/DNL-8/Carbon/actions/runs/46319786777); manifesto e lockfile transferidos sem editar manualmente. Workflow temporário removido.
 - Gráficos de atividade e peso migrados para Recharts, preservando valores ausentes, eixo temporal de pesagens, unidades, histórico textual, contraste e animação desabilitada. MUI X ainda permanece no manifesto até inventário e remoção final. Motion e Sonner ainda precisam ser integrados nos componentes. Build, CSP e testes visuais pendentes.
+
+## Arquitetura aprovada — 29/11/2026
+
+Stack-alvo consolidada em AGENTS.md; manter Next.js/React/FastAPI/Neon/Kotlin. Blender sem Meshy, com automação Python, Rigify, animações e otimização GLB conforme licença e validação. Rust exclusivamente opcional após perfil de desempenho e justificativa de manutenção. Nenhuma instalação adicional nesta revisão documental.
+
+- Evidência do SHA `bcb4a3e`: sete de oito workflows aprovados; [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46319919944) teve 38 testes aprovados e dois falhos pelo seletor `#health-evolucao` após migração Radix. Corrigir teste/contrato de acessibilidade sem enfraquecer cobertura; verificar outras falhas no próximo run.
+- Continuar migração visual, concluir Motion/Sonner/ícones, integrações, calistenia e Avatar/Arsenal conforme checklist. Não iniciar reescrita de framework ou integração Rust sem necessidade comprovada.
