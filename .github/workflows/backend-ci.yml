@@ -1,4 +1,4 @@
-name: Murim CI
+name: Backend CI
 
 on:
   push:
@@ -103,75 +103,3 @@ jobs:
           trap 'docker logs fastapi-ci; docker rm -f fastapi-ci >/dev/null' EXIT
           curl --fail --silent --show-error --max-time 3 --retry 15 --retry-all-errors --retry-delay 1 \
             http://127.0.0.1:8000/api/health | jq -e '.status == "ok"'
-
-  frontend:
-    name: Frontend · Next.js + integração
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_USER: ci
-          POSTGRES_PASSWORD: local-test-only
-          POSTGRES_DB: murim_fastapi_test
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U ci -d murim_fastapi_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      NEXT_TELEMETRY_DISABLED: '1'
-      MURIM_TEST_DATABASE_URL: postgresql://ci:local-test-only@127.0.0.1:5432/murim_fastapi_test
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-      - run: python -m pip install uv
-      - run: uv sync --locked
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-      - name: Inicializar banco descartável via Alembic
-        run: |
-          export MURIM_MIGRATION_DATABASE_URL="$MURIM_TEST_DATABASE_URL"
-          MURIM_BOOTSTRAP_EMPTY=1 uv run alembic upgrade head
-          uv run alembic check
-      - name: Compilar Next.js e testar desktop/mobile
-        working-directory: frontend
-        run: |
-          bun install --frozen-lockfile
-          bun audit --production --audit-level high
-          bun run generate:api
-          git diff --exit-code -- lib/api.generated.ts
-          bun run lint
-          bun run typecheck
-          bun run build
-          bunx playwright install --with-deps chromium
-          bun run test
-      - name: Guardar capturas de homologação web
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: murim-web-homologacao
-          path: frontend/test-results/**/homologacao-*.png
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Guardar relatórios de falha do Playwright
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: murim-playwright-failures
-          path: frontend/test-results/
-          if-no-files-found: ignore
-          retention-days: 7
