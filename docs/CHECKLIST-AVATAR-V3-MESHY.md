@@ -62,3 +62,14 @@ Não alterar regras econômicas, inventários, rotas, autenticação, páginas n
 - Saldo confirmado: 40 créditos; total consumido: 60. Sem novas compras ou gerações extras.
 - Bloqueio: get_task e list_tasks não informaram formatos de download para os dois resultados. Não há GLBs exportáveis confirmados por esse conector; não confundir preview .meshy com GLB. Obter os dois arquivos GLB pelo Meshy, se a exportação estiver disponível, e validar antes de integração. Não gastar os 40 créditos restantes para contornar esse bloqueio.
 - Nenhum modelo foi importado no Blender, rigado ou integrado; a CI da versão existente não certifica estes modelos. Etapas 06–15 seguem abertas. Checklist: 3/15 concluídas (02, 04, 05).
+
+## Alternativa autorizada: Hunyuan3D — 29/11/2026
+
+O proprietário informou que o Meshy solicita pagamento para exportar os modelos e autorizou usar Hunyuan3D. Não comprar assinatura nem gastar os 40 créditos Meshy reservados. Os dois modelos Meshy foram gerados, mas não exportados ou integrados; as etapas 04/05 registram exclusivamente esse resultado histórico, não a conclusão dos novos candidatos Hunyuan.
+
+- Fonte oficial: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1 (licença comunitária própria, conferir condições antes da redistribuição). A documentação indica 10 GB VRAM para geometria, 21 GB para textura PBR e 29 GB para execução conjunta. Avaliar etapas separadas ou variante 2mini conforme GPU local. Não presumir GPU em runner padrão do GitHub Actions; usar CI existente para validação e otimização Blender, não para inferência sem GPU compatível.
+- Demo oficial: https://huggingface.co/spaces/tencent/Hunyuan3D-2.1 (página consultada mostra ZeroGPU; geração, cotas e exportação ainda não testadas). Sem conector Hunyuan encontrado; ambiente atual não expõe nvidia-smi ou dispositivos NVIDIA. Nenhuma inferência Hunyuan executada.
+- [ ] Obter referências frontais originais, corpo inteiro, pose A, sem arma/capa/elmo; manter Caçador negro e identidade Murim documentada.
+- [ ] Gerar candidatos Murim e Caçador com Hunyuan, PBR e exportar GLB sem custos adicionais; registrar modelo, parâmetros, licença e SHA256.
+- [ ] Inspecionar geometria, malhas separáveis, posição de repouso, proporções, materiais, texturas e qualidade artística antes de qualquer integração.
+- [ ] Reaproveitar rig de 21 ossos, morphs Blink/Focus/Smile, sockets, LODs e fallback V2; validar os 276 IDs e limites de triângulos no pipeline existente. Não alterar flag de produção nem inventários.
