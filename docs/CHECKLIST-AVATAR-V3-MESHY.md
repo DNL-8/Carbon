@@ -204,3 +204,14 @@ Reprojeção experimental de três mapas PBR (base color, normal e metallic-roug
 Validação independente dos GLBs: buffers dentro dos limites, geometria e pesos idênticos aos NPZ ponderados por face, 21 joints e matrizes inverse bind preservados, UVs finitas com área positiva e ilhas em tiles únicos, três PNG 2K, zero degenerações de face, zero conflitos de orientação, arquivos inferiores a 20 MB. SHA256 Murim: 4333d37d8c863be12420bc6d0d577f3560f4308b4577c8db34ab56544d5ecd2f; Caçador: 380f5b23dc96cde6f66d88d36b626448edd604bbc4327aa166d610eb02b97ed0.
 
 Projeções diagnósticas frente/costas/perfil com base color plano por face inspecionadas: preservam silhuetas e identidade, porém exibem triangulação aparente e possíveis artefatos. Não são renders PBR. Atlas por face aumenta vértices de renderização (110796 Murim, 110862 Caçador), desabilita mipmaps e pode sofrer aliasing ou projeção incorreta em superfícies próximas; não homologado para produção. Entrega privada carbon_uv_lab.zip, integridade ZIP verificada, inclui GLBs, diagnósticos, scripts e relatórios. Médio ainda precisa de UV/PBR. Rig canônico, modularização, morphs, animações, Blender, compressão Meshopt, licença e CI continuam pendentes. Nenhum ativo runtime alterado ou publicado; nenhum gasto adicional.
+
+## Laboratório UV/PBR — Médio (29/11/2026)
+
+Reutilizado o script de reprojeção dos Econômicos, 21 amostras/face, atlas 3072x3072, PNG dos três mapas PBR, sem mipmaps. Ambos os candidatos ponderados foram exportados e validados.
+
+| Estilo | Triângulos | Bytes | Distância p95 (mm) | Máximo (mm) | Arestas abertas / não manifold |
+|---|---:|---:|---:|---:|---:|
+| Murim | 81986 | 30925904 | 0,587 | 4,396 | 0 / 0 |
+| Caçador | 81978 | 29671536 | 0,443 | 4,772 | 0 / 0 |
+
+Verificados buffers, igualdade da geometria e pesos aos NPZ por face, 21 joints e matrizes inverse bind, UVs finitas sem degenerações em tiles exclusivos, três mapas PNG de 3072x3072, zero faces degeneradas e zero conflitos de orientação. SHA256 Murim: 926e5b1db2580954f9bdc01ad179a6984d2bbde4507afb21b4858e1fdfa47db6; Caçador: 0b6029f53763b3580f9f2ff24ad26dfd4160e1e1ed16f3d1df22875f58ef8e6b. Diagnósticos frente/costas/perfil inspecionados: silhuetas preservadas, triangulação e artefatos aparentes; não são renders PBR. Ambos excedem 20 MB, não homologados. Entrega privada carbon_uv_medium.zip com GLBs, relatórios, diagnósticos e scripts; ZIP testado. Agora 8/8 GLBs experimentais texturizados e com checagem de arestas aprovada, 6/8 abaixo de 20 MB. Meshopt indisponível no ambiente atual; compressão, rig canônico, modularização, morphs, animações, inspeção Blender, licença e CI seguem pendentes. Nenhuma alteração de runtime ou binários publicados; sem novos gastos.
