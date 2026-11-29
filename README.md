@@ -18,7 +18,7 @@ Murim é um aplicativo web e Android de treinos e saúde, mantido no repositóri
 
 ## Prévia visual
 
-Conheça o [app web](https://carbon-web-nine.vercel.app), o [Avatar 3D](docs/avatar-3d.md) e o [laboratório V3](frontend/experiments/avatar-v3/README.md). Capturas com dados sintéticos estão nos artefatos da [Frontend CI](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml?query=branch%3Amain) e da [Android CI](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml?query=branch%3Amain), quando disponíveis. A retenção é limitada; ainda não há galeria ou GIF permanente. O mascote acima é uma arte, não uma captura de tela.
+Conheça o [app web](https://carbon-web-nine.vercel.app), o [Avatar 3D](docs/avatar-3d.md) e o [laboratório V3](frontend/experiments/avatar-v3/README.md). Capturas com dados sintéticos estão nos artefatos da [Frontend CI](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml?query=branch%3Amain) e da [Android CI](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml?query=branch%3Amain), quando disponíveis. Os artefatos têm retenção limitada. O mascote acima é uma arte do projeto.
 
 ## Funcionalidades
 
@@ -71,16 +71,27 @@ cd Carbon/backend
 uv sync --locked
 ```
 
-Crie `backend/.env` a partir de `.env.example` sem sobrescrever uma configuração existente (`cp` no Bash ou `Copy-Item` no PowerShell). Preencha:
+Crie `backend/.env` sem sobrescrever uma configuração existente:
+
+```bash
+# Linux/macOS
+[ -f .env ] || cp .env.example .env
+```
+```powershell
+# Windows
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Preencha o arquivo:
 
 | Variável | Configuração |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL de desenvolvimento |
-| `APP_ORIGIN` | `http://127.0.0.1:38200` (HTTPS fora do loopback) |
+| `APP_ORIGIN` | `http://127.0.0.1:38200` (use `127.0.0.1`, não `localhost`; HTTPS fora do loopback) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Cliente OAuth; callback: `http://127.0.0.1:38200/api/auth/callback/google` |
 | `PYTHON_AUTH_SECRET` | Segredo aleatório de pelo menos 32 caracteres |
-| `GOOGLE_OPEN_SIGNUP`, `GOOGLE_USERS` | Cadastro fechado por padrão; `true` permite autocadastro Google verificado. No modo fechado, vincule `sub` a IDs internos existentes e distintos conforme o [guia](docs/python-auth-cutover.md). |
-| `ENABLE_WRITES`, `ENABLE_ARSENAL_V3` | Ambos `false` por padrão; habilite escritas apenas em ambiente preparado e mantenha V3 desativado até homologação. |
+| `GOOGLE_OPEN_SIGNUP`, `GOOGLE_USERS` | Para desenvolvimento isolado, use `GOOGLE_OPEN_SIGNUP=true` e `GOOGLE_USERS={}`. O primeiro login Google verificado cria a conta. O padrão da aplicação continua fechado; para esse modo, siga o [guia](docs/python-auth-cutover.md). |
+| `ENABLE_WRITES`, `ENABLE_ARSENAL_V3` | Ambos `false` por padrão; no ambiente local isolado, `ENABLE_WRITES=true` permite testar registros. Mantenha `ENABLE_ARSENAL_V3=false` até homologação. |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Opcionais; Oráculo |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_SESSION_SECRET` | Opcionais; exigem HTTPS e segredo de sessão de pelo menos 32 caracteres |
 | `MURIM_MIGRATION_DATABASE_URL` | Conexão direta, sem pooler, fornecida separadamente no terminal para o Alembic; ele não carrega `.env`. |
@@ -103,16 +114,33 @@ if ($LASTEXITCODE -eq 0) { uv run alembic check }
 Remove-Item Env:MURIM_MIGRATION_DATABASE_URL
 ```
 
-**Atenção:** a flag de bootstrap serve apenas para banco vazio; para banco existente, use conexão direta sem essa flag e siga o [guia de migração](docs/migracao-legado.md). Pare se houver erro. A API usa `DATABASE_URL` do `.env`; a separação evita reutilizar inadvertidamente a conexão de runtime para migrações. Para provisionar contas no modo fechado, siga o [guia Google](docs/python-auth-cutover.md); no ambiente isolado, o autocadastro verificado é uma alternativa.
+**Atenção:** a flag de bootstrap serve apenas para banco vazio; para banco existente, use conexão direta sem essa flag e siga o [guia de migração](docs/migracao-legado.md). Pare se houver erro. A API usa `DATABASE_URL` do `.env`; a separação evita reutilizar inadvertidamente a conexão de runtime para migrações. O cadastro aberto é recomendado apenas para este ambiente isolado; não altere a configuração de produção para seguir o quickstart.
 
 Inicie a API em `backend/` (ambos os sistemas):
 ```bash
 uv run uvicorn app.main:app --host 127.0.0.1 --port 38202 --no-access-log
 ```
-Em outro terminal, na raiz do checkout, entre em `frontend/`, crie `.env.local` a partir de `.env.example` e defina `MURIM_FASTAPI_ORIGIN=http://127.0.0.1:38202`.
+Em outro terminal, verifique se a API está pronta (autenticação e banco):
+
+```bash
+curl --fail http://127.0.0.1:38202/api/ready
+```
+No PowerShell, use `curl.exe --fail http://127.0.0.1:38202/api/ready`. Confirme `"ready": true` antes de prosseguir.
+
+Na raiz do checkout, prepare o frontend:
+
 ```bash
 cd frontend
 bun install --frozen-lockfile
+# Linux/macOS
+[ -f .env.local ] || cp .env.example .env.local
+```
+```powershell
+# Windows (em frontend/)
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+```
+Defina `MURIM_FASTAPI_ORIGIN=http://127.0.0.1:38202` em `frontend/.env.local` e execute:
+```bash
 bun run dev --port 38200
 ```
 Acesse **http://127.0.0.1:38200** · Swagger: http://127.0.0.1:38202/docs. Para compilar e testar o APK, siga o [guia Android](android/README.md).
@@ -135,9 +163,12 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 - [ ] Executar o workflow manual de Release CI e concluir homologação funcional com Google, Gemini e Strava reais.
 - [ ] Validar Health Connect em dispositivo físico e os fluxos essenciais de ponta a ponta.
 - [ ] Finalizar acabamento, clipping, pacote GLB e orçamento de desempenho móvel do Avatar/Arsenal V3 antes de ativá-lo.
-- [ ] Concluir revisão de licenças de terceiros, canal de segurança, privacidade e primeira release estável.
+- [x] Licença MIT e tradução, documentação de segurança e aviso de privacidade inicial.
+- [ ] Concluir revisão de direitos de terceiros, formalizar política de privacidade e primeira release estável.
 
-O Arsenal V3 permanece experimental, desativado por padrão. A prioridade é homologar a versão existente, não ampliar o catálogo. Publicação automática desabilitada; seguir [publicação segura e rollback](docs/publicacao-segura.md). [Web](https://carbon-web-nine.vercel.app) · [API](https://carbon-api-indol.vercel.app) · [Actions](https://github.com/DNL-8/Carbon/actions). Os checks refletem a última publicação validada, não monitoramento contínuo.
+- V3 experimental, desativado por padrão; prioridade à homologação, não à expansão do catálogo.
+- Publicação automática desabilitada; seguir [publicação segura e rollback](docs/publicacao-segura.md).
+- [Web](https://carbon-web-nine.vercel.app) · [API](https://carbon-api-indol.vercel.app) · [Actions](https://github.com/DNL-8/Carbon/actions). O checklist registra a publicação validada, não monitoramento contínuo.
 
 ## Documentação
 
@@ -151,10 +182,7 @@ O Arsenal V3 permanece experimental, desativado por padrão. A prioridade é hom
 
 ## Licença, segurança e privacidade
 
-O código original do projeto é disponibilizado sob a [licença MIT](LICENSE) ([tradução em português](LICENSE.pt-BR.md)), Copyright © 2026 DNL-8. A licença permite uso, modificação e distribuição, inclusive comercial, desde que preservados os avisos exigidos. Componentes de terceiros continuam sujeitos às respectivas licenças; marcas, dados pessoais, credenciais e serviços externos não são licenciados por este aviso. A revisão de direitos sobre temas e materiais de terceiros permanece pendente.
-
-Login exclusivamente via Google, com cadastro fechado por padrão; sessões com hash no servidor, cookies protegidos e autorização por proprietário. Não envie segredos, tokens ou dados de saúde ao GitHub. Relate vulnerabilidades de forma privada ao mantenedor; ainda não existe `SECURITY.md` nem canal formal documentado.
-
-O aplicativo armazena dados de conta, treinos, progressão e métricas de saúde autorizadas, que exigem proteção especial pela LGPD. O Oráculo envia ao Gemini a pergunta, perfil/progressão de jogo e resumo de treinos; carga e recuperação só são incluídas quando autorizadas na consulta. Health Connect sincroniza dados autorizados, com limitações de reconciliação descritas no [guia Android](android/README.md) e [homologação](docs/homologacao.md).
-
-Política de privacidade, base legal, retenção e mecanismos completos de exportação/exclusão de dados pessoais ainda precisam de formalização e validação; não se declara conformidade integral com a LGPD. Use dados sintéticos em testes e siga o [guia de publicação](docs/publicacao-segura.md) para backup e recuperação.
+- **Código original:** [MIT](LICENSE) © 2026 DNL-8 · [tradução em português](LICENSE.pt-BR.md).
+- **Assets:** mascote, artes, modelos, texturas e marcas têm direitos próprios; não se presume autorização adicional de uso até a revisão de titularidade e licenças. Esta ressalva não revoga permissões MIT já concedidas.
+- Dependências e materiais de terceiros mantêm suas próprias licenças.
+- [Segurança e comunicação de vulnerabilidades](SECURITY.md) · [Privacidade e dados de saúde](PRIVACY.md).

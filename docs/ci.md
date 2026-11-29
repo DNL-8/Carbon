@@ -25,6 +25,20 @@ O Android usa origem fictícia no APK e fixtures sintéticas. A rotina de backup
 
 `load-ci.yml` executa k6 1.0.0 com 10 e 20 usuários virtuais, em jobs separados, cada qual com PostgreSQL descartável e API FastAPI em loopback. Usa sessões emitidas pelo serviço de autenticação para contas sintéticas, sem acessar Google, Gemini ou Strava. Exercita perfil, painel, progresso, saúde e compras concorrentes V3, validando identidade e persistência. Verifica no banco um único débito por proprietário e uma conta observadora intacta. Limites iniciais: 30 segundos por cenário, nenhum erro HTTP ou check reprovado, p95 abaixo de 1 segundo, p99 abaixo de 2,5 segundos e ao menos um ciclo por usuário em média, além de compra confirmada de todos os usuários. Os limites são objetivos de homologação local, não SLA de produção. Não testa renderização, rede pública ou Neon real. Resumos k6 são artefatos; tokens sintéticos temporários nunca são publicados.
 
+### Resultado histórico de referência
+
+[Load CI — execução 46242103454](https://github.com/DNL-8/Carbon/actions/runs/46242103454), com PostgreSQL descartável e FastAPI local:
+
+| Indicador | 10 usuários | 20 usuários |
+| --- | ---: | ---: |
+| Requisições | 2.016 | 4.032 |
+| Latência p95 | 29,57 ms | 40,77 ms |
+| Latência p99 | 70,40 ms | 106,07 ms |
+| Erros HTTP | 0% | 0% |
+| Checks aprovados | 100% | 100% |
+
+Um único débito por proprietário e conta observadora intacta. Não representa desempenho do Neon/Vercel em produção, rede pública ou renderização 3D. Ver [publicação segura](publicacao-segura.md).
+
 ## Caches de dependências
 
 - Python: cache de downloads e builds do uv (`~/.cache/uv`), indexado por sistema, arquitetura, Python 3.13 e hash de `backend/uv.lock`.
