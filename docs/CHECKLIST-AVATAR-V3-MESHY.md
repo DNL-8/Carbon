@@ -73,3 +73,32 @@ O proprietário informou que o Meshy solicita pagamento para exportar os modelos
 - [ ] Gerar candidatos Murim e Caçador com Hunyuan, PBR e exportar GLB sem custos adicionais; registrar modelo, parâmetros, licença e SHA256.
 - [ ] Inspecionar geometria, malhas separáveis, posição de repouso, proporções, materiais, texturas e qualidade artística antes de qualquer integração.
 - [ ] Reaproveitar rig de 21 ossos, morphs Blink/Focus/Smile, sockets, LODs e fallback V2; validar os 276 IDs e limites de triângulos no pipeline existente. Não alterar flag de produção nem inventários.
+
+## Auditoria dos candidatos Hunyuan V3.1 recebidos — 29/11/2026
+
+Arquivo fornecido pelo proprietário: `modelos.zip`, contendo dois GLBs. Geração e exportação efetuadas pelo proprietário no serviço Tencent HY 3D Global. Não foi necessária nova geração Meshy. Licença específica do serviço hospedado ainda não verificada para redistribuição; não publicar os binários originais no Git.
+
+| Métrica verificada | Murim | Caçador |
+| --- | ---: | ---: |
+| Triângulos | 499.726 | 1.499.866 |
+| Vértices | 313.238 | 893.096 |
+| Bytes | 43.028.328 | 81.809.840 |
+| Malhas / componentes após soldagem exata | 1 / 1 | 1 / 1 |
+| Arestas abertas / não manifold após soldagem exata | 0 / 0 | 0 / 0 |
+| Faces degeneradas (área <= 1e-12) | 0 | 0 |
+| Altura na cena (unidades glTF) | 1,023027 | 1,121321 |
+| Skins / animações / morph targets | 0 / 0 / 0 | 0 / 0 / 0 |
+| Mapas incorporados | 3 PNG 4096x4096 | 3 PNG 4096x4096 |
+
+SHA256 Murim: `932d780d56b7c6dca2bee7431773e657347c9c38689374c580d4f82bb32b261e`.
+
+SHA256 Caçador: `c2f21224d6bf7d44219e8136b5abeda89f39cb873f66ed76a1b227e763cacf8b`.
+
+Cabeçalhos GLB 2.0, índices, atributos POSITION/NORMAL/TEXCOORD_0 e coordenadas finitas verificados. Material contém mapas baseColor, normal e metallicRoughness; extensão KHR_materials_specular. A auditoria de arestas não certifica ausência de autointerseções nem qualidade de retopologia. Projeções diagnósticas de vértices com textura incorporada foram inspecionadas (frente/costas/perfil), não equivalentes a render PBR completo: Caçador tem capa longa e armadura fundidas ao corpo, pose com braços próximos ao tronco e tom de pele mais claro que o alvo artístico; Murim tem plataforma sob os pés, roupa e corpo unidos, braços mais afastados. Ambos têm uma única componente conectada, sem módulos substituíveis. Os candidatos excedem o orçamento Ultra de 350 mil triângulos total e o limite de 20 MB do pacote existente. Não substituir diretamente o GLB original.
+
+- [x] Receber e inspecionar estruturalmente os dois GLBs Hunyuan V3.1, incluindo hashes, mapas e geometria; gerar e revisar projeções diagnósticas.
+- [ ] Confirmar licença do serviço hospedado antes da publicação de ativos.
+- [ ] Remover base do Murim; separar capa/armadura do Caçador e preparar corpo/vestes modulares. Corrigir tom de pele do Caçador e alinhar ambos à pose/escala do rig Carbon. Não retopologizar por simples decimação como se fosse rigging.
+- [ ] Validar Blender, transferir pesos para os 21 ossos, preservar expressões e animações, validar encaixes e LODs; executar CI real dos novos candidatos.
+
+Blender/bpy e ferramenta de simplificação de malha não estão presentes no ambiente desta auditoria. Nenhum novo rig, LOD ou GLB runtime foi produzido. A flag, o fallback V2 e o catálogo permanecem intactos. Esta atualização é documental; não representa CI dos novos modelos.
