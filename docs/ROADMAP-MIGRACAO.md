@@ -20,3 +20,12 @@ Base: `00060a434a4425289dbab67f80eca9c5d9edd1f7`. Branch: `feature/shadcn-migrat
 ## Evidências e retomada
 
 Consulta de workflows do SHA base não retornou execuções; não há aprovação comprovada para este SHA. Nenhum teste novo foi executado. Próximo passo: inventário de imports e preparação de dependências em ambiente com Bun e checkout real. Não fabricar lockfile. Verificar CI antes de commits dependentes e usar expected_sha quando disponível. Registrar SHA, arquivos, testes e links a cada incremento. Skills visuais condicionadas à disponibilidade. Não modificar secrets, Neon real ou proteção de branches.
+
+## Progresso da fundação visual
+
+- `f81176c`: tokens semânticos compatíveis com MUI.
+- `6ac28d6`: controles de login desacoplados do MUI, ainda sem homologação.
+- `c784b19`: AGENTS.md alinhado ao destino autorizado.
+- `7d83bb3`: manifestos e lockfile gerados pelo [runner Bun](https://github.com/DNL-8/Carbon/actions/runs/46317788698), conferidos byte a byte na transferência.
+- Incremento atual: PostCSS/Tailwind v4, configuração shadcn, aliases, cn e Button com Radix/CVA; login utiliza o novo Button. Preflight omitido enquanto MUI CssBaseline existir. A detecção Tailwind é limitada a components/ui até revisar colisões com classes legadas. Workflow temporário de dependências removido; CI normal preservada.
+- Build, lint, tipagem, Playwright, revisão visual e CSP pendentes. CI completa concentrada no final conforme autorização; não desativar workflows ou gates.

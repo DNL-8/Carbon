@@ -23,6 +23,7 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "paths": {
+      "@/*": ["./*"],
       "zod": [
         "./node_modules/zod"
       ]
