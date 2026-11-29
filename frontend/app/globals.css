@@ -374,3 +374,17 @@ summary { cursor: pointer; color: #d4d4d8; }
 .avatar-v3-diagnostic > :not(summary) { margin-top: 8px; }
 .avatar-v3-diagnostic summary { cursor: pointer; }
 .carbon-avatar-stage { max-width: 680px; margin-inline: auto; width: 100%; background: #15171d; }
+
+.carbon-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-block: 8px; }
+.gear-slot:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.gear-reward-badge { color: var(--ui-success); border-color: var(--ui-success); }
+.arsenal-v3-layout, .arsenal-v3-filters, .arsenal-v3-cards, .arsenal-v3-slots { display: grid; gap: 8px; min-width: 0; }
+.arsenal-v3-layout { gap: 16px; align-items: start; }
+.arsenal-v3-filters { padding: 12px; }
+.arsenal-v3-slots { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.arsenal-v3-slot { padding: 8px; overflow-wrap: anywhere; }
+.arsenal-v3-slot small { color: var(--ui-muted-foreground); }
+[hidden] { display: none !important; }
+@media (min-width: 600px) { .arsenal-v3-filters, .arsenal-v3-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (min-width: 900px) { .arsenal-v3-layout { grid-template-columns: minmax(0,2fr) minmax(0,1fr); } }
+@media (min-width: 1200px) { .arsenal-v3-cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }

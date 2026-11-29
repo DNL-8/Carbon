@@ -172,8 +172,7 @@ test('conjunto completo misto, compra real, persistência e dois personagens',as
       await expect(settings).toHaveAttribute('aria-expanded','false')
       await settings.click()
       await expect(settings).toHaveAttribute('aria-expanded','true')
-      await page.getByRole('combobox',{name:'Personagem V3'}).click()
-      await page.getByRole('option',{name:'Caçador',exact:true}).click()
+      await page.getByRole('combobox',{name:'Personagem V3'}).selectOption('cacador')
     }
     await expect(metric).toHaveAttribute('data-avatar-v3-style',style)
     await expect(metric).toHaveAttribute('data-loaded-quality','high',{timeout:45000})

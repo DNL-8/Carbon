@@ -85,3 +85,7 @@ Removidos imports diretos MUI de weight.tsx, missions.tsx e oracle.tsx. Campos R
 ## Visualizadores Avatar V2 e V3
 
 Controles dos dois visualizadores migrados para Button/Alert/NativeSelect e HTML sem imports MUI. Mantidos carregamento dinâmico, Canvas, GLBs, rig, animações, diagnóstico local, limites LOD, fallback, atributos data-* e flag experimental. Testes de seleção de qualidade V3 adaptados para select nativo (mesmos valores e asserts de orçamento/carregamento). Revisão estática; validação CI pendente. SHA 4f1c3f7 teve cinco workflows aprovados e três cancelados; não equivale a homologação. Arsenal clássico e V3 ainda precisam migrar os painéis de catálogo. React Best Practices consultada; cinco skills solicitadas ausentes na lista instalada.
+
+## Painéis Arsenal clássico e V3
+
+Migrados os catálogos clássico e V3 para controles compartilhados, Tabs Radix, filtros nativos, Badge, paginação acessível e diálogo de mudança de modo. Preservadas regras de aquisição, filtros, preview, loadouts, transações, IDs, 276 itens V3 e fallback. Testes de seleção de personagem/qualidade atualizados para selectOption, sem eliminar asserts. Revisão estática; build e Playwright pendentes. React Best Practices consultada; cinco skills externas solicitadas não localizadas. CI completa no final.

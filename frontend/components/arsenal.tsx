@@ -2,7 +2,13 @@
 
 import { useRef, useState } from 'react'
 import { ArsenalV3, useArsenalV3 } from './arsenal-v3'
-import { Alert, Button, ButtonBase, Chip, IconButton, MenuItem, Pagination, Tab, Tabs, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
+import { Badge } from './ui/badge'
+import { NativeSelect } from './ui/native-select'
+import { Pagination } from './ui/pagination'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
 import Link from 'next/link'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -37,7 +43,7 @@ export function Arsenal(props: ArsenalProps) {
   const [v3, setV3] = useState(false)
   const query = useArsenalV3(props.owner)
   return <>
-    {query.data && <Button size="small" variant="outlined" aria-pressed={v3}
+    {query.data && <Button  variant="outline" aria-pressed={v3}
       onClick={() => setV3(value => !value)}>{v3 ? 'Voltar ao Arsenal clássico' : 'Abrir Arsenal V3 experimental'}</Button>}
     {!v3&&query.data?.rewardMode==='v3'&&<Alert severity="info">Bônus V3 ativos. Alterações no conjunto clássico não afetam as recompensas até retornar ao modo clássico pelo Arsenal V3.</Alert>}
     {v3 && query.data
@@ -165,18 +171,18 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
       </div>
       <div className="row arsenal-actions">
         {coins !== undefined && <strong className="orange mono">{number.format(coins)} moedas</strong>}
-        <Button variant="outlined" onClick={() => {
+        <Button variant="outline" onClick={() => {
           setTab('sets')
           document.getElementById('gear-tab-sets')?.focus()
         }}>Ver conjuntos</Button>
-        <Button component={Link} href="/?tab=extrato" variant="outlined" onClick={event => {
+        <Button asChild variant="outline"><Link href="/?tab=extrato" onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()
           onLedger()
-        }}>Ver extrato</Button>
+        }}>Ver extrato</Link></Button>
       </div>
     </header>
-    {items.data && availableRewards > 0 && <Alert severity="success" action={<Button color="inherit" onClick={() => {
+    {items.data && availableRewards > 0 && <Alert severity="success" action={<Button variant="ghost" onClick={() => {
       resetFilters(); setOwnership('rewards'); setTab('catalog')
       requestAnimationFrame(() => document.getElementById('gear-tab-catalog')?.focus())
     }}>Ver recompensas</Button>}>{availableRewards} {availableRewards === 1 ? 'recompensa disponível' : 'recompensas disponíveis'} para resgatar.</Alert>}
@@ -190,30 +196,30 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
           {(rank || realm) && <p className="muted">{[rank && 'Rank ' + rank, realm].filter(Boolean).join(' · ')}</p>}
         </div>
         {summary && <div className="row">
-          <Chip size="small" variant="outlined" label={`${shownGear?.length}/4 slots`} />
-          <Chip size="small" variant="outlined" color="primary" label={`Aura ${summary.dominantRarity} · ${summary.auraMultiplier.toFixed(2).replace('.', ',')}×`} />
+          <Badge>{`${shownGear?.length}/4 slots`}</Badge>
+          <Badge>{`Aura ${summary.dominantRarity} · ${summary.auraMultiplier.toFixed(2).replace('.', ',')}×`}</Badge>
         </div>}
       </header>
       <div className="active-gear">
         <div className="arsenal-stage">
-          <IconButton ref={avatarControlsTrigger} className="arsenal-avatar-settings" color="primary" aria-label="Configurações do avatar" title="Configurações do avatar" aria-expanded={showAvatarControls} aria-controls={showAvatarControls ? 'arsenal-avatar-controls' : undefined} onClick={() => setShowAvatarControls(value => !value)}>
+          <Button size="icon" variant="ghost" ref={avatarControlsTrigger} className="arsenal-avatar-settings" aria-label="Configurações do avatar" title="Configurações do avatar" aria-expanded={showAvatarControls} aria-controls={showAvatarControls ? 'arsenal-avatar-controls' : undefined} onClick={() => setShowAvatarControls(value => !value)}>
             <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>⚙</span>
-          </IconButton>
+          </Button>
           <WarriorAvatar cameraControls={showAvatarControls} cameraPanelId="arsenal-avatar-controls" size={224} gear={shownGear} attack={attack} avatarStyle={preferences.style} appearances={preferences}
             cameraActions={<div className="arsenal-avatar-options">
-              <Button variant="outlined" aria-expanded={showGlb} onClick={() => { closeAvatarControls(); setShowGlb(value => !value) }}>{showGlb ? "Fechar laboratório GLB" : "Abrir laboratório GLB"}</Button>
-              <Button variant="outlined" onClick={() => { closeAvatarControls(); onSettings() }}>Personalizar personagem</Button>
+              <Button variant="outline" aria-expanded={showGlb} onClick={() => { closeAvatarControls(); setShowGlb(value => !value) }}>{showGlb ? "Fechar laboratório GLB" : "Abrir laboratório GLB"}</Button>
+              <Button variant="outline" onClick={() => { closeAvatarControls(); onSettings() }}>Personalizar personagem</Button>
             </div>} />
           {showGlb && <AvatarGlbPreview preferences={preferences} gear={shownGear ?? EMPTY_GLB_GEAR} rank={rank} realm={realm} />}
           <p className="muted">{characterStyle === 'murim' ? 'Murim' : 'Caçador'} · {preferences.mixed ? 'Equipamentos mistos' : 'Catálogo da trilha'}</p>
-          <Button variant="outlined" disabled={!shownGear?.some(item => item.slot === 'arma')}
+          <Button variant="outline" disabled={!shownGear?.some(item => item.slot === 'arma')}
             onClick={() => setAttack(value => value + 1)}>Testar golpe</Button>
         </div>
         <ul className="gear-slots" aria-label="Slots de equipamento">{Object.entries(slots).map(([id, label]) => {
           const item = shownGear?.find(gear => gear.slot === id)
           const isPreview = preview?.slot === id
           return <li key={id}>
-            <ButtonBase className="surface inset gear-slot" data-preview={isPreview} onClick={() => {
+            <button type="button" className="surface inset gear-slot" data-preview={isPreview} onClick={() => {
               setTab('catalog')
               setSlot(id as Slot); setPage(1)
               requestAnimationFrame(() => document.getElementById('gear-filter-' + id)?.focus())
@@ -222,7 +228,7 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
               {item && <EquipmentArt id={item.id} compact />}
               <strong>{item?.name ?? (shownGear ? 'Sem peça' : '—')}</strong>
               {item && <span className={isPreview ? 'orange' : 'muted'}>{isPreview ? 'Prévia' : 'Equipado'}</span>}
-            </ButtonBase>
+            </button>
           </li>
         })}</ul>
       </div>
@@ -230,14 +236,14 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
         <p className="orange" role="status">{preview && 'Prévia: ' + preview.name}</p>
         {preview && <p className="muted">{preview.owned ? 'No inventário' : preview.unlock.progressText}</p>}
         {preview && <div className="row">
-          {!preview.owned && preview.unlock.met && preview.acquisition === 'reward' && <Button variant="contained" disabled={mutation.isPending} onClick={() => run({ action: 'buy', id: preview.id })}>Resgatar recompensa</Button>}
-          {!preview.owned && preview.acquisition === 'purchase' && <Button variant="contained" disabled={mutation.isPending || !preview.unlock.met || coins === undefined || coins < preview.priceCoins}
+          {!preview.owned && preview.unlock.met && preview.acquisition === 'reward' && <Button variant="default" disabled={mutation.isPending} onClick={() => run({ action: 'buy', id: preview.id })}>Resgatar recompensa</Button>}
+          {!preview.owned && preview.acquisition === 'purchase' && <Button variant="default" disabled={mutation.isPending || !preview.unlock.met || coins === undefined || coins < preview.priceCoins}
             onClick={() => run({ action: 'buy', id: preview.id })}>Comprar por {number.format(preview.priceCoins)} moedas</Button>}
-          {preview?.owned && !preview.equipped && <Button variant="contained" disabled={mutation.isPending} onClick={() => {
+          {preview?.owned && !preview.equipped && <Button variant="default" disabled={mutation.isPending} onClick={() => {
             equipmentHeading.current?.focus()
             run({ action: 'equip', id: preview.id })
           }}>Equipar no mascote</Button>}
-          <Button variant="outlined" onClick={clearPreview}>Limpar prévia</Button>
+          <Button variant="outline" onClick={clearPreview}>Limpar prévia</Button>
         </div>}
       </div>
     </section>
@@ -262,8 +268,8 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
         return <div key={character} className="surface inset overview">
           <h3>{character}</h3>
           {saved ? <><p>{Object.values(saved.gear).filter(Boolean).length}/4 peças salvas</p>
-            <Button variant="outlined" disabled={mutation.isPending} onClick={() => run({ action: 'apply', id: saved.id })}>Equipar conjunto {character}</Button></> :
-            <Button variant="outlined" disabled={mutation.isPending || items.isPending || loadouts.isPending || !items.data || !loadouts.data} onClick={() => {
+            <Button variant="outline" disabled={mutation.isPending} onClick={() => run({ action: 'apply', id: saved.id })}>Equipar conjunto {character}</Button></> :
+            <Button variant="outline" disabled={mutation.isPending || items.isPending || loadouts.isPending || !items.data || !loadouts.data} onClick={() => {
               if (!draft.current || draft.current.name !== title) draft.current = { id: crypto.randomUUID(), name: title }
               run({ action: 'save', ...draft.current })
             }}>Salvar conjunto {character}</Button>}
@@ -273,78 +279,82 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
         if (!draft.current || draft.current.name !== name) draft.current = { id: crypto.randomUUID(), name }
         run({ action: 'save', ...draft.current })
       })}>
-        <TextField {...nameInput} inputRef={ref} label="Nome do conjunto" size="small" error={!!form.formState.errors.name}
-          helperText={form.formState.errors.name?.message} slotProps={{ htmlInput: { maxLength: 60 } }} />
-        <Button type="submit" variant="outlined" disabled={mutation.isPending || items.isPending || loadouts.isPending}>Salvar equipamento atual</Button>
+        <label className="profile-field">Nome do conjunto
+          <Input {...nameInput} ref={ref} maxLength={60} aria-invalid={!!form.formState.errors.name} aria-describedby={form.formState.errors.name ? 'gear-name-error' : undefined} />
+          {form.formState.errors.name && <small id="gear-name-error" className="field-error">{form.formState.errors.name.message}</small>}
+        </label>
+        <Button type="submit" variant="outline" disabled={mutation.isPending || items.isPending || loadouts.isPending}>Salvar equipamento atual</Button>
       </form>
       {loadouts.data?.length === 0 && <p>Nenhum conjunto salvo.</p>}
       {loadouts.data?.map(item => <article key={item.id} className="surface inset rpg-row"><h3>{item.name}</h3><div className="row">
-        <Button variant="outlined" disabled={mutation.isPending} onClick={() => run({ action: 'apply', id: item.id })}>Equipar conjunto</Button>
-        <Button color="error" disabled={mutation.isPending} onClick={() => run({ action: 'delete', id: item.id })}>Excluir conjunto</Button>
+        <Button variant="outline" disabled={mutation.isPending} onClick={() => run({ action: 'apply', id: item.id })}>Equipar conjunto</Button>
+        <Button variant="destructive" disabled={mutation.isPending} onClick={() => run({ action: 'delete', id: item.id })}>Excluir conjunto</Button>
       </div></article>)}
     </section>
-    <Tabs value={tab} onChange={(_, value: 'catalog' | 'sets') => setTab(value)} aria-label="Seções do Arsenal">
-      <Tab id="gear-tab-catalog" aria-controls="gear-catalog" label="Catálogo" value="catalog" />
-      <Tab id="gear-tab-sets" aria-controls="gear-sets" label="Conjuntos" value="sets" />
-    </Tabs>
-    <div className="view" id="gear-catalog" role="tabpanel" aria-labelledby="gear-tab-catalog" hidden={tab !== 'catalog'}>
+    <Tabs value={tab} onValueChange={value => { if (value === 'catalog' || value === 'sets') setTab(value) }}>
+      <TabsList aria-label="Seções do Arsenal">
+        <TabsTrigger id="gear-tab-catalog" aria-controls="gear-catalog" value="catalog">Catálogo</TabsTrigger>
+        <TabsTrigger id="gear-tab-sets" aria-controls="gear-sets" value="sets">Conjuntos</TabsTrigger>
+      </TabsList>
+    <TabsContent value="catalog" className="view" id="gear-catalog" aria-labelledby="gear-tab-catalog">
       <section className="surface catalog-filter" aria-label="Filtros de equipamentos">
-        <TextField label="Buscar equipamento" value={search} onChange={event => {setSearch(event.target.value); setPage(1)}} fullWidth size="small" />
+        <label className="profile-field">Buscar equipamento<Input value={search} onChange={event => {setSearch(event.target.value); setPage(1)}} /></label>
         <div className="filter-row" role="group" aria-label="Tipo de equipamento">
-          <Button variant={slot === 'all' ? 'contained' : 'outlined'} aria-pressed={slot === 'all'} onClick={() => {setSlot('all'); setPage(1)}}>Todos</Button>
-          {(Object.keys(slots) as Slot[]).map(id => <Button key={id} id={'gear-filter-' + id} variant={slot === id ? 'contained' : 'outlined'} aria-pressed={slot === id} onClick={() => {setSlot(id); setPage(1)}}>{slots[id]}</Button>)}
+          <Button variant={slot === 'all' ? 'default' : 'outline'} aria-pressed={slot === 'all'} onClick={() => {setSlot('all'); setPage(1)}}>Todos</Button>
+          {(Object.keys(slots) as Slot[]).map(id => <Button key={id} id={'gear-filter-' + id} variant={slot === id ? 'default' : 'outline'} aria-pressed={slot === id} onClick={() => {setSlot(id); setPage(1)}}>{slots[id]}</Button>)}
         </div>
         <div className="rpg-grid">
-          <TextField label="Trilha" select size="small" value={effectiveTrack} onChange={event => {setTrack(event.target.value as Track); setPage(1)}}>
-            <MenuItem value="all">{preferences.mixed ? 'Ambas as trilhas' : 'Trilha e iniciais'}</MenuItem><MenuItem value="rank_cacador" disabled={!preferences.mixed && characterTrack !== 'rank_cacador'}>Caçador</MenuItem><MenuItem value="reino_murim" disabled={!preferences.mixed && characterTrack !== 'reino_murim'}>Murim</MenuItem><MenuItem value="inicial">Inicial</MenuItem>
-          </TextField>
-          <TextField label="Ordenar por" select size="small" value={order} onChange={event => {setOrder(event.target.value as Order); setPage(1)}}>
-            <MenuItem value="catalog">Catálogo</MenuItem><MenuItem value="price">Menor preço</MenuItem><MenuItem value="xp">Maior XP</MenuItem><MenuItem value="coins">Mais moedas</MenuItem><MenuItem value="boss">Dano em chefes</MenuItem>
-          </TextField>
-          <TextField label="Raridade" select size="small" value={rarity} onChange={event => {setRarity(event.target.value); setPage(1)}}>
-            <MenuItem value="all">Todas</MenuItem>{['Comum', 'Raro', 'Épico', 'Lendário'].map(label => <MenuItem key={label} value={label}>{label}</MenuItem>)}
-          </TextField>
-          <TextField label="Mostrar" select size="small" value={ownership} onChange={event => {setOwnership(event.target.value); setPage(1)}}>
-            <MenuItem value="all">Catálogo completo</MenuItem><MenuItem value="owned">Meus equipamentos</MenuItem><MenuItem value="available">Liberados para compra</MenuItem><MenuItem value="rewards">Recompensas disponíveis</MenuItem>
-          </TextField>
-          <TextField label="Conjunto" select size="small" value={set} onChange={event => {setSet(event.target.value); setPage(1)}}>
-            <MenuItem value="all">Todos</MenuItem>{EQUIPMENT_SETS.map(item => <MenuItem key={item.id} value={item.id}>{item.name}</MenuItem>)}
-          </TextField>
+          <label className="profile-field">Trilha<NativeSelect value={effectiveTrack} onChange={event => {setTrack(event.target.value as Track); setPage(1)}}>
+            <option value="all">{preferences.mixed ? 'Ambas as trilhas' : 'Trilha e iniciais'}</option><option value="rank_cacador" disabled={!preferences.mixed && characterTrack !== 'rank_cacador'}>Caçador</option><option value="reino_murim" disabled={!preferences.mixed && characterTrack !== 'reino_murim'}>Murim</option><option value="inicial">Inicial</option>
+          </NativeSelect></label>
+          <label className="profile-field">Ordenar por<NativeSelect value={order} onChange={event => {setOrder(event.target.value as Order); setPage(1)}}>
+            <option value="catalog">Catálogo</option><option value="price">Menor preço</option><option value="xp">Maior XP</option><option value="coins">Mais moedas</option><option value="boss">Dano em chefes</option>
+          </NativeSelect></label>
+          <label className="profile-field">Raridade<NativeSelect value={rarity} onChange={event => {setRarity(event.target.value); setPage(1)}}>
+            <option value="all">Todas</option>{['Comum', 'Raro', 'Épico', 'Lendário'].map(label => <option key={label} value={label}>{label}</option>)}
+          </NativeSelect></label>
+          <label className="profile-field">Mostrar<NativeSelect value={ownership} onChange={event => {setOwnership(event.target.value); setPage(1)}}>
+            <option value="all">Catálogo completo</option><option value="owned">Meus equipamentos</option><option value="available">Liberados para compra</option><option value="rewards">Recompensas disponíveis</option>
+          </NativeSelect></label>
+          <label className="profile-field">Conjunto<NativeSelect value={set} onChange={event => {setSet(event.target.value); setPage(1)}}>
+            <option value="all">Todos</option>{EQUIPMENT_SETS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </NativeSelect></label>
         </div>
-        <div className="arsenal-results"><p role="status">{filtered?.length ?? 0} de {items.data?.length ?? 0} equipamentos</p><Button variant="outlined" onClick={resetFilters}>Limpar filtros</Button></div>
+        <div className="arsenal-results"><p role="status">{filtered?.length ?? 0} de {items.data?.length ?? 0} equipamentos</p><Button variant="outline" onClick={resetFilters}>Limpar filtros</Button></div>
       </section>
       {items.isPending && <p role="status">Carregando arsenal…</p>}
       {filtered?.length === 0 && <p role="status">Nenhum equipamento nesta seleção.</p>}
       <div className="workout-grid arsenal-cards">{visibleItems?.map(item => <article className={'surface workout-card' + (item.equipped ? ' fulfilled' : '')} aria-label={item.name} key={item.id}>
         <div className="arsenal-card-meta"><small className="gear-rarity mono">{slots[item.slot]} · {item.rarity} · {(() => { const kind = catalog.get(item.id)?.requirement.tipo; return kind === 'rank_cacador' || kind === 'reino_murim' || kind === 'inicial' ? trackLabels[kind] : '—' })()}</small>
-          {item.equipped && <span className="green">Equipado</span>}{item.acquisition === 'reward' && !item.owned && <Chip size="small" label="Recompensa de marco" color="success" variant="outlined" /> }</div><h2>{item.name}</h2>
+          {item.equipped && <span className="green">Equipado</span>}{item.acquisition === 'reward' && !item.owned && <Badge className="gear-reward-badge">Recompensa de marco</Badge> }</div><h2>{item.name}</h2>
         <div className="equipment-card-art"><EquipmentArt id={item.id} /></div>
         <p>{item.description}</p><p className="orange">{item.powerBonusLabel}</p>
         {!item.owned && <p>{item.unlock.progressText}</p>}
         {!item.owned && item.acquisition === 'purchase' && <p>{number.format(item.priceCoins)} moedas{item.unlock.met && coins !== undefined && coins < item.priceCoins ? ' · Saldo insuficiente' : ''}</p>}
         <div className="row">
-          <Button variant="outlined" aria-pressed={previewId === item.id} onClick={event => showPreview(item.id, event.currentTarget)}>Visualizar</Button>
+          <Button variant="outline" aria-pressed={previewId === item.id} onClick={event => showPreview(item.id, event.currentTarget)}>Visualizar</Button>
           {!item.equipped && (item.owned ?
-            <Button variant="outlined" disabled={mutation.isPending} onClick={() => run({ action: 'equip', id: item.id })}>Equipar</Button> :
-            item.acquisition === 'reward' ? (item.unlock.met && <Button variant="contained" disabled={mutation.isPending} onClick={() => run({ action: 'buy', id: item.id })}>Resgatar recompensa</Button>) :
-            <Button variant="outlined" disabled={mutation.isPending || !item.unlock.met || coins === undefined || coins < item.priceCoins}
+            <Button variant="outline" disabled={mutation.isPending} onClick={() => run({ action: 'equip', id: item.id })}>Equipar</Button> :
+            item.acquisition === 'reward' ? (item.unlock.met && <Button variant="default" disabled={mutation.isPending} onClick={() => run({ action: 'buy', id: item.id })}>Resgatar recompensa</Button>) :
+            <Button variant="outline" disabled={mutation.isPending || !item.unlock.met || coins === undefined || coins < item.priceCoins}
               onClick={() => run({ action: 'buy', id: item.id })}>Comprar por {number.format(item.priceCoins)} moedas</Button>)}
         </div>
       </article>)}</div>
-      {pageCount > 1 && <Pagination className="arsenal-pagination" count={pageCount} page={activePage} onChange={(_, next) => {
+      {pageCount > 1 && <Pagination className="arsenal-pagination" count={pageCount} page={activePage} onChange={next => {
         setPage(next)
         document.getElementById('gear-tab-catalog')?.focus()
-      }} getItemAriaLabel={(type, p, selected) => type === 'page' ? (selected ? 'Página atual ' : 'Ir para página ') + p : ({ first: 'Primeira página', last: 'Última página', next: 'Próxima página', previous: 'Página anterior', 'start-ellipsis': 'Páginas anteriores', 'end-ellipsis': 'Mais páginas' })[type]} />}
-    </div>
-    <div className="workout-grid" id="gear-sets" role="tabpanel" aria-labelledby="gear-tab-sets" hidden={tab !== 'sets'}>
+      }} />}
+    </TabsContent>
+    <TabsContent value="sets" className="workout-grid" id="gear-sets" aria-labelledby="gear-tab-sets">
       {EQUIPMENT_SETS.map(item => <article key={item.id} className="surface workout-card">
         <h2>{item.name}</h2><p>{item.description}</p><p>2 peças · {item.twoPieceBonus.label}</p>
         {item.fourPieceBonus && <p>4 peças · {item.fourPieceBonus.label}</p>}
-        <Button variant="outlined" onClick={() => {
+        <Button variant="outline" onClick={() => {
           resetFilters(); setSet(item.id); setTab('catalog')
           requestAnimationFrame(() => document.getElementById('gear-tab-catalog')?.focus())
         }}>Ver peças de {item.name}</Button>
       </article>)}
-    </div>
+    </TabsContent>
+    </Tabs>
   </section>
 }
