@@ -1,15 +1,18 @@
 # Murim CI
 
-Dois jobs em paralelo:
-- Aplicação: PostgreSQL descartável inicializado por Alembic, oráculos RPG, Ruff, pytest, auditoria Python via pip-audit sobre o lockfile, Docker FastAPI, auditoria frontend, contratos, TypeScript, build e Playwright desktop/mobile.
-- Android: testes unitários Kotlin e compilação APK.
+## Workflows independentes
 
-A rotina de backup PostgreSQL criptografado continua independente, condicionada às variáveis já existentes. Não altere a proteção da main. Testes nunca usam produção.
+| Workflow | Responsabilidade |
+| --- | --- |
+| backend-ci.yml | PostgreSQL descartável, oráculos RPG, Alembic, Ruff, pytest, pip-audit, Docker, backup e restauração de teste. |
+| frontend-ci.yml | OpenAPI, Bun Audit, Biome, TypeScript, build e Playwright desktop/mobile. |
+| android-ci.yml | Kotlin, testes unitários, emulador Health Connect e APK debug. |
+| arsenal-v3-ci.yml | Catálogo, economia, downgrade/upgrade Alembic, persistência e navegador com V3 ativo. |
+| avatar-v3-ci.yml | Blender, geometria, compressão GLB, prévia e integração com assets reais. |
 
+Frontend CI centraliza lint e typecheck em pushes e PRs. Os workflows V3 preservam build e testes de navegador específicos; quando acionados manualmente, executam também as verificações estáticas para manter autonomia. O Arsenal mantém o artefato OpenAPI; o Avatar usa o contrato versionado validado pelo Frontend CI. Não excluir esses testes por mudança de filtros sem garantir a execução da CI responsável.
 
-O job de aplicação executa também `bun run lint` (Biome 2.2.6 via bunx) antes do typecheck e build do frontend, com foco em regras React. O arquivo OpenAPI gerado não é lintado.
-
-O job Android mantém testes unitários e build debug, além de testes Compose instrumentados em emulador API 35 e artefatos de capturas sintéticas e APK de CI (origem fictícia). Não há acesso a credenciais ou ao banco real.
+O Android usa origem fictícia no APK e fixtures sintéticas. A rotina de backup PostgreSQL criptografado continua independente. Não altere a proteção da main. Testes nunca usam produção.
 
 ## Verificações do Arsenal
 
@@ -23,7 +26,7 @@ node scripts/check-arsenal-economy.mjs
 
 O primeiro script valida catálogo, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
 
-A CI principal dispara em pushes para main e feature/arsenal-104, PRs para main e execução manual. Consulte o SHA exato em [Actions](https://github.com/DNL-8/Carbon/actions). A revisão GLB integrada em `e55aec8` tem [CI principal 46174423506](https://github.com/DNL-8/Carbon/actions/runs/46174423506). Não declarar aprovação antes de confirmar os dois jobs. CI não implica deploy nem homologação real.
+Backend, frontend e Android disparam em pushes para main e feature/**, PRs para main e execução manual. Os workflows V3 aplicam filtros em pushes e executam em PRs para main e execução manual. Confirme os cinco workflows no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
 
 ## Evidências visuais de homologação
 

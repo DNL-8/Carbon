@@ -185,14 +185,20 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - name: Compilar e testar integração 3D
+      - name: Instalar dependências web
+        working-directory: frontend
+        run: bun install --frozen-lockfile
+      - name: Verificações estáticas em execução manual
+        if: github.event_name == 'workflow_dispatch'
         working-directory: frontend
         run: |
-          bun install --frozen-lockfile
           bun run generate:api
           git diff --exit-code -- lib/api.generated.ts
           bun run lint
           bun run typecheck
+      - name: Compilar e testar integração 3D
+        working-directory: frontend
+        run: |
           bun run build
           bunx playwright install --with-deps chromium
           bunx playwright test tests/avatar-v3-integration.spec.ts tests/arsenal-v3.spec.ts tests/avatar-v3-homologation.spec.ts

@@ -1,6 +1,6 @@
 # Carbon — Murim | Instruções para agentes
 
-Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em Murim, destinado a dois usuários. Priorize simplicidade, segurança, desempenho, baixo custo e manutenção. Este arquivo orienta o Codex e outros agentes a trabalhar no repositório, inclusive no Windows com PowerShell.
+Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em Murim, destinado inicialmente a dez usuários. Priorize simplicidade, segurança, desempenho, baixo custo e manutenção. Este arquivo orienta o Codex e outros agentes a trabalhar no repositório, inclusive no Windows com PowerShell.
 
 ## 1. Regras de trabalho
 
@@ -117,7 +117,7 @@ Verifique a lista de skills disponíveis na sessão e os diretórios reais do am
 
 ## 8. Testes, CI e homologação
 
-- Mantenha o fluxo centralizado descrito em [docs/ci.md](docs/ci.md): um job de aplicação e um job Android. Preserve o workflow independente de backup PostgreSQL e a proteção da branch principal.
+- Mantenha os workflows independentes de backend, frontend, Android, Arsenal V3 e Avatar V3 descritos em [docs/ci.md](docs/ci.md). Centralize verificações estáticas web no Frontend CI sem remover builds ou testes específicos V3; mantenha as verificações estáticas também nas execuções manuais especializadas. Preserve o workflow independente de backup PostgreSQL e a proteção da branch principal.
 - Execute os testes proporcionais à mudança: tipagem, build e Playwright na web; Ruff e pytest no backend; testes unitários e build Gradle no Android. Use as verificações completas de CI quando a alteração atravessar contratos ou afetar funções críticas.
 - Preserve auditoria de dependências, contratos OpenAPI, oráculos RPG, integridade das migrations, autenticação, autorização, isolamento de dados, acessibilidade e funcionalidades críticas. Evite verificações redundantes; não invente scripts de lint inexistentes.
 - Testes web e de integração devem usar PostgreSQL descartável em loopback e provedores simulados para Google, Gemini e Strava. Use exclusivamente dados sintéticos.
