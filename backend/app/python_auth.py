@@ -17,6 +17,7 @@ from .strava_config import web_origin
 
 GOOGLE = "https://accounts.google.com"
 TTL = 604800
+MAX_GOOGLE_USERS = 10
 
 
 def config(settings):
@@ -27,6 +28,7 @@ def config(settings):
             or not settings.google_client_id or not settings.google_client_secret
             or len(settings.python_auth_secret) < 32
             or (not users and not settings.google_open_signup)
+            or len(users) > MAX_GOOGLE_USERS
             or len(set(users.values())) != len(users)
             or any(not sub or sub != sub.strip() or not uid or uid != uid.strip()
                    for sub, uid in users.items())):
@@ -100,6 +102,13 @@ def provision_google(conn, claims):
     if conn.execute(text("SELECT id FROM auth_user WHERE lower(email)=:email"),
                     {"email": email}).first():
         raise HTTPException(403, "Conta existente precisa de vinculo verificado")
+    # Serialize new registrations across different Google subjects.
+    # Existing linked users may still sign in when capacity is reached.
+    conn.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))"),
+                 {"key": "murim-google:registration-capacity"})
+    count = conn.execute(text("SELECT count(*) FROM auth_user")).scalar_one()
+    if count >= MAX_GOOGLE_USERS:
+        raise HTTPException(403, "Limite de usuarios atingido")
     uid = "google-" + secrets.token_hex(24)
     name = claims.get("name")
     name = name.strip()[:200] if isinstance(name, str) else ""

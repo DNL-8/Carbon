@@ -4,10 +4,12 @@ import { useState } from 'react'
 import { Alert, Button } from '@mui/material'
 import { authRequest, errorMessage } from '../lib/auth'
 import { Glyph } from './glyph'
+import { VisitorDemo } from './visitor-demo'
 
 export function Login() {
   const [error, setError] = useState('')
   const [social, setSocial] = useState(false)
+  const [visitor, setVisitor] = useState(false)
 
   async function google() {
     setSocial(true); setError('')
@@ -18,6 +20,8 @@ export function Login() {
       window.location.assign(target.href)
     } catch (cause) { setError(errorMessage(cause)); setSocial(false) }
   }
+
+  if(visitor) return <VisitorDemo onExit={()=>setVisitor(false)} />
 
   return <main className="auth-page"><div className="auth-card">
     <section aria-labelledby="auth-title" className="auth-intro">
@@ -33,8 +37,10 @@ export function Login() {
     <section aria-labelledby="auth-access" className="auth-panel">
       <div><h2 id="auth-access">Acessar o Murim</h2><p>Entre para continuar sua jornada.</p></div>
       <Button className="google-button" onClick={google} disabled={social} fullWidth><b aria-hidden="true">G</b>{social ? 'Conectando…' : 'Entrar com Google'}</Button>
+      <Button variant="outlined" disabled={social} onClick={()=>setVisitor(true)} fullWidth>Entrar como visitante</Button>
       {error && <Alert severity="error" onClose={() => setError('')}>{error}</Alert>}
-      <p>Somente as duas contas Google autorizadas têm acesso.</p>
+      <p>Acesso completo limitado a 10 usuários autorizados pelo Google.</p>
+      <p>Visitantes podem explorar o aplicativo com dados de demonstração.</p>
     </section>
   </div></main>
 }

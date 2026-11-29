@@ -192,3 +192,39 @@ def test_open_signup_postgres(monkeypatch):
             conn.execute(text("DELETE FROM auth_user WHERE email IN (:first,:second)"),
                          {"first": claims["email"], "second": second["email"]})
         db.dispose()
+
+
+def test_capacity_rejects_new_google_subject():
+    from unittest.mock import Mock
+
+    conn = Mock()
+    conn.execute.side_effect = [
+        Mock(), Mock(**{"scalars.return_value.all.return_value": []}),
+        Mock(**{"first.return_value": None}), Mock(),
+        Mock(**{"scalar_one.return_value": 10}),
+    ]
+    with pytest.raises(HTTPException) as exc:
+        python_auth.provision_google(conn, {"sub": "new", "email": "new@example.test"})
+    assert exc.value.status_code == 403
+    queries = [str(call.args[0]) for call in conn.execute.call_args_list]
+    assert "pg_advisory_xact_lock" in queries[3]
+    assert "count(*) FROM auth_user" in queries[4]
+    assert not any("INSERT" in query for query in queries)
+
+
+def test_capacity_preserves_linked_account():
+    from unittest.mock import Mock
+
+    conn = Mock()
+    conn.execute.side_effect = [
+        Mock(), Mock(**{"scalars.return_value.all.return_value": ["existing"]}),
+    ]
+    assert python_auth.provision_google(conn, {"sub": "old", "email": "old@example.test"}) == "existing"
+
+
+def test_manual_capacity():
+    users = {f"sub-{index}": f"existing-{index}" for index in range(10)}
+    assert python_auth.config(settings().model_copy(update={"google_users": users})) == (ORIGIN, users)
+    with pytest.raises(HTTPException) as exc:
+        python_auth.config(settings().model_copy(update={"google_users": {**users, "extra": "extra"}}))
+    assert exc.value.status_code == 503
