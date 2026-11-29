@@ -176,3 +176,18 @@ Tentativas no Caçador Econômico: decimação de geometria soldada com reconstr
 ## LOD Médio — candidato geométrico Caçador
 
 Novo teste sobre superfície soldada do GLB rigado, VTK DecimatePro com ângulo de 30°, preservação de topologia e remoção de 22 faces coincidentes com orientação oposta. Resultado geométrico persistido em NPZ: 81.978 triângulos, 40.996 vértices, zero arestas abertas, zero arestas não manifold, zero conflitos de orientação e zero faces degeneradas (área <= 1e-12). SHA256 NPZ: `12bd96aa7a3d1cb9a400ee6ee1cec05cf94e84e7f36cd744a6712af39a12a490`. Revalidação independente dos arrays concluída. Apenas geometria: sem UV, texturas, pesos ou GLB runtime neste candidato. Não confundir com homologação do perfil Médio. Caçador Econômico com ângulo 90° chegou a 36.654 faces após remoção de 346, 0 abertas e 3 não manifold; rejeitado. Execução atingiu limite de tempo antes de concluir os demais ensaios. Próximo gate: transferência/baking de UV e PBR e pesos da fonte, validação Blender e continuação dos três candidatos geométricos restantes. Sem alteração dos ativos de produção, sem gastos adicionais e sem nova CI.
+
+## Retopologia dos quatro LODs inferiores — geometria e transferência de pesos
+
+Reaproveitados GLBs Alto reparados para simplificação VTK DecimatePro. Ângulo 25° resolveu Murim Médio e Caçador Econômico. Murim Econômico exigiu remoção de 68 faces coincidentes e troca local de diagonal em duas faces (ângulo 30°). O Caçador Médio anterior foi revalidado. Todos os vértices retidos correspondem exatamente a posições da fonte rigada; transferidos joints/pesos da fonte, sem interpolação. Duplicatas por costura da fonte têm pesos idênticos. Removidos vértices sem uso nos NPZ ponderados.
+
+| Estilo | Perfil | Triângulos | Vértices usados | Arestas abertas / não manifold | Faces degeneradas | Erro máx. soma pesos |
+|---|---|---:|---:|---:|---:|---:|
+| Murim | Médio | 81986 | 40907 | 0 / 0 | 0 | 1,19e-7 |
+| Murim | Econômico | 36932 | 18380 | 0 / 0 | 0 | 1,19e-7 |
+| Caçador | Médio | 81978 | 40986 | 0 / 0 | 0 | 1,79e-7 |
+| Caçador | Econômico | 36954 | 18473 | 0 / 0 | 0 | 1,79e-7 |
+
+Todos também têm zero conflitos de orientação, nomes dos 21 joints, matrizes inverse bind e até quatro influências normalizadas. SHA256 dos NPZ ponderados: Murim Médio 62e4333df643cb90aaae4dc1642eb6079178d479bf4918a0fba2747f053e4363; Murim Econômico 677bf314d97bfebcb1c53d9f0f4d5186d0bf0aaf745c7d3de009c6e9d2fc81e8; Caçador Médio 1524e18d2a8556fb4d1a6c79030c1691a7134a81aa553fdbd2ae12001ebfbe2a; Caçador Econômico 802da19864873ecaf306160fa586b5892547a7b4efac73a3738f341673110ee3. Entrega privada carbon_retopology_weighted.zip inclui NPZs, relatório e scripts; integridade ZIP verificada.
+
+8/8 candidatos passaram na checagem de arestas; os quatro perfis inferiores são somente NPZs geométricos com pesos, ainda sem UV ou PBR transferidos. Não são GLBs finais. Checagem de arestas não certifica auto-interseções, singularidades de vértices ou deformações. Próximo gate: unwrap/baking dos três mapas PBR, validação visual no Blender, rig canônico, modularização, morphs, compressão e CI. Sem alteração de runtime ou publicação de binários; sem novos gastos.
