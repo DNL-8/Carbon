@@ -2,29 +2,6 @@ name: Avatar V3 · CI PC
 on:
   push:
     branches: ['main', 'feature/**']
-    paths:
-      - 'frontend/experiments/avatar-v3/anatomy.py'
-      - 'frontend/experiments/avatar-v3/rig.py'
-      - 'frontend/experiments/avatar-v3/lod.py'
-      - 'frontend/experiments/avatar-v3/validate_mesh.py'
-      - 'frontend/experiments/avatar-v3/preview.html'
-      - 'frontend/experiments/avatar-v3/desktop.spec.ts'
-      - 'frontend/experiments/avatar-v3/playwright.config.ts'
-      - 'frontend/experiments/avatar-v3/package_assets.py'
-      - 'frontend/components/avatar-v3-preview.tsx'
-      - 'frontend/proxy.ts'
-      - 'frontend/lib/avatar-v3-visual.ts'
-      - 'frontend/lib/avatar-v3-pose.ts'
-      - 'frontend/lib/avatar-v3-energy.ts'
-      - 'frontend/lib/avatar-v3-materials.ts'
-      - 'frontend/lib/avatar-v3-skin-mask.ts'
-      - 'frontend/lib/avatar-v3-quality.ts'
-      - 'frontend/lib/avatar-v3-performance.ts'
-      - 'frontend/components/arsenal-v3.tsx'
-      - 'frontend/tests/avatar-v3-integration.spec.ts'
-      - 'frontend/tests/avatar-v3-homologation.spec.ts'
-      - 'frontend/tests/provider.py'
-      - '.github/workflows/avatar-v3-ci.yml'
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -34,7 +11,13 @@ concurrency:
   group: avatar-v3-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  changes:
+    uses: ./.github/workflows/ci-changes.yml
+    with:
+      scope: avatar
   anatomy:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

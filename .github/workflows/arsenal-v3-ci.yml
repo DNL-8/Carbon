@@ -2,34 +2,6 @@ name: Arsenal V3 · catálogo experimental
 on:
   push:
     branches: ['main', 'feature/**']
-    paths:
-      - 'frontend/experiments/avatar-v3/arsenal-v3-*.json'
-      - 'frontend/experiments/avatar-v3/validate_arsenal.py'
-      - 'frontend/experiments/avatar-v3/simulate_economy.py'
-      - 'backend/app/data/progression.json'
-      - 'backend/app/data/equipment.json'
-      - 'backend/app/equipment_v3.py'
-      - 'backend/app/arsenal*.py'
-      - 'backend/app/schema.py'
-      - 'backend/app/config.py'
-      - 'backend/app/main.py'
-      - 'frontend/components/arsenal*.tsx'
-      - 'frontend/components/murim.tsx'
-      - 'frontend/lib/api.generated.ts'
-      - 'frontend/app/api/**'
-      - 'frontend/tests/arsenal-v3.spec.ts'
-      - 'frontend/playwright.config.ts'
-      - 'backend/app/data/equipment_v3.json'
-      - 'backend/tests/test_arsenal_v3_routes.py'
-      - 'backend/migrations/versions/**'
-      - 'backend/tests/test_arsenal_v3_postgres.py'
-      - 'backend/app/equipment.py'
-      - 'backend/app/completion.py'
-      - 'backend/app/training_progress.py'
-      - 'frontend/proxy.ts'
-      - 'backend/app/progression.py'
-      - 'backend/tests/test_equipment_v3.py'
-      - '.github/workflows/arsenal-v3-ci.yml'
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -39,7 +11,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
+  changes:
+    uses: ./.github/workflows/ci-changes.yml
+    with:
+      scope: arsenal
   catalog:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

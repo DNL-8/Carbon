@@ -26,7 +26,7 @@ node scripts/check-arsenal-economy.mjs
 
 O primeiro script valida catálogo, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
 
-Backend, frontend e Android disparam em pushes para main e feature/**, PRs para main e execução manual. Os workflows V3 aplicam filtros em pushes e executam em PRs para main e execução manual. Confirme os cinco workflows no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
+Os cinco workflows disparam em pushes para main e feature/**, PRs para main e execução manual. O workflow reutilizável `ci-changes.yml` avalia o diff completo de pushes em feature: documentação isolada não inicia as suítes pesadas; alterações exclusivamente em android/ iniciam apenas Android; demais caminhos executam todas as suítes por segurança, inclusive dependências compartilhadas. PRs, main e execução manual sempre executam todas as verificações do workflow acionado. Push inicial ou diff indisponível executa por segurança. Confira todos os cinco workflows e jobs obrigatórios no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
 
 ## Evidências visuais de homologação
 

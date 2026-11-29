@@ -6,9 +6,9 @@
 
 **Treine no mundo real, evolua seu personagem no jogo.**
 
-[![Murim CI](https://github.com/DNL-8/Carbon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/ci.yml)
+[![backend CI](https://github.com/DNL-8/Carbon/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/backend-ci.yml) [![frontend CI](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml) [![android CI](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml) [![arsenal CI](https://github.com/DNL-8/Carbon/actions/workflows/arsenal-v3-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/arsenal-v3-ci.yml) [![avatar CI](https://github.com/DNL-8/Carbon/actions/workflows/avatar-v3-ci.yml/badge.svg?branch=main)](https://github.com/DNL-8/Carbon/actions/workflows/avatar-v3-ci.yml)
 
-[Acessar aplicativo](https://carbon-web-nine.vercel.app) · [Funcionalidades](#funcionalidades) · [Arquitetura](#arquitetura) · [Como rodar](#como-rodar-localmente) · [Testes](#testes-e-qualidade) · [Status](#status-do-projeto) · [Documentação](#documentação)
+[Acessar aplicativo](https://carbon-web-nine.vercel.app) · [Funcionalidades](#funcionalidades) · [Arquitetura](#arquitetura) · [Como rodar](#como-rodar-localmente) · [Testes](#testes-e-qualidade) · [Status](#status-do-projeto) · [Documentação](#documentação) · [Mapa mental](docs/mapa-mental/README.md)
 
 </div>
 
@@ -16,7 +16,7 @@
 
 Aplicação web e Android de treinos, saúde e progressão de personagem, inspirada no universo Murim. As atividades físicas alimentam duas trilhas de evolução, a de **Caçador (XP)** e a de **cultivo (Qi)**, com batalhas, missões e acompanhamento de recuperação.
 
-O projeto é de uso privado, feito para duas pessoas, com foco em simplicidade, desempenho, segurança, baixo custo e manutenção. O cadastro é fechado por padrão; GOOGLE_OPEN_SIGNUP=true permite cadastro automático com Google verificado, sem lista manual. Não há login por senha nem modo visitante.
+O projeto é de uso privado, destinado inicialmente a dez usuários, com foco em simplicidade, desempenho, segurança, baixo custo e manutenção. O cadastro é fechado por padrão; GOOGLE_OPEN_SIGNUP=true permite cadastro automático com Google verificado, sem lista manual. Não há login por senha nem modo visitante.
 
 ## Funcionalidades
 

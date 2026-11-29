@@ -18,7 +18,13 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    uses: ./.github/workflows/ci-changes.yml
+    with:
+      scope: backend
   backend:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     name: Backend · FastAPI
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -18,7 +18,13 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    uses: ./.github/workflows/ci-changes.yml
+    with:
+      scope: android
   android:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     name: Android · testes e APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
