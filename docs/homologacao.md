@@ -47,7 +47,7 @@ Seguir [python-auth-cutover.md](python-auth-cutover.md).
 
 ## 6. Arsenal V2
 
-- [ ] Confirmar 104 peças (26 por slot), dez conjuntos, 51 itens de cada trilha e dois iniciais; comparar inventário e conjuntos existentes, sem remover IDs antigos.
+- [ ] Confirmar no V2 legado 104 peças (26 por slot), dez conjuntos, 51 itens de cada trilha e dois iniciais; comparar inventário e conjuntos existentes, sem remover IDs antigos.
 - [ ] Conferir resgate de marcos já atingidos (15 no total), sem duplicação, cobrança ou equipamento automático; testar requisito não atingido e saldo insuficiente em compra.
 - [ ] Testar requisições simultâneas e repetidas em banco descartável; confirmar isolamento, débito único de compras e preservação do equipamento atual.
 - [ ] Conferir os bônus de 2 e 4 peças, filtros por trilha/slot/raridade/conjunto/posse, ordenação, paginação, busca sem acentos e comparação de prévia.
@@ -91,3 +91,12 @@ Provedores reais, aparelho Android físico, revisão visual de capturas e mediç
 ## 11. Avatar V2 integrado — 28/11/2026
 
 A revisão `c36846f` passou nos quatro jobs da [CI 46173361553](https://github.com/DNL-8/Carbon/actions/runs/46173361553); [transferência 46174356809](https://github.com/DNL-8/Carbon/actions/runs/46174356809) aprovada e código integrado em `e55aec8`. [CI da main 46174423506](https://github.com/DNL-8/Carbon/actions/runs/46174423506): consultar conclusão pelo SHA, sem presumir aprovação. A prévia GLB é opcional e mantém o avatar anterior; ver [guia](avatar-3d.md) e [evidências](HOMOLOGACAO-AVATAR-V2.md). Testes sintéticos não substituem revisão visual integral, colisões exatas, bateria/FPS físico ou testes com provedores reais. Deploy automático configurado como desativado na raiz, frontend e backend; não executar deploy manual. A correspondência do ambiente público com a main permanece pendente. As seções anteriores registram o histórico, não o estado mais recente.
+
+## Gates V3 e migração frontend
+
+> Diretriz vigente de 29/11/2026: V3 tem 250 equipamentos principais em cinco slots (50 por slot), 26 capas cosméticas, 276 itens ao todo, sete raridades, 30 conjuntos e 60 famílias visuais planejadas. Os 104 IDs são legados; preservar dados, propriedade, economia, progresso e compatibilidade, não obrigatoriamente os modelos antigos. Refinar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy. Manter fallback V2 e V3 desativado até homologação física/artística, CI final e autorização. Consulte [checklist Blender](CHECKLIST-AVATAR-V3-BLENDER.md).
+
+- [ ] Conferir 250 principais + 26 capas, 104 IDs legados, compras, loadouts e rollback em PostgreSQL descartável.
+- [ ] Inspecionar arte, clipping, rig e encaixes em movimento, inclusive equipamento cruzado.
+- [ ] Testar PC e celular físicos, Android/Health Connect, perfis 350/200/100/50 mil e pacote runtime.
+- [ ] CI completa no SHA final: frontend, backend, Android, Arsenal, Avatar, segurança, k6 10/20, backup/restore. Não desativar testes nem ativar produção por aprovação parcial.

@@ -2,7 +2,10 @@
 
 Laboratório originado na branch feature/avatar-v3-high-poly, integrado à main em 0bbab99. Avatar V2 permanece disponível; V3 desabilitado por padrão. As fases abaixo são registros históricos; o estado atual consta ao final e em ARSENAL-V3.md. Sem deploy ou release. Pipeline em avatar-v3-ci.yml substitui avatar-v3-anatomy.yml.
 
-## Fluxo
+
+> Diretriz vigente de 29/11/2026: V3 tem 250 equipamentos principais em cinco slots (50 por slot), 26 capas cosméticas, 276 itens ao todo, sete raridades, 30 conjuntos e 60 famílias visuais planejadas. Os 104 IDs são legados; preservar dados, propriedade, economia, progresso e compatibilidade, não obrigatoriamente os modelos antigos. Refinar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy. Manter fallback V2 e V3 desativado até homologação física/artística, CI final e autorização. Consulte [checklist Blender](../../../docs/CHECKLIST-AVATAR-V3-BLENDER.md).
+
+## Fluxo histórico
 Matrix Murim/Caçador, fail-fast e concurrency; caches de pacotes APT, pip, npm e Bun (instalação APT ainda necessária). Geração procedural Blender, validação independente Trimesh/NumPy, compressão glTF Transform Meshoptimizer, capturas Blender e teste Chromium desktop do GLB comprimido. Artefatos por sete dias; sem binários no Git. Não alterar branch protection. Não adicionar dependências ao aplicativo.
 
 ## Executar localmente

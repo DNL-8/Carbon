@@ -2,6 +2,9 @@
 
 Atualização: 28/11/2026. Revisão GLB `c36846f` aprovada no laboratório, incorporada à main em `e55aec8`. Este guia descreve o código integrado, não uma confirmação de deploy.
 
+
+> Diretriz vigente de 29/11/2026: V3 tem 250 equipamentos principais em cinco slots (50 por slot), 26 capas cosméticas, 276 itens ao todo, sete raridades, 30 conjuntos e 60 famílias visuais planejadas. Os 104 IDs são legados; preservar dados, propriedade, economia, progresso e compatibilidade, não obrigatoriamente os modelos antigos. Refinar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy. Manter fallback V2 e V3 desativado até homologação física/artística, CI final e autorização. Consulte [checklist Blender](CHECKLIST-AVATAR-V3-BLENDER.md).
+
 ## Experiência do jogador
 
 | Local | Controle |
@@ -12,7 +15,7 @@ Atualização: 28/11/2026. Revisão GLB `c36846f` aprovada no laboratório, inco
 
 A aparência versionada `c2` usa o campo avatar existente do perfil (até 24 caracteres), com salvamento explícito e validação do servidor. As preferências locais são fallback/migração inicial. Os presets de equipamento reutilizam os conjuntos salvos no servidor; não há duplicação do inventário ou troca automática. A prévia não concede bônus, não compra peças e não altera XP/Qi. O editor é web; não há editor 3D nativo Android.
 
-## Implementação
+## Implementação V2 (legado)
 
 - Dois modelos originais procedurais estilizados, não fotorrealistas: Murim e Caçador, com rig, 15 ossos e cinco malhas deformáveis. Blender é ferramenta de autoria/exportação em CI, não dependência do navegador.
 - Three.js 0.186.0, React Three Fiber 9.8.2, GLTFLoader, SkeletonUtils e BufferGeometryUtils. Carregamento dinâmico sem SSR; renderização sob demanda, pausa e respeito a movimento reduzido.

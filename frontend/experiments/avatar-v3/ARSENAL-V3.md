@@ -1,5 +1,8 @@
 # Arsenal V3 — plano aprovado
 
+
+> Diretriz vigente de 29/11/2026: V3 tem 250 equipamentos principais em cinco slots (50 por slot), 26 capas cosméticas, 276 itens ao todo, sete raridades, 30 conjuntos e 60 famílias visuais planejadas. Os 104 IDs são legados; preservar dados, propriedade, economia, progresso e compatibilidade, não obrigatoriamente os modelos antigos. Refinar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy. Manter fallback V2 e V3 desativado até homologação física/artística, CI final e autorização. Consulte [checklist Blender](../../../docs/CHECKLIST-AVATAR-V3-BLENDER.md).
+
 ## Estrutura
 
 250 equipamentos principais, distribuídos em cinco slots. Os 26 mantos e capas existentes ficam fora dessa contagem, como cosméticos opcionais; a transição deve preservar propriedade, IDs e benefícios antigos até que a migração seja validada.

@@ -39,10 +39,10 @@ markmap:
 - **Treino e recompensas**
   - XP, moedas, chefes, missões e conquistas
 - **Arsenal V2**
-  - 104 itens, quatro slots, conjuntos e bônus
+  - V2 legado: 104 IDs, quatro slots, conjuntos e bônus
   - Compra ou resgate separados de equipar
 - **Arsenal V3 experimental**
-  - 276 itens: 250 principais e 26 capas
+  - V3: 276 itens (250 principais, 26 capas); 104 IDs legados preservados
   - Elmo, peitoral, calça, botas, arma
   - Equipamento cruzado e IDs legados preservados
   - ENABLE_ARSENAL_V3=false por padrão
@@ -69,7 +69,7 @@ markmap:
 
 - **Frontend**
   - Next.js 16.4.6 App Router, React 19.3.1, TypeScript 5.9.3
-  - Material UI 7, Emotion 11, MUI X Charts 8
+  - shadcn/ui, Tailwind 4, Radix, Recharts, Motion, Sonner (MUI/Emotion temporários)
   - TanStack Query, React Hook Form, Zod, OpenAPI Fetch
   - Node 24 e Bun 1.4.5 na CI
 - **Fluxo**
@@ -144,3 +144,12 @@ markmap:
   - frontend/components/murim.tsx e frontend/app/page.tsx
   - Manifests, READMEs, docs/ci.md e AGENTS.md
   - Snapshot 04030c0 de 29/11/2026
+
+## Plano vigente 29/11/2026
+- [Roadmap](../ROADMAP-MIGRACAO.md)
+- [Avatar V3 — Blender sem Meshy](../CHECKLIST-AVATAR-V3-BLENDER.md)
+  - Remodelar ou substituir protótipos sem perder identidade, IDs, inventário e progresso
+  - 250 principais + 26 capas; 30 conjuntos e 60 famílias planejadas
+  - 350/200/100/50 mil triângulos totais
+- Rust/WASM ou PyO3 somente se gargalo medido
+- CI completa no SHA final; hardware físico e revisão artística obrigatórios
