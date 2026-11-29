@@ -21,8 +21,8 @@ Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes lis
 - [ ] 01. Auditar modelos existentes — inventário, código, documentação e CI consultados; inspeção GLB/capturas pendente.
 - [x] 02. Consultar saldo e custos de geração disponíveis no Meshy — 100 créditos e tabela consultados.
 - [ ] 03. Criar referências artísticas dos personagens existentes — direção recuperada; imagens ainda não geradas/aprovadas.
-- [ ] 04. Gerar Murim com Meshy — geometria concluída, task `01a227a3-d690-740c-be3a-d4eed6acf6ee`.
-- [ ] 05. Gerar Caçador com Meshy — primeira submissão recusada por limite da fila; nenhuma tarefa criada. Executar após a conclusão da tarefa ativa.
+- [x] 04. Gerar Murim com Meshy — geometria e texturização concluídas (SUCCEEDED, 100%); exportação GLB não disponibilizada pelo conector.
+- [ ] 05. Gerar Caçador com Meshy — preview aceito após liberação da fila, tarefa `01a227a8-425b-716c-950c-e0b12aadfbaa`.
 - [ ] 06. Validar/refinar modelos no Blender.
 - [ ] 07. Adaptar ao rig original de 21 ossos e preservar morphs.
 - [ ] 08. Gerar equipamentos modulares por famílias; preservar todos os IDs, sem gerar 250 modelos individualmente.
@@ -44,3 +44,9 @@ Não alterar regras econômicas, inventários, rotas, autenticação, páginas n
 - Nenhum novo GLB integrado ou validado no Blender. Não publicar URLs temporárias assinadas ou substituir ativos existentes.
 
 - Contrato de integração confirmado em `package_assets.py` e `avatar-v3-visual.ts`: GLB comprimido Meshopt, <=20 MB, 21 joints, pesos por primitiva, Blink/Focus/Smile, nomes modulares de malha e orçamento por LOD. Acesso direto ao preview via DNS falhou; não há inspeção visual independente nem importação Blender.
+
+## Continuação — Murim texturizado e Caçador iniciado
+
+- Murim PBR: tarefa `01a227a4-f1e3-77ca-b0e1-a21c64d2efce` confirmou SUCCEEDED, 100%, textured=true, Meshy 7. O conector não retornou formatos de download para esta tarefa em get_task ou list_tasks; não há GLB disponível por esse caminho nesta consulta. Prévia não inspecionada independentemente.
+- Caçador: preview Meshy 7.1 standard, sem remesh, criado com sucesso na tarefa `01a227a8-425b-716c-950c-e0b12aadfbaa`. Texturização PBR depende da conclusão.
+- Saldo confirmado: 50 créditos (50 consumidos desde os 100 iniciais). Sem compras, sem alteração de assets ou produção.
