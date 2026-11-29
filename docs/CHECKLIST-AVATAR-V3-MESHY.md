@@ -22,7 +22,7 @@ Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes lis
 - [x] 02. Consultar saldo e custos de geração disponíveis no Meshy — 100 créditos e tabela consultados.
 - [ ] 03. Criar referências artísticas dos personagens existentes — direção recuperada; imagens ainda não geradas/aprovadas.
 - [x] 04. Gerar Murim com Meshy — geometria e texturização concluídas (SUCCEEDED, 100%); exportação GLB não disponibilizada pelo conector.
-- [ ] 05. Gerar Caçador com Meshy — preview aceito após liberação da fila, tarefa `01a227a8-425b-716c-950c-e0b12aadfbaa`.
+- [ ] 05. Gerar Caçador com Meshy — geometria SUCCEEDED, 100%; texturização PBR em andamento, tarefa `01a227a8-e401-75cb-936d-8736a3db0f3f`.
 - [ ] 06. Validar/refinar modelos no Blender.
 - [ ] 07. Adaptar ao rig original de 21 ossos e preservar morphs.
 - [ ] 08. Gerar equipamentos modulares por famílias; preservar todos os IDs, sem gerar 250 modelos individualmente.
@@ -50,3 +50,5 @@ Não alterar regras econômicas, inventários, rotas, autenticação, páginas n
 - Murim PBR: tarefa `01a227a4-f1e3-77ca-b0e1-a21c64d2efce` confirmou SUCCEEDED, 100%, textured=true, Meshy 7. O conector não retornou formatos de download para esta tarefa em get_task ou list_tasks; não há GLB disponível por esse caminho nesta consulta. Prévia não inspecionada independentemente.
 - Caçador: preview Meshy 7.1 standard, sem remesh, criado com sucesso na tarefa `01a227a8-425b-716c-950c-e0b12aadfbaa`. Texturização PBR depende da conclusão.
 - Saldo confirmado: 50 créditos (50 consumidos desde os 100 iniciais). Sem compras, sem alteração de assets ou produção.
+
+- Caçador geometria `01a227a8-425b-716c-950c-e0b12aadfbaa` concluída (100%, SUCCEEDED). Meshy 7 PBR 2K criado em `01a227a8-e401-75cb-936d-8736a3db0f3f`. Saldo real confirmado: 40 créditos, 60 consumidos. Não iniciar novas gerações até resolver acesso aos GLBs.
