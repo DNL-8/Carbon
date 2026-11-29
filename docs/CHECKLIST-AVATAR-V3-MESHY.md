@@ -159,3 +159,16 @@ Gerados 8 GLBs privados com VTK 9.6.2, NumPy e Pillow, derivados dos dois protó
 | Caçador | Econômico | 37000 | 4330136 | 1024 | 23776 / 14 |
 
 Todos os arquivos têm 21 joints, até 4 influências, erro de soma de pesos <=1,79e-7, três imagens PNG verificadas, índices válidos, coordenadas finitas, zero faces degeneradas detectadas (limiar área 1e-12), tamanho <=20 MB e geometria dentro da reserva de cada LOD. Cabeçalhos GLB e limites de buffers foram verificados nos oito arquivos; não equivale a Khronos Validator, aprovação artística, ausência de autointerseção ou teste de animações. Ultra respeitou a checagem de arestas, mas ainda não aprovado para produção; Alto exige reparo; Médio/Econômico rejeitados para integração. Texturas Ultra reduzidas para caber em 20 MB; fonte 4K preservada no laboratório original. Entrega privada carbon_lod_lab.zip contém os oito modelos experimentais, relatórios SHA256 e script reproduzível. Etapas 10/11/12 parciais, sem publicação de ativos, mudança de runtime ou nova CI. Próximo gate: retopologia que preserve costuras UV, separação de roupa/cabelo, correção de pose, rig canônico, morphs e teste de deformação no Blender. Licença pendente.
+
+## Reparo local do LOD Alto — 29/11/2026
+
+A causa das arestas não manifold no LOD Alto foi identificada como pares de faces coincidentes com orientação oposta. Removidos apenas esses pares de índices, sem alteração dos atributos de vértice.
+
+| Estilo | Triângulos | Faces removidas | Arestas abertas / não manifold | Conflitos de orientação |
+|---|---:|---:|---:|---:|
+| Murim | 179998 | 2 | 0 / 0 | 0 |
+| Caçador | 179996 | 4 | 0 / 0 | 0 |
+
+A soldagem por coordenadas exatas foi usada somente para auditoria geométrica; UVs, normais, posições, pesos, joints, materiais, imagens PBR e matrizes inverse bind são idênticos byte a byte aos GLBs Alto do laboratório anterior. Erro máximo de normalização dos pesos <= 1,79e-7; zero faces degeneradas detectadas (área <= 1e-12). SHA256 Murim: `79b1f076ac7d6f5453f7a20bd20d5cc0bf2728f72efdfcf96a904fff4c4d22ec`; Caçador: `9fd8fb5c58dae1a58112d06266d71a2c30af5a630aeb51690f97756cdf04b40d`. Entrega privada `carbon_topology_repair.zip` com dois GLBs Alto corrigidos, scripts e relatórios.
+
+Tentativas no Caçador Econômico: decimação de geometria soldada com reconstrução heurística de UV chegou a 37 mil faces, 0 arestas abertas e 163 não manifold; alternativa quadric chegou a 37 mil faces, 2 abertas e 5 não manifold. Ambos rejeitados: respectivamente 35,38% e 21,06% das faces têm pelo menos uma aresta UV de comprimento > 0,10 (indicador heurístico de risco de distorção; fonte 0%). Não integrar esses candidatos. Médio/Econômico continuam pendentes de retopologia e transferência/baking de textura adequados. Ultra/Alto passam a checagem de arestas, mas não estão aprovados para produção. Blender, retarget canônico, morphs, modularização, inspeção visual, compressão Meshoptimizer, licença e CI continuam pendentes. Nenhum binário publicado e nenhuma alteração de runtime.
