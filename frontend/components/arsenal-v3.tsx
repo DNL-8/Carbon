@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Pagination, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Collapse, MenuItem, Pagination, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { api, number, read } from '../lib/api'
@@ -53,6 +53,7 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
   const [mixed,setMixed]=useState(preferences.mixed)
   const [showModel,setShowModel]=useState(false)
   const [modeDialog,setModeDialog]=useState(false)
+  const [settingsOpen,setSettingsOpen]=useState(false)
   const mutation=useMutation({
     mutationFn:async(body:Action)=>read(await api.POST('/api/arsenal/v3',{body,headers:{'X-Murim-Owner':owner}}),z.object({id:z.string()})),
     onSuccess:async()=>{await Promise.all([client.invalidateQueries({queryKey:['arsenal-v3',owner]}),refreshRpg(client,'arsenal','loadouts')])},
@@ -70,7 +71,7 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
   const visible=filtered.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE)
   const change=(setter:(v:string)=>void,value:string)=>{setter(value);setPage(1)}
   return <Stack spacing={2} component="section" aria-label="Arsenal V3">
-    <Typography component="h1" variant="h5">Arsenal V3</Typography>
+    <Stack direction="row" alignItems="center" justifyContent="space-between"><Typography component="h1" variant="h5">Arsenal V3</Typography><IconButton aria-label="Configurações do Arsenal" aria-expanded={settingsOpen} aria-controls="arsenal-v3-settings" onClick={()=>setSettingsOpen(v=>!v)}>⚙</IconButton></Stack>
     <Alert severity="info">{data.rewardMode==='v3'?'Bônus V3 ativos nos próximos treinos.':'Modo clássico ativo; bônus V3 são prévias.'} Capas são apenas cosméticas no V3.</Alert>
     <Button variant="outlined" disabled={modeMutation.isPending||mutation.isPending} onClick={()=>setModeDialog(true)}>{data.rewardMode==='v3'?'Retornar bônus clássico':'Ativar bônus V3'}</Button>
     <Dialog open={modeDialog} onClose={()=>{if(!modeMutation.isPending)setModeDialog(false)}}>
@@ -81,19 +82,21 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
       <DialogActions><Button disabled={modeMutation.isPending} onClick={()=>setModeDialog(false)}>Cancelar</Button><Button disabled={modeMutation.isPending} onClick={()=>modeMutation.mutate(data.rewardMode==='v3'?'legacy':'v3')}>Confirmar alteração</Button></DialogActions>
     </Dialog>
     <Typography>{number.format(data.coins)} moedas · 250 equipamentos + 26 capas</Typography>
-    <Box sx={{display:'grid',gridTemplateColumns:{xs:'1fr',sm:'1fr 1fr'},gap:1}}>
+    <Collapse in={settingsOpen}><Box id="arsenal-v3-settings" sx={{display:'grid',gridTemplateColumns:{xs:'1fr',sm:'1fr 1fr'},gap:1,py:1}}>
       <TextField select size="small" label="Personagem V3" value={style} onChange={e=>{setStyle(e.target.value==='cacador'?'cacador':'murim');setPage(1)}}>
         <MenuItem value="murim">Murim</MenuItem><MenuItem value="cacador">Caçador</MenuItem>
       </TextField>
       <Button variant="outlined" aria-pressed={mixed} onClick={()=>{setMixed(v=>!v);setPage(1)}}>Equipamentos dos dois mundos</Button>
-    </Box>
+    </Box></Collapse>
+    <Box sx={{display:"grid",gridTemplateColumns:{xs:"minmax(0,1fr)",md:"minmax(0,2fr) minmax(0,1fr)"},gap:2,alignItems:"start"}}><Stack spacing={1} sx={{minWidth:0,p:2,border:1,borderColor:"divider",bgcolor:"background.paper"}}>
     <Button variant="outlined" aria-pressed={showModel} onClick={()=>setShowModel(v=>!v)}>{showModel?'Fechar modelo 3D V3':'Abrir modelo 3D V3'}</Button>
     {showModel&&<AvatarV3Preview key={style} style={style} selected={selected}/>}
-    <Box component="section" aria-label="Equipamentos V3 ativos" sx={{display:'grid',gridTemplateColumns:{xs:'1fr 1fr',md:'repeat(3,1fr)'},gap:1}}>
+    </Stack><Box component="section" aria-label="Equipamentos V3 ativos" sx={{display:'grid',gridTemplateColumns:{xs:'1fr 1fr',md:'repeat(2,minmax(0,1fr))'},gap:1}}>
       {Object.entries(slots).map(([key,label])=><Box key={key} sx={{p:1,border:1,borderColor:'divider'}}>
         <Typography variant="caption">{label}</Typography>
         <Typography>{selected.find(x=>x.slot===key)?.name??'Vazio'}</Typography>
       </Box>)}
+    </Box>
     </Box>
     <Typography component="p" role="status">{data.rewardMode==='v3'?'Bônus ativos':'Prévia de bônus'}: +{data.preview.bonuses.xpBonusPercent??0}% XP · +{data.preview.bonuses.coinBonusPercent??0}% moedas · +{data.preview.bonuses.bossDamageBonusPercent??0}% chefes</Typography>
     <Box sx={{display:'grid',gridTemplateColumns:{xs:'1fr',sm:'1fr 1fr'},gap:1}}>
