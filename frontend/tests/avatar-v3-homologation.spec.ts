@@ -156,6 +156,10 @@ test('conjunto completo misto, compra real, persistência e dois personagens',as
   const expected=Object.fromEntries(selected.map(item=>[item.slot,item.id]))
   for(const style of ['murim','cacador'] as const){
     if(style==='cacador'){
+      const settings = page.getByRole('button',{name:'Configurações do Arsenal'})
+      await expect(settings).toHaveAttribute('aria-expanded','false')
+      await settings.click()
+      await expect(settings).toHaveAttribute('aria-expanded','true')
       await page.getByRole('combobox',{name:'Personagem V3'}).click()
       await page.getByRole('option',{name:'Caçador',exact:true}).click()
     }
