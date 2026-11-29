@@ -112,6 +112,7 @@ function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowng
     <primitive object={assembly.scene} dispose={null}/>{aura&&<primitive object={aura.group} dispose={null}/>}<FrameAudit active={auditing} assemblyKey={JSON.stringify(assembly.equipment)} onFinish={onAuditFinish}/></group>
 }
 export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonly ArsenalV3Item[]}){
+  const stageRef=useRef<HTMLDivElement>(null)
   const [angle,setAngle]=useState(0)
   const [view,setView]=useState<AvatarView>('full')
   const [pose,setPose]=useState<AvatarPose>('rest')
@@ -177,8 +178,9 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
         {auditLabel} · {auditResult.medianFps} FPS mediano · p95 {auditResult.p95Ms} ms · {auditResult.frames} quadros · {auditResult.width}×{auditResult.height} px · {auditResult.drawCalls} chamadas de desenho · {auditResult.geometries} geometrias / {auditResult.textures} texturas no renderer (não são bytes de VRAM).
       </Typography>}
     </Box>
+    <Button size="small" disabled={auditing} onClick={()=>stageRef.current?.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'})}>Centralizar modelo 3D</Button>
     <AvatarError key={style+'-'+quality}>
-      <Box sx={{height:{xs:360,md:480},maxWidth:680,mx:'auto',backgroundColor:'#15171d'}}>
+      <Box ref={stageRef} className="avatar-v3-stage" sx={{maxWidth:680,mx:'auto',backgroundColor:'#15171d'}}>
         <Canvas frameloop="demand" dpr={1} camera={{position:[0,.99,3.8],fov:AVATAR_FOV,near:.01,far:30}}
           fallback={<Typography>WebGL indisponível.</Typography>}>
           <AvatarCamera view={view}/>

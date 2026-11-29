@@ -191,15 +191,25 @@ test('conjunto completo misto, compra real, persistência e dois personagens',as
     await expect(metric).toHaveAttribute('data-pose-changed','5')
     const canvas=page.getByRole('region',{name:'Modelo 3D V3',exact:true}).locator('canvas')
     await expect(canvas).toBeVisible()
-    await canvas.screenshot({path:info.outputPath('misto-'+style+'-guarda.png'),animations:'disabled'})
+    const capture=async(view:string)=>{
+      await page.getByRole('button',{name:'Centralizar modelo 3D',exact:true}).click()
+      await expect.poll(()=>canvas.evaluate(element=>{
+        const rect=element.getBoundingClientRect()
+        const menu=document.querySelector('.bottom-menu')
+        const boundary=menu&&getComputedStyle(menu).display!=='none'?menu.getBoundingClientRect().top:innerHeight
+        return rect.top>=-1&&rect.bottom<=boundary+1
+      })).toBe(true)
+      await canvas.screenshot({path:info.outputPath('misto-'+style+'-'+view+'.png'),animations:'disabled'})
+    }
+    await capture('guarda')
     await page.getByRole('button',{name:'Neutra',exact:true}).click()
     await expect(metric).toHaveAttribute('data-pose-changed','0')
     await page.getByRole('button',{name:'Frente',exact:true}).click()
-    await canvas.screenshot({path:info.outputPath('misto-'+style+'-frente.png'),animations:'disabled'})
+    await capture('frente')
     for(let i=0;i<2;i++)await page.getByRole('button',{name:'Girar direita'}).click()
-    await canvas.screenshot({path:info.outputPath('misto-'+style+'-perfil.png'),animations:'disabled'})
+    await capture('perfil')
     for(let i=0;i<2;i++)await page.getByRole('button',{name:'Girar direita'}).click()
-    await canvas.screenshot({path:info.outputPath('misto-'+style+'-costas.png'),animations:'disabled'})
+    await capture('costas')
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   }
   if(info.project.name==='desktop'){

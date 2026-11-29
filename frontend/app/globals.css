@@ -50,6 +50,8 @@ summary { cursor: pointer; color: #d4d4d8; }
 .bottom-menu { position: fixed; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; bottom: 0; inset-inline: 0; z-index: 20; padding: 4px 5px calc(4px + env(safe-area-inset-bottom)); background: var(--inset); border-top: 1px solid var(--border); }
 .menu-item.MuiButton-root { color: var(--muted); gap: 4px; padding: 3px; font-size: 12px; min-width: 0; }
 .bottom-menu .menu-item { flex-direction: column; min-height: 48px; line-height: 1.25; }
+/* Keep the 3D stage inside the area above fixed navigation, including compact screens. */
+.avatar-v3-stage { height: min(360px, max(160px, calc(100svh - 160px - env(safe-area-inset-bottom)))); scroll-margin-bottom: calc(148px + env(safe-area-inset-bottom)); }
 .menu-item span { color: inherit; font-size: 18px; line-height: 1; }
 .menu-item[aria-current=page] { background: #fb923c14; color: var(--focus); box-shadow: inset 0 0 0 1px #fb923c55; }
 .view { display: grid; gap: 16px; min-width: 0; }
@@ -112,6 +114,7 @@ summary { cursor: pointer; color: #d4d4d8; }
   .content, .exercise-card, .combat-card { padding-inline: 20px; }
   .bottom-menu { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .content { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .avatar-v3-stage { height: min(480px, max(160px, calc(100svh - 104px - env(safe-area-inset-bottom)))); scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 1024px) {
   .auth-page { display: grid; place-items: center; padding-block: 48px; }
@@ -128,6 +131,7 @@ summary { cursor: pointer; color: #d4d4d8; }
   .sidebar .menu-item { justify-content: flex-start; padding-inline: 12px; gap: 10px; font-size: 13px; }
   .shell .shell-content { margin-left: 288px; }
   .bottom-menu { display: none; }
+  .avatar-v3-stage { height: min(480px, max(160px, calc(100svh - 32px))); scroll-margin-bottom: 0; }
   .content { padding-bottom: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
