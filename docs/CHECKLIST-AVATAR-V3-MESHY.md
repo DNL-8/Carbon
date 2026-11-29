@@ -52,3 +52,5 @@ Não alterar regras econômicas, inventários, rotas, autenticação, páginas n
 - Saldo confirmado: 50 créditos (50 consumidos desde os 100 iniciais). Sem compras, sem alteração de assets ou produção.
 
 - Caçador geometria `01a227a8-425b-716c-950c-e0b12aadfbaa` concluída (100%, SUCCEEDED). Meshy 7 PBR 2K criado em `01a227a8-e401-75cb-936d-8736a3db0f3f`. Saldo real confirmado: 40 créditos, 60 consumidos. Não iniciar novas gerações até resolver acesso aos GLBs.
+
+- Última consulta Caçador PBR: IN_PROGRESS, 99%. Formatos retornados: nenhum. Sem validação Blender ou integração nesta etapa.
