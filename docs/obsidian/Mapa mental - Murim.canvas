@@ -1,0 +1,292 @@
+{
+  "nodes": [
+    {
+      "id": "991d71887f9132be",
+      "type": "group",
+      "x": -800,
+      "y": -750,
+      "width": 480,
+      "height": 610,
+      "label": "Treinos, saúde e integrações",
+      "color": "4"
+    },
+    {
+      "id": "de1866c9c351213f",
+      "type": "group",
+      "x": -240,
+      "y": -750,
+      "width": 480,
+      "height": 610,
+      "label": "Web, API e Android",
+      "color": "5"
+    },
+    {
+      "id": "c251f416a7ed296d",
+      "type": "group",
+      "x": 320,
+      "y": -750,
+      "width": 480,
+      "height": 610,
+      "label": "Autenticação e dados",
+      "color": "6"
+    },
+    {
+      "id": "c0730a051fe91d44",
+      "type": "group",
+      "x": -800,
+      "y": 310,
+      "width": 480,
+      "height": 610,
+      "label": "Progressão, Arsenal e Avatar",
+      "color": "2"
+    },
+    {
+      "id": "38a88fe6f9df3486",
+      "type": "group",
+      "x": -240,
+      "y": 310,
+      "width": 480,
+      "height": 610,
+      "label": "Desenvolvimento e CI",
+      "color": "3"
+    },
+    {
+      "id": "12b07ef7423abbc7",
+      "type": "group",
+      "x": 320,
+      "y": 310,
+      "width": 480,
+      "height": 610,
+      "label": "Índice automático",
+      "color": "1"
+    },
+    {
+      "id": "f11c6eba6a3f328a",
+      "type": "text",
+      "x": -775,
+      "y": -725,
+      "width": 430,
+      "height": 170,
+      "text": "## Treinos\n\nCatálogo, rotinas personalizadas, séries, cargas, descanso e histórico. A conclusão registra o treino e alimenta a progressão.\n\n`frontend/components/training.tsx` · `backend/app/completion.py`"
+    },
+    {
+      "id": "87205ac7d948f64b",
+      "type": "text",
+      "x": -775,
+      "y": -530,
+      "width": 430,
+      "height": 170,
+      "text": "## Saúde e relatórios\n\nAtividade, passos, sono, energia, frequência cardíaca e peso. Gráficos e filtros exibem lacunas quando faltam medidas.\n\n`frontend/components/health.tsx` · `backend/app/health_summary.py`"
+    },
+    {
+      "id": "909dd10a8b7e3033",
+      "type": "text",
+      "x": -775,
+      "y": -335,
+      "width": 430,
+      "height": 170,
+      "text": "## Importações e Oráculo\n\nApple Health, Samsung Health, GPX, CSV e Strava. O Oráculo usa Gemini e inclui resumo de recuperação quando autorizado na consulta.\n\n`backend/app/health_import.py` · `backend/app/oracle.py`"
+    },
+    {
+      "id": "8b1734f4ec0dac92",
+      "type": "text",
+      "x": -215,
+      "y": -725,
+      "width": 430,
+      "height": 170,
+      "text": "## Web e navegação\n\nNext.js, React, MUI e TanStack Query. Menu com Início, Painel, Treinar, Arsenal, Saúde, Oráculo, Extrato e Perfil.\n\n`frontend/components/murim.tsx` · `DESIGN.md`"
+    },
+    {
+      "id": "efec171a7fb16072",
+      "type": "text",
+      "x": -215,
+      "y": -530,
+      "width": 430,
+      "height": 170,
+      "text": "## API e proxy\n\nWeb e Android passam pelo proxy Next.js. FastAPI concentra autenticação, autorização, regras e persistência. O cliente web usa tipos gerados do OpenAPI.\n\n`backend/app/main.py` · `frontend/lib/api.generated.ts`"
+    },
+    {
+      "id": "5c4540238a16288d",
+      "type": "text",
+      "x": -215,
+      "y": -335,
+      "width": 430,
+      "height": 170,
+      "text": "## Android e Health Connect\n\nKotlin e Compose. Leitura autorizada dos últimos 30 dias, lotes deduplicados e WorkManager. Exclusões na origem ainda ficam no histórico importado.\n\n`android/README.md`"
+    },
+    {
+      "id": "b64a56b10e04660d",
+      "type": "text",
+      "x": 345,
+      "y": -725,
+      "width": 430,
+      "height": 170,
+      "text": "## Conta e sessão\n\nGoogle OAuth/OIDC na web e ID token Google no Android. Identidade vinculada pelo sub; cadastro fechado por padrão. Sessões próprias duram sete dias.\n\n`docs/python-auth-cutover.md`"
+    },
+    {
+      "id": "13ae4b294bbbbcff",
+      "type": "text",
+      "x": 345,
+      "y": -530,
+      "width": 430,
+      "height": 170,
+      "text": "## Acesso e privacidade\n\nO servidor valida sessão, origem das escritas e proprietário. Cookie HttpOnly na web e armazenamento criptografado no Android.\n\n`backend/app/python_auth.py` · `backend/app/write_access.py`"
+    },
+    {
+      "id": "23a399394340adf0",
+      "type": "text",
+      "x": 345,
+      "y": -335,
+      "width": 430,
+      "height": 170,
+      "text": "## PostgreSQL e Alembic\n\nNeon, SQLAlchemy, migrações Alembic e SQL legado arquivado. Backup criptografado tem workflow próprio.\n\n`docs/neon-postgresql.md` · `docs/migracao-legado.md`"
+    },
+    {
+      "id": "8823e458a490c13b",
+      "type": "text",
+      "x": -775,
+      "y": 335,
+      "width": 430,
+      "height": 170,
+      "text": "## Progressão RPG\n\nA trilha de Caçador acumula XP e a de cultivo, Qi. Chefes, missões, votos, conquistas e moedas fazem parte da progressão.\n\n`backend/app/progression.py` · `src/utils/rpgLogic.ts`"
+    },
+    {
+      "id": "ed07fff82cef6d05",
+      "type": "text",
+      "x": -775,
+      "y": 530,
+      "width": 430,
+      "height": 170,
+      "text": "## Arsenal e Avatar V2\n\n104 peças e quatro slots. São 15 recompensas, 87 compras e dois itens iniciais. Prévia GLB (Three.js e React Three Fiber), sete clips e fallback visual.\n\n`docs/plano-arsenal.md` · `docs/avatar-3d.md`"
+    },
+    {
+      "id": "7767ea2c6a640dcf",
+      "type": "text",
+      "x": -775,
+      "y": 725,
+      "width": 430,
+      "height": 170,
+      "text": "## Arsenal e Avatar V3\n\nExperimental e desabilitado por padrão. 250 peças principais e 26 capas cosméticas. Preserva os IDs legados e usa rig, morphs, PBR e LOD.\n\n`frontend/experiments/avatar-v3/ARSENAL-V3.md`"
+    },
+    {
+      "id": "d0c0836259e68152",
+      "type": "text",
+      "x": -215,
+      "y": 335,
+      "width": 430,
+      "height": 170,
+      "text": "## Ambiente local\n\nBun na web, uv na API e Gradle no Android. Serviços em loopback e PostgreSQL descartável para integração.\n\n`README.md` · `AGENTS.md`"
+    },
+    {
+      "id": "c1c23b211ea61438",
+      "type": "text",
+      "x": -215,
+      "y": 530,
+      "width": 430,
+      "height": 170,
+      "text": "## Testes e paridade\n\nCI de aplicação e Android, laboratórios de Avatar e backup independente. Testes cobrem contratos, paridade RPG, isolamento e acessibilidade.\n\n`docs/ci.md` · `.github/workflows/ci.yml`"
+    },
+    {
+      "id": "f2592051c3b9e09d",
+      "type": "text",
+      "x": -215,
+      "y": 725,
+      "width": 430,
+      "height": 170,
+      "text": "## Publicação e homologação\n\nVercel para web/API e Neon para PostgreSQL. O checkout configura pausa de deploy automático. O roteiro registra verificações com serviços reais e aparelho físico.\n\n`vercel.json` · `docs/homologacao.md`"
+    },
+    {
+      "id": "d0911fa85d1b7886",
+      "type": "text",
+      "x": 345,
+      "y": 335,
+      "width": 430,
+      "height": 170,
+      "text": "## Arquivos\n\n297 arquivos no inventário, agrupados por área do projeto. [[Índice do projeto#Inventário de arquivos|Abrir inventário]]"
+    },
+    {
+      "id": "69ca419fb626a7dc",
+      "type": "text",
+      "x": 345,
+      "y": 530,
+      "width": 430,
+      "height": 170,
+      "text": "## Contrato HTTP\n\n41 operações no contrato OpenAPI gerado para a web. [[Índice do projeto#Rotas HTTP|Abrir rotas]]"
+    },
+    {
+      "id": "44b9391bef75f883",
+      "type": "text",
+      "x": 345,
+      "y": 725,
+      "width": 430,
+      "height": 170,
+      "text": "## Documentação\n\n[[Índice do projeto.md|Abrir índice completo]] e localizar READMEs, guias de arquitetura, design e homologação. O índice e os totais acompanham as alterações das fontes."
+    },
+    {
+      "id": "edec40ccdfe9e402",
+      "type": "text",
+      "x": -255,
+      "y": -68,
+      "width": 510,
+      "height": 240,
+      "color": "2",
+      "text": "# Carbon · Murim\n\nFitness RPG privado para registrar treinos, acompanhar saúde e evoluir um personagem.\n\n**Fluxo principal**\n\nWeb / Android → proxy Next.js → FastAPI → PostgreSQL\n\n[[Índice do projeto|Arquivos e rotas HTTP]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "ea2a4a78ba17f8e6",
+      "fromNode": "edec40ccdfe9e402",
+      "fromSide": "top",
+      "toNode": "991d71887f9132be",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "a7f0e0cfa32e8ee1",
+      "fromNode": "edec40ccdfe9e402",
+      "fromSide": "top",
+      "toNode": "de1866c9c351213f",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "9464d4924c66cb81",
+      "fromNode": "edec40ccdfe9e402",
+      "fromSide": "top",
+      "toNode": "c251f416a7ed296d",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "color": "6"
+    },
+    {
+      "id": "9bfe450da2813ce4",
+      "fromNode": "edec40ccdfe9e402",
+      "fromSide": "bottom",
+      "toNode": "c0730a051fe91d44",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "color": "2"
+    },
+    {
+      "id": "19a75c5ed1784c22",
+      "fromNode": "edec40ccdfe9e402",
+      "fromSide": "bottom",
+      "toNode": "38a88fe6f9df3486",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "color": "3"
+    },
+    {
+      "id": "8367c9359f118913",
+      "fromNode": "edec40ccdfe9e402",
+      "fromSide": "bottom",
+      "toNode": "12b07ef7423abbc7",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "color": "1"
+    }
+  ]
+}
