@@ -135,7 +135,7 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 - [ ] Executar o workflow manual de Release CI e concluir homologação funcional com Google, Gemini e Strava reais.
 - [ ] Validar Health Connect em dispositivo físico e os fluxos essenciais de ponta a ponta.
 - [ ] Finalizar acabamento, clipping, pacote GLB e orçamento de desempenho móvel do Avatar/Arsenal V3 antes de ativá-lo.
-- [ ] Concluir governança de licença, canal de segurança, privacidade e primeira release estável.
+- [ ] Concluir revisão de licenças de terceiros, canal de segurança, privacidade e primeira release estável.
 
 O Arsenal V3 permanece experimental, desativado por padrão. A prioridade é homologar a versão existente, não ampliar o catálogo. Publicação automática desabilitada; seguir [publicação segura e rollback](docs/publicacao-segura.md). [Web](https://carbon-web-nine.vercel.app) · [API](https://carbon-api-indol.vercel.app) · [Actions](https://github.com/DNL-8/Carbon/actions). Os checks refletem a última publicação validada, não monitoramento contínuo.
 
@@ -151,7 +151,7 @@ O Arsenal V3 permanece experimental, desativado por padrão. A prioridade é hom
 
 ## Licença, segurança e privacidade
 
-O repositório não possui licença explícita na raiz; não é apresentado como software de código aberto licenciado. A definição de licença e a revisão de direitos sobre temas e marcas de terceiros estão pendentes.
+O código original do projeto é disponibilizado sob a [licença MIT](LICENSE), Copyright © 2026 DNL-8. A licença permite uso, modificação e distribuição, inclusive comercial, desde que preservados os avisos exigidos. Componentes de terceiros continuam sujeitos às respectivas licenças; marcas, dados pessoais, credenciais e serviços externos não são licenciados por este aviso. A revisão de direitos sobre temas e materiais de terceiros permanece pendente.
 
 Login exclusivamente via Google, com cadastro fechado por padrão; sessões com hash no servidor, cookies protegidos e autorização por proprietário. Não envie segredos, tokens ou dados de saúde ao GitHub. Relate vulnerabilidades de forma privada ao mantenedor; ainda não existe `SECURITY.md` nem canal formal documentado.
 
