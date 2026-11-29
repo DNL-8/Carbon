@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { login, origin } from './google-login'
 import { assembleV3, equipmentColor, familyOf, triangles } from '../lib/avatar-v3-visual'
 import { maskCoveredSkin } from '../lib/avatar-v3-skin-mask'
+import { CONTACT_SHADOW_TRIANGLES } from '../lib/avatar-v3-stage'
 import { summarizeFrameTimes } from '../lib/avatar-v3-performance'
 import { applyAvatarMotion } from '../lib/avatar-v3-pose'
 import { QUALITY_BUDGETS, QUALITY_ORDER } from '../lib/avatar-v3-quality'
@@ -123,7 +124,7 @@ test('catálogo completo: montagem cruzada e orçamento conservador de todos os 
     }
     expect(seen.size).toBe(276)
     expect(source.children).toHaveLength(9)
-    const extra=Object.values(maxima).reduce((a,b)=>a+b,0)+1728
+    const extra=Object.values(maxima).reduce((a,b)=>a+b,0)+1728+CONTACT_SHADOW_TRIANGLES
     for(const quality of QUALITY_ORDER)expect(manifest.models[style][quality].triangles+extra).toBeLessThanOrEqual(QUALITY_BUDGETS[quality])
     results.push({style,items:seen.size,maxAdditionalTrianglesWithAura:extra,maxima,elapsedMs:Math.round(performance.now()-started),disposedGeometries,disposedMaterials,disposedTextures})
   }

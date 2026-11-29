@@ -9,6 +9,7 @@ import { avatarFraming, AVATAR_FOV, type AvatarView } from '../lib/avatar-v3-fra
 import { assembleV3, type StyleV3 } from '../lib/avatar-v3-visual'
 import { applyAvatarPose, applyAvatarMotion, MOTION_DURATION, type AvatarMotion, type AvatarPose } from '../lib/avatar-v3-pose'
 import { createEnergyAura, type EnergyQuality } from '../lib/avatar-v3-energy'
+import { CONTACT_SHADOW_TRIANGLES, CONTACT_SHADOW_VERTEX, CONTACT_SHADOW_FRAGMENT } from '../lib/avatar-v3-stage'
 import { QUALITY_BUDGETS, QUALITY_LABELS, QUALITY_ORDER, assetURL, nextLowerQuality, slowFrameCount, type AvatarQuality } from '../lib/avatar-v3-quality'
 import { AUDIT_MS, summarizeFrameTimes, type FrameAuditResult } from '../lib/avatar-v3-performance'
 import type { ArsenalV3Item } from './arsenal-v3'
@@ -96,13 +97,19 @@ function Model({style,selected,angle,pose,motion,energy,quality,adaptive,onDowng
     const rig=motion?applyAvatarMotion(assembly.scene,motion,0,style):applyAvatarPose(assembly.scene,pose)
     aura?.update(0,motion)
     const energyTriangles=aura?.triangles??0
-    if(assembly.triangles+energyTriangles>QUALITY_BUDGETS[quality])throw new Error('Orçamento V3 com energia excedido')
-    onMetrics({quality,exposedSkinRegions:assembly.exposedSkinRegions,maskedSkinTriangles:assembly.maskedSkinTriangles,surfaceKinds:assembly.surfaceKinds,textureBytes:assembly.textureBytes,uvFallbacks:assembly.uvFallbacks,energyTriangles,particles:aura?.particles??0,bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles+energyTriangles,visibleTriangles:assembly.visibleTriangles+energyTriangles,equipment:assembly.equipment,families:assembly.families})
+    const stageTriangles=CONTACT_SHADOW_TRIANGLES
+    if(assembly.triangles+energyTriangles+stageTriangles>QUALITY_BUDGETS[quality])throw new Error('Orçamento V3 com energia e sombra excedido')
+    onMetrics({quality,exposedSkinRegions:assembly.exposedSkinRegions,maskedSkinTriangles:assembly.maskedSkinTriangles,surfaceKinds:assembly.surfaceKinds,textureBytes:assembly.textureBytes,uvFallbacks:assembly.uvFallbacks,energyTriangles,particles:aura?.particles??0,bones:rig.bones,poseChanged:rig.changed,triangles:assembly.triangles+energyTriangles+stageTriangles,visibleTriangles:assembly.visibleTriangles+energyTriangles+stageTriangles,equipment:assembly.equipment,families:assembly.families})
     invalidate()
   },[assembly,pose,motion,style,aura,quality,onMetrics,invalidate])
   useEffect(()=>()=>assembly.dispose(),[assembly])
   useEffect(()=>()=>aura?.dispose(),[aura])
-  return <group rotation={[0,angle,0]}><primitive object={assembly.scene} dispose={null}/>{aura&&<primitive object={aura.group} dispose={null}/>}<FrameAudit active={auditing} assemblyKey={JSON.stringify(assembly.equipment)} onFinish={onAuditFinish}/></group>
+  return <group rotation={[0,angle,0]}>
+    <mesh position={[0,.002,0]} rotation={[-Math.PI/2,0,0]}>
+      <planeGeometry args={[1.45,.95]}/>
+      <shaderMaterial vertexShader={CONTACT_SHADOW_VERTEX} fragmentShader={CONTACT_SHADOW_FRAGMENT} transparent depthWrite={false} toneMapped={false}/>
+    </mesh>
+    <primitive object={assembly.scene} dispose={null}/>{aura&&<primitive object={aura.group} dispose={null}/>}<FrameAudit active={auditing} assemblyKey={JSON.stringify(assembly.equipment)} onFinish={onAuditFinish}/></group>
 }
 export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonly ArsenalV3Item[]}){
   const [angle,setAngle]=useState(0)
@@ -184,7 +191,7 @@ export function AvatarV3Preview({style,selected}:{style:StyleV3;selected:readonl
         </Canvas>
       </Box>
     </AvatarError>
-    <Typography role="status" data-avatar-v3-style={style} data-view={view} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
+    <Typography role="status" data-avatar-v3-style={style} data-view={view} data-contact-shadow-triangles={CONTACT_SHADOW_TRIANGLES} data-quality={quality} data-loaded-quality={metrics?.quality??''} data-triangles={metrics?.quality===quality?metrics.triangles:0} data-bones={metrics?.bones??0} data-motion={motion??'stopped'} data-energy={energy} data-energy-triangles={metrics?.energyTriangles??0} data-energy-particles={metrics?.particles??0} data-pose-changed={metrics?.poseChanged??0}
       data-exposed-skin-regions={JSON.stringify(metrics?.exposedSkinRegions??{})} data-masked-skin-triangles={metrics?.maskedSkinTriangles??0} data-pbr-surfaces={JSON.stringify(metrics?.surfaceKinds??[])} data-texture-bytes={metrics?.textureBytes??0} data-uv-fallbacks={metrics?.uvFallbacks??0}
       data-visible-triangles={metrics?.visibleTriangles??0} data-equipment={JSON.stringify(metrics?.equipment??{})}
       data-families={JSON.stringify(metrics?.families??{})}>

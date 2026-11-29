@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test'
 import { login } from './google-login'
 import { motionRotations, applyAvatarMotion, applyAvatarPose, MOTION_DURATION } from '../lib/avatar-v3-pose'
 import * as THREE from 'three'
-import { createEnergyAura, ENERGY_COLORS } from '../lib/avatar-v3-energy'
+import { CONTACT_SHADOW_TRIANGLES } from '../lib/avatar-v3-stage'
+import { createEnergyAura, createEnergySprite, ENERGY_COLORS } from '../lib/avatar-v3-energy'
 import { createSurfaceLibrary, createSurfaceTextures, SURFACE_KINDS, TEXTURE_SIZE, withSurfaceUV, surfaceKind } from '../lib/avatar-v3-materials'
 import { QUALITY_BUDGETS, QUALITY_ORDER, assetURL, nextLowerQuality, slowFrameCount } from '../lib/avatar-v3-quality'
 import { FAMILY_KEYS } from '../lib/avatar-v3-visual'
@@ -47,6 +48,13 @@ test('animações determinísticas, ciclos e restauração de ossos',()=>{
 
 test('Qi e Mana têm geometria limitada, cores próprias e partículas finitas',()=>{
   expect(ENERGY_COLORS.murim).not.toEqual(ENERGY_COLORS.cacador)
+  const sprite=createEnergySprite()
+  const data=sprite.image.data as Uint8Array
+  expect(data.length).toBe(32*32*4)
+  expect(data[3]).toBe(0)
+  expect(data[(16*32+16)*4+3]).toBeGreaterThan(220)
+  sprite.dispose()
+  expect(CONTACT_SHADOW_TRIANGLES).toBe(2)
   for(const style of ['murim','cacador'] as const){
     expect(createEnergyAura(style,'off')).toBeNull()
     const low=createEnergyAura(style,'low')!
@@ -63,7 +71,15 @@ test('Qi e Mana têm geometria limitada, cores próprias e partículas finitas',
         }
       })
     }
+    let disposedSprites=0
+    high.group.traverse(object=>{
+      if(object instanceof THREE.Points&&object.material instanceof THREE.PointsMaterial){
+        expect(object.material.map).not.toBeNull()
+        object.material.map?.addEventListener('dispose',()=>disposedSprites++)
+      }
+    })
     low.dispose();high.dispose()
+    expect(disposedSprites).toBe(1)
   }
 })
 
@@ -144,6 +160,7 @@ test('GLBs V3 reais carregam e respeitam o orçamento nos dois personagens',asyn
   await expect(metric).toHaveAttribute('data-quality','high')
   await expect(metric).toHaveAttribute('data-loaded-quality','high',{timeout:45000})
   expect(Number(await metric.getAttribute('data-triangles'))).toBeLessThanOrEqual(200000)
+  await expect(metric).toHaveAttribute('data-contact-shadow-triangles','2')
   await expect(metric).toHaveAttribute('data-view','full')
   await page.getByRole('button',{name:'Detalhe do rosto',exact:true}).click()
   await expect(metric).toHaveAttribute('data-view','face')

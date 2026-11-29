@@ -6,6 +6,20 @@ export type EnergyQuality = 'off'|'low'|'high'
 export const ENERGY_COLORS = {murim:'#e8b96b',cacador:'#65b6ff'} as const
 
 // Small decorative, non-gameplay effect. No post-processing, shadow maps or external textures.
+// A 32px radial sprite softens particle edges without adding any triangles.
+export function createEnergySprite(){
+  const n=32,data=new Uint8Array(n*n*4)
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const r=Math.hypot((x+.5-n/2)/(n/2),(y+.5-n/2)/(n/2))
+    const alpha=Math.max(0,1-r)
+    data.set([255,255,255,Math.round(255*alpha*alpha)],(y*n+x)*4)
+  }
+  const texture=new THREE.DataTexture(data,n,n,THREE.RGBAFormat)
+  texture.magFilter=THREE.LinearFilter
+  texture.minFilter=THREE.LinearFilter
+  texture.needsUpdate=true
+  return texture
+}
 export function createEnergyAura(style:StyleV3,quality:EnergyQuality){
   if(quality==='off')return null
   const group=new THREE.Group()
@@ -33,12 +47,13 @@ export function createEnergyAura(style:StyleV3,quality:EnergyQuality){
   const attr=new THREE.BufferAttribute(coords,3)
   attr.setUsage(THREE.DynamicDrawUsage)
   geo.setAttribute('position',attr)
-  const mat=new THREE.PointsMaterial({color,size:high?.024:.018,transparent:true,opacity:high?.55:.32,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true})
+  const sprite=createEnergySprite()
+  const mat=new THREE.PointsMaterial({color,map:sprite,size:high?.038:.029,transparent:true,opacity:high?.78:.52,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true})
   const points=new THREE.Points(geo,mat)
   points.frustumCulled=false
   group.add(points);geometries.push(geo);materials.push(mat)
   const update=(time:number,motion:AvatarMotion|null)=>{
-    const t=motion?time:0
+    const t=motion&&Number.isFinite(time)?Math.max(0,time):0
     const strength=motion==='attack'?1+.25*Math.sin(Math.PI*Math.min(1,t/1.4)):motion==='cultivate'?1.16:1
     const pulse=1+.07*Math.sin(t*2.2)
     for(let i=0;i<rings.length;i++){
@@ -48,13 +63,15 @@ export function createEnergyAura(style:StyleV3,quality:EnergyQuality){
     }
     seeds.forEach((seed,i)=>{
       const a=seed.phase+t*(style==='murim'?.25:-.2)
-      const r=seed.radius*strength
+      const altitude=(seed.height+t*(style==='murim'?.09:.12))%1
+      const orbit=style==='murim'?1-.18*altitude:1+.06*Math.sin(altitude*Math.PI*2)
+      const r=seed.radius*strength*orbit
       coords[i*3]=Math.cos(a)*r
-      coords[i*3+1]=.09+((seed.height+t*.09)%1)*1.55
+      coords[i*3+1]=.09+altitude*1.55
       coords[i*3+2]=Math.sin(a)*r
     })
     attr.needsUpdate=true
   }
   update(0,null)
-  return {group,triangles,particles:count,update,dispose:()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose()}}
+  return {group,triangles,particles:count,update,dispose:()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose();sprite.dispose()}}
 }
