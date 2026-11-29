@@ -74,11 +74,20 @@ test('mapas PBR determinísticos, UV sem alteração da geometria e liberação 
   for(const kind of SURFACE_KINDS){
     const first=createSurfaceTextures(kind),second=createSurfaceTextures(kind)
     expect(first.color.image.data).toEqual(second.color.image.data)
+    expect(first.roughness.image.data).toEqual(second.roughness.image.data)
+    expect(first.normal.image.data).toEqual(second.normal.image.data)
+    const roughness=Array.from(first.roughness.image.data as Uint8Array).filter((_,index)=>index%4===1)
+    expect(Math.max(...roughness)-Math.min(...roughness)).toBeGreaterThan(2)
     expect(first.normal.image.data).not.toBeNull()
     expect(first.normal.image.data?.length).toBe(TEXTURE_SIZE*TEXTURE_SIZE*4)
     expect(first.color.colorSpace).toBe(THREE.SRGBColorSpace)
     expect(first.roughness.colorSpace).toBe(THREE.NoColorSpace)
+    const baseRoughness=material.roughness
     library.apply(material,kind)
+    expect(material.roughness).toBe(baseRoughness)
+    expect(material.normalScale.x).toBeGreaterThan(0)
+    expect(material.normalScale.x).toBeLessThanOrEqual(1)
+    expect(material.normalScale.x).toBe(material.normalScale.y)
     for(const maps of [first,second]){maps.color.dispose();maps.roughness.dispose();maps.normal.dispose()}
   }
   expect(material.color.equals(original)).toBe(true)

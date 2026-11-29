@@ -10,13 +10,24 @@ const noise=(x:number,y:number,seed:number)=>{
   h=Math.imul(h^(h>>>13),1274126177)
   return ((h^(h>>>16))>>>0)/4294967295
 }
-const profile:Record<SurfaceKind,{rough:number;normal:number;tint:number;repeat:number}>={
-  skin:{rough:.92,normal:.12,tint:.035,repeat:3},
-  hair:{rough:.88,normal:.28,tint:.10,repeat:2},
-  fabric:{rough:.96,normal:.32,tint:.11,repeat:3},
-  leather:{rough:.92,normal:.25,tint:.13,repeat:2},
-  metal:{rough:.84,normal:.13,tint:.08,repeat:2},
-  wood:{rough:.90,normal:.22,tint:.16,repeat:2},
+// Periodic interpolated noise avoids discontinuities across repeated UV tiles.
+function tileNoise(u:number,v:number,cells:number,seed:number){
+  const x=u*cells,y=v*cells,ix=Math.floor(x),iy=Math.floor(y)
+  const ease=(n:number)=>n*n*(3-2*n)
+  const fx=ease(x-ix),fy=ease(y-iy)
+  const sample=(a:number,b:number)=>noise((a+cells)%cells,(b+cells)%cells,seed)
+  const lo=sample(ix,iy)*(1-fx)+sample(ix+1,iy)*fx
+  const hi=sample(ix,iy+1)*(1-fx)+sample(ix+1,iy+1)*fx
+  return lo*(1-fy)+hi*fy
+}
+// Roughness maps modulate the authored material roughness, not replace it.
+const profile:Record<SurfaceKind,{rough:number;variation:number;normal:number;scale:number;tint:number;repeat:number}>={
+  skin:{rough:.91,variation:.06,normal:.16,scale:.35,tint:.045,repeat:3},
+  hair:{rough:.84,variation:.16,normal:.38,scale:.65,tint:.13,repeat:2},
+  fabric:{rough:.94,variation:.08,normal:.48,scale:.72,tint:.15,repeat:3},
+  leather:{rough:.87,variation:.18,normal:.38,scale:.68,tint:.17,repeat:2},
+  metal:{rough:.84,variation:.24,normal:.22,scale:.45,tint:.12,repeat:2},
+  wood:{rough:.90,variation:.13,normal:.32,scale:.65,tint:.19,repeat:2},
 }
 export function surfaceKind(name:string,material:THREE.MeshStandardMaterial):SurfaceKind|null {
   const s=(name+' '+material.name).toLowerCase()
@@ -45,19 +56,31 @@ export function createSurfaceTextures(kind:SurfaceKind){
   const color=new Uint8Array(n*n*4),rough=new Uint8Array(n*n*4),normal=new Uint8Array(n*n*4)
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const u=x/n,v=y/n,r=noise(x,y,seed)
+    const broad=tileNoise(u,v,5,seed+11),fine=tileNoise(u,v,24,seed+29)
     let relief=0
     switch(kind){
-      case 'skin':relief=.35*r+.16*Math.sin(TAU*13*u)*Math.sin(TAU*15*v);break
-      case 'hair':relief=.48*Math.sin(TAU*(21*u+.25*Math.sin(TAU*v)))+.10*r;break
-      case 'fabric':relief=.23*Math.sin(TAU*16*u)+.23*Math.sin(TAU*16*v)+.06*r;break
-      case 'leather':relief=.30*r+.17*Math.sin(TAU*7*u)*Math.cos(TAU*9*v);break
-      case 'metal':relief=.12*r+.22*Math.sin(TAU*(31*v+.11*Math.sin(TAU*3*u)));break
-      case 'wood':relief=.40*Math.sin(TAU*(9*u+.32*Math.sin(TAU*2*v)))+.07*r;break
+      case 'skin':
+        // Small pores and subtle unevenness, without exaggerated skin grain.
+        relief=.18*(r-.5)+.22*(fine-.5);break
+      case 'hair':
+        relief=.46*Math.sin(TAU*(21*u+.25*Math.sin(TAU*v)))+.15*(fine-.5);break
+      case 'fabric':{
+        // Alternating warp and weft strands form a tiled woven surface.
+        const warp=Math.sin(TAU*16*u),weft=Math.sin(TAU*16*v)
+        relief=.20*warp+.20*weft+.17*warp*weft+.05*(r-.5);break
+      }
+      case 'leather':
+        relief=.42*(fine-.5)+.18*(broad-.5)+.08*(r-.5);break
+      case 'metal':
+        // Directional brushing and low-frequency patina; no baked highlights.
+        relief=.15*Math.sin(TAU*(31*v+.11*Math.sin(TAU*3*u)))+.16*(fine-.5);break
+      case 'wood':
+        relief=.40*Math.sin(TAU*(9*u+.32*Math.sin(TAU*2*v)))+.10*(fine-.5);break
     }
     height[y*n+x]=relief
     const a=(y*n+x)*4
-    const c=Math.round(255*clamp(1-config.tint*(.55+relief*.55)))
-    const g=Math.round(255*clamp(config.rough+relief*.12))
+    const c=Math.round(255*clamp(1-config.tint*(.50+.55*relief+.45*broad)))
+    const g=Math.round(255*clamp(config.rough+config.variation*(broad-.5+relief*.6)))
     color.set([c,c,c,255],a);rough.set([g,g,g,255],a)
   }
   const sample=(x:number,y:number)=>height[((y+n)%n)*n+((x+n)%n)]
@@ -99,7 +122,7 @@ export function createSurfaceLibrary(){
     material.map=maps.color
     material.roughnessMap=maps.roughness
     material.normalMap=maps.normal
-    material.normalScale.setScalar(.6)
+    material.normalScale.setScalar(profile[kind].scale)
     material.userData.v3Surface=kind
     material.needsUpdate=true
   }
