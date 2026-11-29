@@ -142,3 +142,20 @@ SHA256 Murim rig lab: `f64c401b5cf1c6dc72dda9f66289ea034726d619372b7fcae4449a8b9
 SHA256 Caçador rig lab: `90f4f411ddcba8a23c1e815ec37bd008651ab919892688d39d9c6ca8fd60cb42`.
 
 Verificados limites de buffer, 21 joints, índices e imagens incorporadas idênticos ao original (hashes). Rotação sintética e bind pose validados numericamente em amostras; não equivalem a inspeção visual de deformação ou execução do Blender/Playwright. Entrega privada carbon_rig_lab.zip inclui dois GLBs, relatório JSON, projeção de pontos, script reproduzível e instruções. Nenhuma textura ou topologia original removida, sem morphs/animações; roupa/cabelo ainda fundidos, LOD e retarget canônico pendentes. Rig etapa 07 parcialmente executada; etapa 06 Blender não concluída. Não substituir runtime, catálogo, fallback ou flag. Licença de redistribuição continua pendente.
+
+## Laboratório de LOD Hunyuan — otimização experimental
+
+Gerados 8 GLBs privados com VTK 9.6.2, NumPy e Pillow, derivados dos dois protótipos rigados. Sem Blender, Meshopt, morphs, animações incorporadas ou retarget canônico. DecimatePro com preservação de bordas para Ultra/Alto; para Médio/Econômico, redução conservadora insuficiente (136782 faces Murim, 125754 Caçador) e teste alternativo QuadricDecimation com interpolação de UV/normais/pesos. A alternativa introduziu arestas abertas e não deve entrar no runtime.
+
+| Estilo | LOD | Triângulos | Bytes | Textura px | Arestas abertas / não manifold (soldagem exata) |
+|---|---|---:|---:|---:|---:|
+| Murim | Ultra | 330000 | 19674272 | 1280 | 0 / 0 |
+| Murim | Alto | 180000 | 18302164 | 2048 | 0 / 2 |
+| Murim | Médio | 82000 | 7684536 | 1024 | 32975 / 2 |
+| Murim | Econômico | 37000 | 4760504 | 1024 | 25156 / 12 |
+| Caçador | Ultra | 330000 | 19859576 | 1536 | 0 / 0 |
+| Caçador | Alto | 180000 | 16656964 | 2048 | 0 / 2 |
+| Caçador | Médio | 82000 | 7261336 | 1024 | 23675 / 1 |
+| Caçador | Econômico | 37000 | 4330136 | 1024 | 23776 / 14 |
+
+Todos os arquivos têm 21 joints, até 4 influências, erro de soma de pesos <=1,79e-7, três imagens PNG verificadas, índices válidos, coordenadas finitas, zero faces degeneradas detectadas (limiar área 1e-12), tamanho <=20 MB e geometria dentro da reserva de cada LOD. Cabeçalhos GLB e limites de buffers foram verificados nos oito arquivos; não equivale a Khronos Validator, aprovação artística, ausência de autointerseção ou teste de animações. Ultra respeitou a checagem de arestas, mas ainda não aprovado para produção; Alto exige reparo; Médio/Econômico rejeitados para integração. Texturas Ultra reduzidas para caber em 20 MB; fonte 4K preservada no laboratório original. Entrega privada carbon_lod_lab.zip contém os oito modelos experimentais, relatórios SHA256 e script reproduzível. Etapas 10/11/12 parciais, sem publicação de ativos, mudança de runtime ou nova CI. Próximo gate: retopologia que preserve costuras UV, separação de roupa/cabelo, correção de pose, rig canônico, morphs e teste de deformação no Blender. Licença pendente.
