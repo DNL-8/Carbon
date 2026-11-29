@@ -215,3 +215,14 @@ Reutilizado o script de reprojeção dos Econômicos, 21 amostras/face, atlas 30
 | Caçador | 81978 | 29671536 | 0,443 | 4,772 | 0 / 0 |
 
 Verificados buffers, igualdade da geometria e pesos aos NPZ por face, 21 joints e matrizes inverse bind, UVs finitas sem degenerações em tiles exclusivos, três mapas PNG de 3072x3072, zero faces degeneradas e zero conflitos de orientação. SHA256 Murim: 926e5b1db2580954f9bdc01ad179a6984d2bbde4507afb21b4858e1fdfa47db6; Caçador: 0b6029f53763b3580f9f2ff24ad26dfd4160e1e1ed16f3d1df22875f58ef8e6b. Diagnósticos frente/costas/perfil inspecionados: silhuetas preservadas, triangulação e artefatos aparentes; não são renders PBR. Ambos excedem 20 MB, não homologados. Entrega privada carbon_uv_medium.zip com GLBs, relatórios, diagnósticos e scripts; ZIP testado. Agora 8/8 GLBs experimentais texturizados e com checagem de arestas aprovada, 6/8 abaixo de 20 MB. Meshopt indisponível no ambiente atual; compressão, rig canônico, modularização, morphs, animações, inspeção Blender, licença e CI seguem pendentes. Nenhuma alteração de runtime ou binários publicados; sem novos gastos.
+
+## Compactação alternativa dos LODs Médios — 29/11/2026
+
+Meshoptimizer indisponível localmente; tentativa npm retornou EAI_AGAIN. Compactação alternativa: índices sequenciais removidos, joints U8 sem perda, UV/pesos U16 normalizados (soma inteira 65535), normais I16 normalizadas com KHR_mesh_quantization obrigatório. Posições, matrizes inverse bind, nodes e materiais preservados. JPEG RGB sem subamostragem de crominância, 3072x3072, com perdas nos três mapas; PNGs fonte preservados.
+
+| Estilo | Bytes antes | Bytes depois | Triângulos | Q normal/base/MR | Erro angular p95 normal |
+|---|---:|---:|---:|---|---:|
+| Murim | 30925904 | 19540852 | 81986 | 95/94/94 | 3,306° |
+| Caçador | 29671536 | 19821196 | 81978 | 96/96/96 | 2,722° |
+
+Erro máximo UV <=7,65e-6, pesos <=1,10e-5 e normais geométricas <=1,53e-5. Ilhas UV únicas e não degeneradas; igualdade exata das posições, joints e inverse bind após leitura do arquivo emitido. PSNR normal/base/MR Murim 39,85/45,15/45,33 dB, Caçador 41,59/46,64/49,91 dB. SHA256 Murim 4c2546455d0dab377cbbae103ccd27bbb09fdde61b519b1e446fee82349a0e5e; Caçador 6222e2ff52550ac9c100a4fb67d1c884c460028ddefae738412e0c75fc9327a4. Entrega privada carbon_size_lab.zip com 2 GLBs, script e relatórios; ZIP testado. Inventário confirmou 8/8 candidatos abaixo de 20 MB. Isso não equivale a Meshopt, KTX2, render PBR, homologação artística ou teste de loader. Atlas por face sem mipmaps permanece experimental. Rig canônico, modularização, morphs, animações, licença, validação Khronos e CI pendentes. Nenhum ativo runtime alterado, nenhum binário publicado.
