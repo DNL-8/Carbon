@@ -34,3 +34,7 @@ Consulta de workflows do SHA base não retornou execuções; não há aprovaçã
 
 - Migração dos links de navegação, botão de saída, indicador de XP e alertas persistentes do shell para componentes compartilhados da nova UI. Mantidos href, histórico, atalhos de abertura de links e foco; demais controles MUI permanecem temporariamente.
 - CI intermediária do SHA `b4dee0b`: [Load CI](https://github.com/DNL-8/Carbon/actions/runs/46318032842) falhou nos dois cenários durante provisionamento de contas sintéticas (`403 Limite de usuarios atingido`), antes de executar k6. Corrigir fixture descartável sem relaxar limite de produção, nem reduzir usuários/cobertura. Build e testes do novo incremento pendentes.
+
+## Correção de carga
+
+Fixture de k6 pré-provisiona identidades sintéticas vinculadas exclusivamente no PostgreSQL descartável vazio (guardas existentes preservadas), depois emite sessões pelo serviço de autenticação normal. Limite de cadastro Google de dez usuários permanece intacto. Matriz 10/20 e observador preservados. Revalidação pendente no SHA deste incremento.
