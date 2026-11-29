@@ -251,6 +251,8 @@ test('peso, importações, Android, Strava e consentimento no Oráculo', async (
   await page.getByRole('tab', { name: 'Evolução' }).click()
   await expect(page.locator('#health-visao-geral')).toBeHidden()
   await expect(page.locator('#health-evolucao')).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Evolução' })).toHaveAttribute('aria-controls', 'health-evolucao')
+  await expect(page.locator('#health-evolucao')).toHaveAttribute('aria-labelledby', 'health-tab-evolucao')
   await page.getByRole('spinbutton', { name: 'Peso (kg)' }).fill('74.5')
   await page.getByRole('button', { name: 'Registrar peso' }).click()
   const weight = page.getByRole('region', { name: 'Peso corporal e evolução física' })

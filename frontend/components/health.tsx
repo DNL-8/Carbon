@@ -64,7 +64,7 @@ export function Health({ owner, overview, profile, onProfile }: {
     <header className="view-heading"><h1 id="health-heading">Saúde e relatórios</h1><p>Acompanhe suas atividades, métricas e recuperação.</p></header>
     <Tabs value={section} onValueChange={value => { if (sections.some(([id]) => id === value)) change(value as Section) }}>
       <TabsList aria-label="Relatórios de saúde">
-        {sections.map(([id, label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
+        {sections.map(([id, label]) => <TabsTrigger key={id} value={id} id={'health-tab-' + id} aria-controls={'health-' + id}>{label}</TabsTrigger>)}
       </TabsList>
     {(section === 'visao-geral' || section === 'atividades') && <section className="surface catalog-filter" aria-label="Filtros do relatório">
       <div className="filter-row" role="group" aria-label="Período do relatório">
@@ -76,7 +76,7 @@ export function Health({ owner, overview, profile, onProfile }: {
       {summary.isPending && <p role="status">Carregando relatório…</p>}
       {summary.isError && <Alert severity="error" action={<Button onClick={() => summary.refetch()}>Tentar novamente</Button>}>Não foi possível carregar o relatório.</Alert>}
     </section>}
-    <TabsContent value="visao-geral" className="view">
+    <TabsContent value="visao-geral" id="health-visao-geral" aria-labelledby="health-tab-visao-geral" className="view">
       {totals && <>
         <div className="health-metrics">{([
           ['Tempo de treino', totals.durationMinutes, 'min'], ['Distância', totals.distanceKm, 'km'],
@@ -109,7 +109,7 @@ export function Health({ owner, overview, profile, onProfile }: {
         </section>
       </>}
     </TabsContent>
-    <TabsContent value="atividades" className="view">
+    <TabsContent value="atividades" id="health-atividades" aria-labelledby="health-tab-atividades" className="view">
       {data && <><section className="surface overview" aria-labelledby="activity-heading">
         <h2 id="activity-heading">Atividades recentes</h2>
         {!data.activities.length && <p>Nenhuma atividade importada no período.</p>}
@@ -128,7 +128,7 @@ export function Health({ owner, overview, profile, onProfile }: {
           </table></div>}
       </section></>}
     </TabsContent>
-    <TabsContent value="evolucao" className="view">
+    <TabsContent value="evolucao" id="health-evolucao" aria-labelledby="health-tab-evolucao" className="view">
       {section === 'evolucao' && <>
         {overview ? <Weight stats={overview} profile={profile} onProfile={onProfile} /> : <p role="status">Aguardando dados do painel.</p>}
         <section className="surface overview" aria-labelledby="recovery-title">
@@ -143,7 +143,7 @@ export function Health({ owner, overview, profile, onProfile }: {
         </section>
       </>}
     </TabsContent>
-    <TabsContent value="sincronizacao" className="view">
+    <TabsContent value="sincronizacao" id="health-sincronizacao" aria-labelledby="health-tab-sincronizacao" className="view">
       {section === 'sincronizacao' && <><HealthConnect /><Strava callback={callback} /><HealthImport owner={owner} /></>}
     </TabsContent>
     </Tabs>

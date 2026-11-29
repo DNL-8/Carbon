@@ -12,6 +12,7 @@ export const buttonVariants = cva(
         outline: 'border-primary bg-transparent text-primary hover:bg-primary/10',
         secondary: 'border-transparent bg-secondary text-secondary-foreground hover:opacity-90',
         ghost: 'border-transparent bg-transparent text-foreground hover:bg-accent',
+        success: 'border-success bg-success text-background hover:opacity-90',
         destructive: 'border-transparent bg-transparent text-red-300 hover:bg-red-950/40',
         google: 'border-transparent bg-zinc-100 text-background hover:bg-white',
       },

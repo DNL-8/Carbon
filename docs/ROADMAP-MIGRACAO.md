@@ -73,3 +73,7 @@ Stack-alvo consolidada em AGENTS.md; manter Next.js/React/FastAPI/Neon/Kotlin. B
 2. Validar integrações e privacidade; implementar calistenia F–S, recordes/isometria e XP/Qi idempotentes.
 3. Refinar ou substituir modelos no Blender/Python/Geometry Nodes; Rigify, Mixamo opcional, Cloth, PBR, GLB, glTF Transform, Meshoptimizer, KTX2 e validador conforme necessidade. Manter limites totais 350/200/100/50 mil, compatibilidade e 30 conjuntos/60 famílias como metas de arte.
 4. Homologar hardware físico, Android/Health Connect, segurança, backup/rollback e k6 10/20. CI completa no SHA final; não ativar V3 nem publicar produção sem autorização e gates aprovados.
+
+## Modo foco e regressão Saúde
+
+Restaurados os IDs públicos das abas Saúde e relações aria-controls/aria-labelledby em ambos os sentidos, sem afrouxar teste existente; assertions adicionais no fluxo desktop/mobile. Modo foco migrado de MUI para Button, Alert, Input, Progress e Dialog Radix com overlay e restauração de foco; regras de treino, persistência, timer e Avatar V2 mantidas. Revisão estática do diff; build e Playwright ainda não confirmados. Skills solicitadas não localizadas na lista instalada deste ambiente; guia React Best Practices disponível consultado. CI completa ao final.
