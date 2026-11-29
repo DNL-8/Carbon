@@ -151,7 +151,7 @@ O Arsenal V3 permanece experimental, desativado por padrão. A prioridade é hom
 
 ## Licença, segurança e privacidade
 
-O código original do projeto é disponibilizado sob a [licença MIT](LICENSE), Copyright © 2026 DNL-8. A licença permite uso, modificação e distribuição, inclusive comercial, desde que preservados os avisos exigidos. Componentes de terceiros continuam sujeitos às respectivas licenças; marcas, dados pessoais, credenciais e serviços externos não são licenciados por este aviso. A revisão de direitos sobre temas e materiais de terceiros permanece pendente.
+O código original do projeto é disponibilizado sob a [licença MIT](LICENSE) ([tradução em português](LICENSE.pt-BR.md)), Copyright © 2026 DNL-8. A licença permite uso, modificação e distribuição, inclusive comercial, desde que preservados os avisos exigidos. Componentes de terceiros continuam sujeitos às respectivas licenças; marcas, dados pessoais, credenciais e serviços externos não são licenciados por este aviso. A revisão de direitos sobre temas e materiais de terceiros permanece pendente.
 
 Login exclusivamente via Google, com cadastro fechado por padrão; sessões com hash no servidor, cookies protegidos e autorização por proprietário. Não envie segredos, tokens ou dados de saúde ao GitHub. Relate vulnerabilidades de forma privada ao mantenedor; ainda não existe `SECURITY.md` nem canal formal documentado.
 
