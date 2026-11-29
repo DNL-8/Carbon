@@ -21,7 +21,7 @@ Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes lis
 - [ ] 01. Auditar modelos existentes — inventário, código, documentação e CI consultados; inspeção GLB/capturas pendente.
 - [x] 02. Consultar saldo e custos de geração disponíveis no Meshy — 100 créditos e tabela consultados.
 - [ ] 03. Criar referências artísticas dos personagens existentes — direção recuperada; imagens ainda não geradas/aprovadas.
-- [ ] 04. Gerar Murim com Meshy — preview iniciado, task `01a227a3-d690-740c-be3a-d4eed6acf6ee`.
+- [ ] 04. Gerar Murim com Meshy — geometria concluída, task `01a227a3-d690-740c-be3a-d4eed6acf6ee`.
 - [ ] 05. Gerar Caçador com Meshy — primeira submissão recusada por limite da fila; nenhuma tarefa criada. Executar após a conclusão da tarefa ativa.
 - [ ] 06. Validar/refinar modelos no Blender.
 - [ ] 07. Adaptar ao rig original de 21 ossos e preservar morphs.
@@ -39,6 +39,8 @@ Não alterar regras econômicas, inventários, rotas, autenticação, páginas n
 ## Execução Meshy — opção 2 autorizada
 
 - Geração direta por texto baseada na direção artística documentada, em vez de gastar 18 créditos em referências intermediárias. Esculturas-fonte em pose A sem arma, elmo ou capa, preservando identidade e modularidade. Etapa de referências independentes permanece aberta.
-- Murim: preview Meshy 7.1 standard sem remesh, tarefa `01a227a3-d690-740c-be3a-d4eed6acf6ee`; progresso observado 99%, ainda não concluído. Saldo consultado após criação: 80 créditos.
-- Caçador: primeira tentativa recusada por limite de fila, sem criação ou cobrança confirmada. Não reenviar enquanto tarefa ativa. Texturização 7 PBR ainda pendente.
+- Murim: preview Meshy 7.1 standard sem remesh, tarefa `01a227a3-d690-740c-be3a-d4eed6acf6ee`; preview concluído com status SUCCEEDED e 100%. Texturização Meshy 7 PBR 2K iniciada: tarefa `01a227a4-f1e3-77ca-b0e1-a21c64d2efce`, em 99% na última consulta. Saldo confirmado: 70 créditos.
+- Caçador: primeira tentativa recusada por limite de fila, sem criação ou cobrança confirmada. Não reenviar enquanto tarefa ativa. Texturização Murim em execução; Caçador aguarda vaga.
 - Nenhum novo GLB integrado ou validado no Blender. Não publicar URLs temporárias assinadas ou substituir ativos existentes.
+
+- Contrato de integração confirmado em `package_assets.py` e `avatar-v3-visual.ts`: GLB comprimido Meshopt, <=20 MB, 21 joints, pesos por primitiva, Blink/Focus/Smile, nomes modulares de malha e orçamento por LOD. Acesso direto ao preview via DNS falhou; não há inspeção visual independente nem importação Blender.
