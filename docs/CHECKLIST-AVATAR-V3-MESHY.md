@@ -22,7 +22,7 @@ Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes lis
 - [x] 02. Consultar saldo e custos de geração disponíveis no Meshy — 100 créditos e tabela consultados.
 - [ ] 03. Criar referências artísticas dos personagens existentes — direção recuperada; imagens ainda não geradas/aprovadas.
 - [x] 04. Gerar Murim com Meshy — geometria e texturização concluídas (SUCCEEDED, 100%); exportação GLB não disponibilizada pelo conector.
-- [ ] 05. Gerar Caçador com Meshy — geometria SUCCEEDED, 100%; texturização PBR em andamento, tarefa `01a227a8-e401-75cb-936d-8736a3db0f3f`.
+- [x] 05. Gerar Caçador com Meshy — geometria e texturização PBR SUCCEEDED, 100%; exportação GLB não disponibilizada pelo conector.
 - [ ] 06. Validar/refinar modelos no Blender.
 - [ ] 07. Adaptar ao rig original de 21 ossos e preservar morphs.
 - [ ] 08. Gerar equipamentos modulares por famílias; preservar todos os IDs, sem gerar 250 modelos individualmente.
@@ -54,3 +54,11 @@ Não alterar regras econômicas, inventários, rotas, autenticação, páginas n
 - Caçador geometria `01a227a8-425b-716c-950c-e0b12aadfbaa` concluída (100%, SUCCEEDED). Meshy 7 PBR 2K criado em `01a227a8-e401-75cb-936d-8736a3db0f3f`. Saldo real confirmado: 40 créditos, 60 consumidos. Não iniciar novas gerações até resolver acesso aos GLBs.
 
 - Última consulta Caçador PBR: IN_PROGRESS, 99%. Formatos retornados: nenhum. Sem validação Blender ou integração nesta etapa.
+
+## Geração dos dois personagens concluída — 29/11/2026
+
+- Murim: geometria `01a227a3-d690-740c-be3a-d4eed6acf6ee`; PBR `01a227a4-f1e3-77ca-b0e1-a21c64d2efce`, SUCCEEDED, 100%, textured=true.
+- Caçador: geometria `01a227a8-425b-716c-950c-e0b12aadfbaa`; PBR `01a227a8-e401-75cb-936d-8736a3db0f3f`, SUCCEEDED, 100%, textured=true. Preservar identidade de personagem negro, pele marrom média quente, cabelo preto curto e barba aparada, conforme direção artística e solicitação do proprietário. Tom efetivo ainda não inspecionado visualmente.
+- Saldo confirmado: 40 créditos; total consumido: 60. Sem novas compras ou gerações extras.
+- Bloqueio: get_task e list_tasks não informaram formatos de download para os dois resultados. Não há GLBs exportáveis confirmados por esse conector; não confundir preview .meshy com GLB. Obter os dois arquivos GLB pelo Meshy, se a exportação estiver disponível, e validar antes de integração. Não gastar os 40 créditos restantes para contornar esse bloqueio.
+- Nenhum modelo foi importado no Blender, rigado ou integrado; a CI da versão existente não certifica estes modelos. Etapas 06–15 seguem abertas. Checklist: 3/15 concluídas (02, 04, 05).
