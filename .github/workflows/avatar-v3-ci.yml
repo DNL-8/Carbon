@@ -39,6 +39,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-1.4.5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
       - name: Configurar caminhos de cache no runner
         run: |
           echo "PIP_CACHE_DIR=$RUNNER_TEMP/avatar-pip" >> "$GITHUB_ENV"
@@ -59,7 +67,6 @@ jobs:
           path: |
             ${{ runner.temp }}/avatar-pip
             ${{ runner.temp }}/avatar-npm
-            ~/.bun/install/cache
           key: avatar-v3-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock', '.github/workflows/avatar-v3-ci.yml') }}
       - name: Instalar Blender e NumPy
         run: |
@@ -159,6 +166,10 @@ jobs:
         with:
           python-version: '3.13'
       - run: python frontend/experiments/avatar-v3/package_assets.py "$RUNNER_TEMP/v3-runtime" frontend/public/assets/avatar-v3 --revision "$GITHUB_SHA"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-py313-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/uv.lock') }}
       - run: python -m pip install uv
       - run: uv sync --locked && MURIM_BOOTSTRAP_EMPTY=1 uv run alembic upgrade head
         working-directory: backend
@@ -168,6 +179,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-1.4.5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
       - name: Instalar dependências web
         working-directory: frontend
         run: bun install --frozen-lockfile

@@ -14,6 +14,16 @@ Frontend CI centraliza lint e typecheck em pushes e PRs. Os workflows V3 preserv
 
 O Android usa origem fictícia no APK e fixtures sintéticas. A rotina de backup PostgreSQL criptografado continua independente. Não altere a proteção da main. Testes nunca usam produção.
 
+## Caches de dependências
+
+- Python: cache de downloads e builds do uv (`~/.cache/uv`), indexado por sistema, arquitetura, Python 3.13 e hash de `backend/uv.lock`.
+- Web: cache de pacotes Bun (`~/.bun/install/cache`), indexado por versão Bun 1.4.5, sistema, arquitetura e hash de `frontend/bun.lock`.
+- Playwright: cache dos binários Chromium em `~/.cache/ms-playwright`, indexado por sistema, arquitetura e hash de `frontend/bun.lock`. A instalação com `--with-deps` continua obrigatória para instalar dependências de sistema e assegurar disponibilidade.
+- Avatar: mantém os caches de pacotes apt para Blender/NumPy e de ferramentas Python/npm do laboratório; compartilha os caches web acima.
+- Android: mantém o cache gerenciado por `gradle/actions/setup-gradle`.
+
+Não cachear segredos, bancos, ambientes virtuais, node_modules, builds da aplicação ou artefatos GLB como substituto de homologação. As instalações bloqueadas, auditorias e testes permanecem obrigatórios. Meça cache hit/miss e duração de jobs em execuções sucessivas antes de afirmar ganhos.
+
 ## Verificações do Arsenal
 
 A partir da raiz, com Node.js 24:

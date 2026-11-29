@@ -54,6 +54,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-py313-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/uv.lock') }}
       - run: python -m pip install uv
       - run: uv sync --locked
       - run: MURIM_BOOTSTRAP_EMPTY=1 uv run alembic upgrade head
@@ -65,6 +69,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-1.4.5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
       - name: Gerar contrato OpenAPI Web
         working-directory: frontend
         run: |
