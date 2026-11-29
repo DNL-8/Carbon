@@ -16,8 +16,8 @@ Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em
 
 | Área | Caminho e tecnologia |
 | --- | --- |
-| Web | `frontend/`: Next.js App Router, React, TypeScript, Material UI e Emotion. |
-| Gráficos | MUI X Charts Community, utilizado nas visualizações de peso e atividade; preserve o lockfile e o tema existente. |
+| Web | `frontend/`: Next.js App Router, React e TypeScript; migração autorizada para shadcn/ui, Tailwind CSS, Radix UI, Motion e Sonner. Material UI e Emotion permanecem durante a transição. |
+| Gráficos | Recharts é o destino aprovado; MUI X Charts permanece até a migração validada das visualizações existentes. |
 | API | `backend/`: Python, FastAPI, Pydantic e Authlib. |
 | Persistência | PostgreSQL/Neon, SQLAlchemy e Alembic em `backend/`. |
 | Android | `android/`: Kotlin, Jetpack Compose, Health Connect e Gradle wrapper. |
@@ -79,7 +79,9 @@ Execute cada comando em seu diretório. As versões abaixo seguem a CI e os READ
 - Preserve o tema Cultivo/Murim, a paleta e as cores semânticas das métricas de saúde, a composição minimalista, as bordas e animações discretas. Não redesenhe telas existentes sem solicitação.
 - Quando existir, `DESIGN.md` é a referência visual principal, respeitando a acessibilidade e os requisitos explícitos. Na ausência dele, siga o tema MUI, tokens, estilos globais e componentes atuais.
 - Shippori Mincho, Chakra Petch e bordas retas são diretrizes visuais solicitadas, não uma afirmação sobre a implementação atual. Preserve-as onde já existirem; não substitua automaticamente a tipografia ou os raios atuais para introduzi-las. Trate divergências como decisões de design a validar.
-- Use Material UI com Emotion e componentes existentes. Não imponha Pigment CSS ou outro sistema de estilos.
+- Na branch de migração, adote progressivamente shadcn/ui e Tailwind CSS com Radix UI, preservando os tokens existentes. Use Motion com movimento reduzido, Sonner apenas para notificações transitórias e Recharts para gráficos. Mantenha alertas persistentes acessíveis. Não remova MUI/Emotion/MUI X Charts antes de substituir seus usos e validar a paridade.
+- Use Solar Bold Duotone para navegação, Health Icons para saúde e Game Icons para RPG; selecione SVGs locais via Iconify e registre licenças/atribuições. Evite dependência da API de ícones em runtime.
+- Gere o lockfile com Bun real e preserve CSP, nonce, autenticação e isolamento de dados. Não declare a nova stack instalada antes de verificar os manifests, lockfile e build.
 - Busque conformidade WCAG AA: contraste adequado, foco visível, navegação por teclado, rótulos acessíveis, semântica, estados não dependentes apenas de cor e respeito a movimento reduzido.
 - Valide desktop e mobile, reflow, áreas de toque, textos longos e estados de carregamento, vazio, erro e sucesso. Mantenha consistência das unidades e cores nas métricas de saúde.
 
@@ -118,7 +120,7 @@ Verifique a lista de skills disponíveis na sessão e os diretórios reais do am
 ## 8. Testes, CI e homologação
 
 - Mantenha os workflows independentes de backend, frontend, Android, Arsenal V3 e Avatar V3 descritos em [docs/ci.md](docs/ci.md). Centralize verificações estáticas web no Frontend CI sem remover builds ou testes específicos V3; mantenha as verificações estáticas também nas execuções manuais especializadas. Preserve o workflow independente de backup PostgreSQL e a proteção da branch principal.
-- Execute os testes proporcionais à mudança: tipagem, build e Playwright na web; Ruff e pytest no backend; testes unitários e build Gradle no Android. Use as verificações completas de CI quando a alteração atravessar contratos ou afetar funções críticas.
+- Execute testes locais proporcionais à mudança quando disponíveis: tipagem, build e Playwright na web; Ruff e pytest no backend; testes unitários e build Gradle no Android. Durante a migração autorizada, não aguarde cada CI intermediária para avançar na branch de feature; não desative workflows, testes ou proteções. Antes de integrar à main, confirme todos os gates completos e jobs obrigatórios do SHA final, corrigindo falhas e revalidando.
 - Preserve auditoria de dependências, contratos OpenAPI, oráculos RPG, integridade das migrations, autenticação, autorização, isolamento de dados, acessibilidade e funcionalidades críticas. Evite verificações redundantes; não invente scripts de lint inexistentes.
 - Testes web e de integração devem usar PostgreSQL descartável em loopback e provedores simulados para Google, Gemini e Strava. Use exclusivamente dados sintéticos.
 - Homologue serviços reais somente com ambiente autorizado e credenciais próprias para validação; teste Google e Gemini conforme a integração e Health Connect em dispositivo físico. Build e testes simulados não comprovam homologação real.
@@ -138,3 +140,7 @@ Revise `git diff --check`, `git diff` e `git status --short`; confirme que apena
 ### Avatar/Arsenal V3 integrado
 
 A main contém V3 desde `0bbab99`. As regras de 104 IDs, quatro slots e orçamento V2 acima continuam aplicáveis ao modo legado; V3 preserva esses IDs e acrescenta 172 peças, cinco slots principais e 26 capas cosméticas. Preserve flag desligada por padrão, modo de recompensa reversível, transações por proprietário, rig/morphs, PBR e limites totais 350/200/100/50 mil triângulos. Não confundir pacote runtime de CI com deploy. Consulte [ARSENAL-V3.md](frontend/experiments/avatar-v3/ARSENAL-V3.md) antes de alterar V3. Não declarar aprovação artística ou física com base na CI.
+
+## 11. Migração Carbon v1.0
+
+O [roadmap](docs/ROADMAP-MIGRACAO.md) orienta a execução incremental autorizada. Preserve a main e as regras de publicação; registre checkpoints, commits, testes reais e bloqueios. As integrações de exercícios, ambiente e nutrição exigem revisão de licenças, limites e privacidade; calistenia deve usar recompensas idempotentes. Não introduza humor, ciclo menstrual ou pontuação do sono. Mantenha o V3 desligado até homologação física/artística e de assets. Não crie soluções provisórias redundantes se a stack definitiva puder ser instalada e validada.
