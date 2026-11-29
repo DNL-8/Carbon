@@ -42,3 +42,8 @@ Fixture de k6 pré-provisiona identidades sintéticas vinculadas exclusivamente 
 ## Visitante e catálogo
 
 Modo visitante e catálogo de treinos migrados integralmente dos imports MUI para componentes compartilhados Button, Alert, Badge, Input e Tabs (Radix). Mantidos comportamento local sem API, filtros, busca, rótulos e ações. CSS global de transição preserva layout e não ativa Preflight. Build, testes de teclado, acessibilidade e regressão visual pendentes.
+
+## Perfil e reenvio de treinos
+
+- Perfil e pendências offline migrados sem imports MUI; mantidos React Hook Form, Zod, campos opcionais, API, identificação por proprietário e confirmação de descarte. Select HTML nativo com área de toque de 44px e rótulos/erros associados.
+- SHA `d2ae9c4`: Load CI aprovado com os dois jobs k6 10/20; Backend, Android, Security e Release aprovados. Frontend, Avatar e Arsenal falharam em helper Playwright que ainda exigia ausência do botão visitante, em conflito com a demonstração autorizada. Helper atualizado para verificar botão e ausência de sessão autenticada; teste visitante independente preservado, sem reduzir cobertura. Revalidação pendente; outras falhas eventualmente remanescentes devem ser corrigidas.

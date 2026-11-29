@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Alert, Button } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
 import { api, read, rewardResult, type Reward } from '../lib/api'
 import { errorMessage } from '../lib/auth'
 import { listPendingWorkouts, removePendingWorkout, type PendingWorkout } from '../lib/pending-workouts'
@@ -38,8 +39,8 @@ export function PendingWorkouts({ owner, onSaved }: { owner: string; onSaved: (n
     {error && <Alert severity="error">{error}</Alert>}
     <ul className="list">{entries.map(entry => <li key={entry.body.id}>
       <span>{entry.name}</span>
-      <Button disabled={busy} onClick={() => void resend(entry)}>Reenviar treino pendente</Button>
-      <Button color="error" disabled={busy} onClick={() => {
+      <Button variant="ghost" disabled={busy} onClick={() => void resend(entry)}>Reenviar treino pendente</Button>
+      <Button variant="destructive" disabled={busy} onClick={() => {
         if (window.confirm('Descartar somente a cópia local? O treino pode já ter sido salvo no servidor.')) {
           removePendingWorkout(owner, entry.body.id)
           setEntries(listPendingWorkouts(owner))

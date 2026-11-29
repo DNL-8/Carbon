@@ -1,7 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Alert, Button, MenuItem, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
+import { NativeSelect } from './ui/native-select'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { profileSchema, type ProfileInput } from '../shared/training'
@@ -35,24 +38,32 @@ export function Profile({ profile, onSave, onSignOut }: {
         if (saved) onSave({ ...saved, ...(profile?.avatar?.startsWith('c2:') ? { avatar: profile.avatar } : {}) })
       } catch (cause) { setError(errorMessage(cause)) }
     })}>
-      <TextField name="name" label="Nome do herói" defaultValue={profile?.name}
-        inputRef={register('name').ref} onChange={register('name').onChange} onBlur={register('name').onBlur}
-        autoComplete="nickname" error={!!errors.name} helperText={errors.name?.message} size="small" />
-      {([['heroClass', 'Classe'], ['objective', 'Objetivo'], ['experience', 'Experiência']] as const).map(([key, label]) => {
-        const { ref, ...input } = register(key)
-        return <TextField key={key} {...input} inputRef={ref} select label={label} size="small" defaultValue={(profile ?? initial)[key]}>
-          {pick[key].map(option => <MenuItem key={option} value={option}>{option}</MenuItem>)}
-        </TextField>
-      })}
+      <label className="profile-field" htmlFor="profile-name">Nome do herói
+        <Input id="profile-name" {...register('name')} autoComplete="nickname"
+          aria-invalid={!!errors.name} aria-describedby={errors.name ? 'profile-name-error' : undefined} />
+        {errors.name && <span id="profile-name-error" className="field-error" role="alert">{errors.name.message}</span>}
+      </label>
+      {([['heroClass', 'Classe'], ['objective', 'Objetivo'], ['experience', 'Experiência']] as const).map(([key, label]) =>
+        <label key={key} className="profile-field" htmlFor={'profile-' + key}>{label}
+          <NativeSelect id={'profile-' + key} {...register(key)}
+            aria-invalid={!!errors[key]} aria-describedby={errors[key] ? 'profile-' + key + '-error' : undefined}>
+            {pick[key].map(option => <option key={option} value={option}>{option}</option>)}
+          </NativeSelect>
+          {errors[key] && <span id={'profile-' + key + '-error'} className="field-error" role="alert">{errors[key]?.message}</span>}
+        </label>
+      )}
       <details><summary>Medidas de saúde opcionais</summary><div className="profile-form measures">
-        {([['heightCm', 'Altura (cm)'], ['weightKg', 'Peso (kg)'], ['restingHrBaseline', 'FC de repouso'], ['maxHrEstimated', 'FC máxima']] as const).map(([key, label]) => {
-          const { ref, ...input } = register(key, { setValueAs: (value: string) => value === '' ? null : Number(value) })
-          return <TextField key={key} {...input} inputRef={ref} type="number" label={label} size="small"
-            defaultValue={profile?.[key] ?? ''} error={!!errors[key]} helperText={errors[key]?.message} />
-        })}
+        {([['heightCm', 'Altura (cm)'], ['weightKg', 'Peso (kg)'], ['restingHrBaseline', 'FC de repouso'], ['maxHrEstimated', 'FC máxima']] as const).map(([key, label]) =>
+          <label key={key} className="profile-field" htmlFor={'profile-' + key}>{label}
+            <Input id={'profile-' + key} type="number" step="any"
+              {...register(key, { setValueAs: (value: string) => value === '' ? null : Number(value) })}
+              aria-invalid={!!errors[key]} aria-describedby={errors[key] ? 'profile-' + key + '-error' : undefined} />
+            {errors[key] && <span id={'profile-' + key + '-error'} className="field-error" role="alert">{errors[key]?.message}</span>}
+          </label>
+        )}
       </div></details>
-      <Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Salvando…' : profile ? 'Salvar ficha' : 'Criar ficha'}</Button>
-      <Button onClick={onSignOut} disabled={isSubmitting}>Sair da conta</Button>
+      <Button type="submit" variant="default" disabled={isSubmitting}>{isSubmitting ? 'Salvando…' : profile ? 'Salvar ficha' : 'Criar ficha'}</Button>
+      <Button variant="ghost" onClick={onSignOut} disabled={isSubmitting}>Sair da conta</Button>
     </form>
   </section>
 }
