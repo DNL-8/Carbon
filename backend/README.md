@@ -17,7 +17,7 @@ uv run ruff check . e uv run pytest -q. Testes de integração exigem PostgreSQL
 
 | Método e rota | Comportamento |
 | --- | --- |
-| GET `/api/arsenal` | Catálogo de 104 itens, modalidade `acquisition`, requisito `unlock`, posse e estado equipado. |
+| GET `/api/arsenal` | Catálogo legado V2 de 104 itens, modalidade `acquisition`, requisito `unlock`, posse e estado equipado. |
 | POST `/api/arsenal` | `{id, action: "buy"}` adquire recompensa ou item pago; `{id, action: "equip"}` exige posse. |
 | POST `/api/arsenal/conjuntos` | Salvar, aplicar ou excluir configuração de equipamento; validar posse e slot ao aplicar. |
 
@@ -28,3 +28,7 @@ Os testes `tests/test_equipment.py` e `tests/test_arsenal_postgres.py` verificam
 ## Arsenal V3 (experimental)
 
 Integrado à main em `0bbab99`, desabilitado por padrão (`ENABLE_ARSENAL_V3=false`). GET/POST `/api/arsenal/v3` usam sessão, autorização de escrita e catálogo de servidor. Revisões Alembic `0002_arsenal_v3` e `0003_arsenal_v3_mode` adicionam persistência e modo de recompensa reversível por conta. Preservar inventário legado, bloqueio por proprietário, idempotência e débito transacional. Não executar migrações de produção sem backup e autorização. Consulte [plano e evidências](../frontend/experiments/avatar-v3/ARSENAL-V3.md).
+
+## Stack-alvo e compatibilidade
+
+FastAPI/Python, Pydantic, Authlib, SQLAlchemy, Alembic, Uvicorn e PostgreSQL/Neon permanecem. Rust/PyO3/Maturin é opcional somente se perfil de desempenho comprovar necessidade. V3 possui 250 principais + 26 capas (276 IDs, dos quais 104 legados); remodelagem visual não implica alterar posse, preço, benefícios, saldo, histórico ou contrato. Preservar transações por dono e modo reversível; não executar migrações em produção sem autorização.

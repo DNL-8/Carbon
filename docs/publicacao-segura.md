@@ -29,3 +29,7 @@ Ao detectar falha de readiness, versão divergente, autenticação ou regressão
 [561ebff — Load CI](https://github.com/DNL-8/Carbon/actions/runs/46242103454): 10 usuários, 2016 requisições, p95 29,57 ms, p99 70,40 ms; 20 usuários, 4032 requisições, p95 40,77 ms, p99 106,07 ms. Zero erros HTTP, todos os checks aprovados, um débito por proprietário e observador intacto. PostgreSQL local descartável, não produção.
 
 A execução real da publicação e do rollback permanece pendente. O workflow não exige token Vercel, não promove deployments nem configura proteção de branch.
+
+## Gates vigentes da migração
+
+CI completa no SHA final, incluindo frontend migrado, backend, Android, Arsenal/Avatar, segurança, k6 10/20 e backup/rollback descartável. A aprovação automática não substitui arte ou teste físico. V3: 276 itens, compatibilidade dos 104 IDs legados, dois personagens, Blender sem Meshy, pacote GLB e LODs, inventários e progressos preservados. Não ativar flag, executar migrações reais, publicar release ou deploy sem autorização. [Roadmap](ROADMAP-MIGRACAO.md).

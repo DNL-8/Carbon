@@ -2,6 +2,8 @@
 
 Branch isolada, sem alterar o deploy de produção. Os GLB são gerados pelo script original anexado nesta conversa (malhas rígidas, juntas articuladas, quatro clips e quatro sockets). Não equivalem a modelos artísticos finais com skinning. O visualizador mantém o avatar WebGL oficial intacto e acrescenta uma área opcional no Arsenal. Usa as cores e as 33 famílias do catálogo atual para adaptar as peças aos sockets, incluindo as duas trilhas; são protótipos procedurais, não 104 malhas artísticas independentes. A aparência usa cores do perfil e ocultação de cabelo/elmo; cabelo/rosto detalhados ainda exigem novas malhas. Os ajustes são visuais e não escrevem no servidor.
 
+> Laboratório histórico V2; não é o plano de arte atual. V3 possui 276 itens, mantém 104 IDs legados e admite substituir protótipos no Blender sem Meshy. Consulte [checklist vigente](../../../docs/CHECKLIST-AVATAR-V3-BLENDER.md). Preserve fallback V2; não execute scripts de preparação na main integrada.
+
 ## Preparar em checkout isolado (frontend)
 
 1. Instalar dependências existentes: `bun install --frozen-lockfile`.
