@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Alert, Button, Checkbox, FormControlLabel, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -69,16 +71,20 @@ export function Oracle({ progress, overview }: { progress?: Progress; overview?:
       {mutation.isPending && <p role="status">Analisando sua consulta…</p>}
       <div ref={bottom} />
     </div>
-    <div className="row" aria-label="Sugestões de pergunta">{prompts.map(prompt => <Button key={prompt} variant="outlined" disabled={busy}
+    <div className="row" aria-label="Sugestões de pergunta">{prompts.map(prompt => <Button key={prompt} variant="outline" disabled={busy}
       onClick={() => send({ question: prompt, includeHealth: form.getValues('includeHealth') })}>{prompt}</Button>)}</div>
     {mutation.error && <Alert severity="error">{failure}</Alert>}
     <form className="surface overview" noValidate onSubmit={form.handleSubmit(send)}>
-      <FormControlLabel label="Autorizar o envio de um resumo de recuperação e carga dos últimos 28 dias ao Gemini nesta consulta."
-        control={<Checkbox {...health} inputRef={healthRef} checked={form.watch('includeHealth')} disabled={busy} />} />
-      <TextField {...question} inputRef={questionRef} label="Pergunta ao Oráculo" fullWidth disabled={mutation.isPending}
-        error={!!form.formState.errors.question} helperText={form.formState.errors.question?.message}
-        slotProps={{ htmlInput: { maxLength: 300 } }} />
-      <div><Button type="submit" variant="contained" disabled={busy}>{mutation.isPending ? 'Enviando…' : cooldown ? `Aguarde ${cooldown}s` : 'Enviar'}</Button></div>
+      <label className="carbon-check-label" htmlFor="oracle-health-consent">
+        <input {...health} ref={healthRef} id="oracle-health-consent" type="checkbox" checked={form.watch('includeHealth')} disabled={busy} />
+        <span>Autorizar o envio de um resumo de recuperação e carga dos últimos 28 dias ao Gemini nesta consulta.</span>
+      </label>
+      <label className="profile-field" htmlFor="oracle-question">Pergunta ao Oráculo
+        <Input {...question} ref={questionRef} id="oracle-question" disabled={mutation.isPending} maxLength={300}
+          aria-invalid={!!form.formState.errors.question} aria-describedby={form.formState.errors.question ? 'oracle-question-error' : undefined} />
+        {form.formState.errors.question && <small id="oracle-question-error" className="field-error">{form.formState.errors.question.message}</small>}
+      </label>
+      <div><Button type="submit" variant="default" disabled={busy}>{mutation.isPending ? 'Enviando…' : cooldown ? `Aguarde ${cooldown}s` : 'Enviar'}</Button></div>
       <p>Conversa mantida nesta sessão. Em caso de dor, procure orientação profissional.</p>
     </form>
   </section>

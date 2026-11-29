@@ -77,3 +77,7 @@ Stack-alvo consolidada em AGENTS.md; manter Next.js/React/FastAPI/Neon/Kotlin. B
 ## Modo foco e regressão Saúde
 
 Restaurados os IDs públicos das abas Saúde e relações aria-controls/aria-labelledby em ambos os sentidos, sem afrouxar teste existente; assertions adicionais no fluxo desktop/mobile. Modo foco migrado de MUI para Button, Alert, Input, Progress e Dialog Radix com overlay e restauração de foco; regras de treino, persistência, timer e Avatar V2 mantidas. Revisão estática do diff; build e Playwright ainda não confirmados. Skills solicitadas não localizadas na lista instalada deste ambiente; guia React Best Practices disponível consultado. CI completa ao final.
+
+## Peso, missões, conquistas e Oráculo
+
+Removidos imports diretos MUI de weight.tsx, missions.tsx e oracle.tsx. Campos RHF/Zod com labels, aria-invalid e mensagens associadas; diálogos Radix preservam bloqueio em mutação, foco de retorno e confirmação de penalidade. Checkbox nativo mantém consentimento explícito, inicialmente desmarcado e resetado após envio/erro. Mantidos API, cache, idempotência dos votos, recompensas e fallback. Revisão estática; build/Playwright do novo SHA pendentes. CI intermediária do modo foco ainda em execução na consulta; CI completa no final. As cinco skills externas solicitadas não constam na lista instalada; React Best Practices consultada.

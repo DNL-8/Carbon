@@ -1,7 +1,10 @@
 'use client'
 
-import { useState } from 'react'
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } from '@mui/material'
+import { useRef, useState } from 'react'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
+import { Dialog, DialogActions, DialogContent, DialogTitle, DialogDescription } from './ui/dialog'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { WeightChart } from './ui/health-charts'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -27,6 +30,8 @@ export function Weight({ stats, profile, onProfile }: { stats: z.infer<typeof da
   const max = Math.max(...days.map(item => item.kg))
   const padding = days.length ? Math.max(1, (max - min) * 0.15) : 1
   const [deleteDay, setDeleteDay] = useState<string>()
+  const deleteOpener = useRef<HTMLButtonElement>(null)
+  const weightHeading = useRef<HTMLHeadingElement>(null)
   const [expanded, setExpanded] = useState(false)
   const [message, setMessage] = useState('')
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { dateKey: today, kg: current ?? undefined } })
@@ -46,7 +51,7 @@ export function Weight({ stats, profile, onProfile }: { stats: z.infer<typeof da
     },
   })
   return <section className="surface overview" aria-labelledby="weight-title">
-    <header className="between"><div><h2 id="weight-title">Peso corporal e evolução física</h2><p>Registre e acompanhe suas pesagens.</p></div>
+    <header className="between"><div><h2 id="weight-title" ref={weightHeading} tabIndex={-1}>Peso corporal e evolução física</h2><p>Registre e acompanhe suas pesagens.</p></div>
       {delta !== null && <small className="mono">{delta > 0 ? '+' : ''}{formatMetric(delta, 'kg')} vs. anterior</small>}
     </header>
     {message && <p className="green" role="status">{message}</p>}
@@ -55,21 +60,25 @@ export function Weight({ stats, profile, onProfile }: { stats: z.infer<typeof da
       <div className="health-stack"><div className="stats-grid">
         <div className="surface inset metric"><p>Peso atual</p><strong className="mono">{formatMetric(current, 'kg')}</strong></div>
         <div className="surface inset metric"><p>IMC calculado</p><strong className="mono orange">{formatMetric(bmi?.bmi)}</strong>
-          {bmi ? <p>{bmi.label}</p> : <Button size="small" onClick={onProfile}>Editar ficha</Button>}</div>
+          {bmi ? <p>{bmi.label}</p> : <Button variant="outline" onClick={onProfile}>Editar ficha</Button>}</div>
       </div>
       <form className="health-stack" noValidate onSubmit={form.handleSubmit(data => {
         if (data.dateKey > today) { form.setError('dateKey', { message: 'Informe uma data até hoje.' }, { shouldFocus: true }); return }
         setMessage(''); mutation.mutate(data)
       })}>
         <div className="stats-grid">
-          <TextField {...dateInput} inputRef={dateRef} label="Data da pesagem" type="date" size="small"
-            error={!!form.formState.errors.dateKey} helperText={form.formState.errors.dateKey?.message}
-            slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: today } }} />
-          <TextField {...kgInput} inputRef={kgRef} label="Peso (kg)" type="number" size="small" defaultValue={current ?? ''}
-            error={!!form.formState.errors.kg} helperText={form.formState.errors.kg?.message}
-            slotProps={{ htmlInput: { min: 20, max: 500, step: 'any' } }} />
+          <label className="profile-field" htmlFor="weight-date">Data da pesagem
+            <Input {...dateInput} ref={dateRef} id="weight-date" type="date" max={today}
+              aria-invalid={!!form.formState.errors.dateKey} aria-describedby={form.formState.errors.dateKey ? 'weight-date-error' : undefined} />
+            {form.formState.errors.dateKey && <small id="weight-date-error" className="field-error">{form.formState.errors.dateKey.message}</small>}
+          </label>
+          <label className="profile-field" htmlFor="weight-kg">Peso (kg)
+            <Input {...kgInput} ref={kgRef} id="weight-kg" type="number" defaultValue={current ?? ''} min={20} max={500} step="any"
+              aria-invalid={!!form.formState.errors.kg} aria-describedby={form.formState.errors.kg ? 'weight-kg-error' : undefined} />
+            {form.formState.errors.kg && <small id="weight-kg-error" className="field-error">{form.formState.errors.kg.message}</small>}
+          </label>
         </div>
-        <Button type="submit" variant="contained" disabled={mutation.isPending}>Registrar peso</Button>
+        <Button type="submit" variant="default" disabled={mutation.isPending}>Registrar peso</Button>
       </form></div>
       <div className="surface inset health-stack health-inset">
         <div className="between"><h3>Curva de evolução</h3>
@@ -80,19 +89,22 @@ export function Weight({ stats, profile, onProfile }: { stats: z.infer<typeof da
         <h3>Histórico de pesagens</h3>
         {!weights.length && <p>Registre sua primeira pesagem.</p>}
         <ul className="list">{(expanded ? weights : weights.slice(0, 3)).map(row => <li key={row.dateKey}>
-          <Button onClick={() => form.reset(row)} aria-label={'Editar pesagem de ' + formatDay(row.dateKey)}>{formatDay(row.dateKey)} · {formatMetric(row.kg, 'kg')}</Button>
-          <Button color="error" aria-label={'Excluir pesagem de ' + formatDay(row.dateKey)} onClick={() => { mutation.reset(); setDeleteDay(row.dateKey) }} disabled={mutation.isPending}>Excluir</Button>
+          <Button variant="ghost" onClick={() => form.reset(row)} aria-label={'Editar pesagem de ' + formatDay(row.dateKey)}>{formatDay(row.dateKey)} · {formatMetric(row.kg, 'kg')}</Button>
+          <Button variant="destructive" aria-label={'Excluir pesagem de ' + formatDay(row.dateKey)} onClick={event => { deleteOpener.current = event.currentTarget; mutation.reset(); setDeleteDay(row.dateKey) }} disabled={mutation.isPending}>Excluir</Button>
         </li>)}</ul>
-        {weights.length > 3 && <Button onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos' : 'Ver histórico'}</Button>}
+        {weights.length > 3 && <Button variant="outline" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos' : 'Ver histórico'}</Button>}
       </div>
     </div>
-    <Dialog open={!!deleteDay} onClose={() => { if (!mutation.isPending) setDeleteDay(undefined) }} aria-labelledby="weight-delete">
-      <DialogTitle id="weight-delete">Excluir pesagem?</DialogTitle>
-      <DialogContent>{deleteDay && <p>Remover o registro de {formatDay(deleteDay)}?</p>}
+    <Dialog open={!!deleteDay} onOpenChange={open => { if (!open && !mutation.isPending) setDeleteDay(undefined) }}>
+      <DialogContent onEscapeKeyDown={event => { if (mutation.isPending) event.preventDefault() }}
+        onInteractOutside={event => { if (mutation.isPending) event.preventDefault() }}
+        onCloseAutoFocus={event => { event.preventDefault(); const opener = deleteOpener.current; if (opener?.isConnected && !opener.disabled) opener.focus(); else weightHeading.current?.focus() }}>
+        <DialogTitle>Excluir pesagem?</DialogTitle>
+        <DialogDescription>{deleteDay ? 'Remover o registro de ' + formatDay(deleteDay) + '?' : 'Confirme a exclusão.'}</DialogDescription>
         {mutation.error && <Alert severity="error">{errorMessage(mutation.error)}</Alert>}
+        <DialogActions><Button variant="ghost" onClick={() => setDeleteDay(undefined)} disabled={mutation.isPending}>Cancelar</Button>
+          <Button variant="destructive" onClick={() => { if (deleteDay) mutation.mutate({ dateKey: deleteDay }) }} disabled={mutation.isPending}>Confirmar exclusão</Button></DialogActions>
       </DialogContent>
-      <DialogActions><Button onClick={() => setDeleteDay(undefined)} disabled={mutation.isPending}>Cancelar</Button>
-        <Button color="error" onClick={() => { if (deleteDay) mutation.mutate({ dateKey: deleteDay }) }} disabled={mutation.isPending}>Confirmar exclusão</Button></DialogActions>
     </Dialog>
   </section>
 }
