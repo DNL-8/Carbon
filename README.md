@@ -26,7 +26,7 @@ Conheça o [app web](https://carbon-web-nine.vercel.app), o [Avatar 3D](docs/ava
 | --- | --- |
 | 🏋️ Treinos | Catálogo, séries, cargas, repetições, descanso e histórico. |
 | ⚔️ Progressão RPG | XP, Qi, níveis, missões, chefes, votos e conquistas. |
-| 🛡️ Arsenal e avatar | Equipamentos, conjuntos e prévia 3D; V2 disponível, V3 experimental. |
+| 🛡️ Arsenal e avatar | Equipamentos, conjuntos e prévia 3D; V2 disponível, V3 experimental com 250 equipamentos principais e 26 capas (276 itens). |
 | ❤️ Saúde e relatórios | Passos, sono, frequência cardíaca, calorias, peso, IMC e tendências. |
 | 📥 Importação | Apple Health, Samsung Health, GPX, CSV e integração Strava. |
 | 📱 Android | Sincronização dos dados autorizados do Health Connect. |
@@ -52,8 +52,8 @@ flowchart TD
 
 | Camada | Stack e diretório |
 | --- | --- |
-| Web | `frontend/` · Next.js, TypeScript, Material UI, Emotion, MUI X Charts, TanStack Query |
-| 3D | Three.js, React Three Fiber, Blender, GLB/glTF |
+| Web | `frontend/` · Next.js, React, TypeScript, TanStack Query; shadcn/ui, Tailwind 4, Radix, Recharts, Motion e Sonner em migração (MUI/Emotion temporários) |
+| 3D | Three.js, React Three Fiber, Blender/Python, GLB/glTF; Rigify e otimização de assets como destino |
 | API | `backend/` · Python, FastAPI, Pydantic, Authlib, SQLAlchemy, Alembic |
 | Android | `android/` · Kotlin, Jetpack Compose, Health Connect, WorkManager |
 | Regras e automação | `src/` · regras RPG compartilhadas; `scripts/` · testes, backup e publicação |

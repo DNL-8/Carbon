@@ -36,7 +36,7 @@ Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em
 - Web: Next.js App Router (Turbopack), React, TypeScript, shadcn/ui, Tailwind CSS 4, Radix UI, Motion, Recharts, Sonner, TanStack Query, React Hook Form, Zod, OpenAPI Fetch e Iconify local (Solar Bold Duotone, Health Icons e Game Icons, com licenças).
 - API e dados: Python, FastAPI, Pydantic, Authlib, SQLAlchemy, Alembic, Uvicorn, PostgreSQL/Neon.
 - Android: Kotlin, Jetpack Compose, Health Connect, WorkManager, Gradle.
-- Criação 3D sem Meshy: Blender, Blender Cloud para sessões autorizadas, bpy/Python, Geometry Nodes, Rigify, Mixamo opcional para animações com licença adequada, Cloth e Texture Paint. Reaproveitar personagens, esqueletos, materiais, clipes e equipamentos existentes; preservar IDs, inventários e encaixes. Exportar GLB/glTF, validar com glTF Validator, otimizar com glTF Transform, Meshoptimizer, KTX2/Basis Universal e LOD conforme medições.
+- Criação 3D sem Meshy: Blender, Blender Cloud para sessões autorizadas, bpy/Python, Geometry Nodes, Rigify, Mixamo opcional para animações com licença adequada, Cloth e Texture Paint. Remodelar ou substituir protótipos de personagens e equipamentos conforme a direção artística aprovada; reutilizar apenas o que atender à qualidade exigida. V3: 250 peças principais + 26 capas (276 itens), 30 conjuntos e 60 famílias planejadas. Preservar os 104 IDs legados, propriedade, benefícios e progresso; manter ou migrar contratos de rig, sockets, animações e encaixes com validação. Exportar GLB/glTF, validar com glTF Validator, otimizar com glTF Transform, Meshoptimizer, KTX2/Basis Universal e LOD conforme medições.
 - Runtime 3D: Three.js, React Three Fiber, AnimationMixer, PBR e WebGL 2; Drei somente quando simplificar recursos existentes. V3 continua experimental até homologação artística, física e de desempenho.
 - Integrações: Google OAuth, Gemini, Strava, Health Connect; avaliar Wger, Free Exercise DB, Open Food Facts, Open-Meteo, OpenAQ e Resend segundo necessidade, licença, custo, limites e privacidade. Não enviar dados pessoais a serviços não autorizados.
 - Ferramentas: Bun, Turbopack, Biome, uv, Ruff, pytest, Playwright, axe-core, k6, CodeQL, Dependabot, GitHub Actions, pg_dump/pg_restore, age, Vercel e Neon.
@@ -100,7 +100,7 @@ Execute cada comando em seu diretório. As versões abaixo seguem a CI e os READ
 
 ### Arsenal e progressão RPG
 
-- Preserve os 104 IDs atuais, os dez IDs dos conjuntos, os quatro slots e a propriedade individual dos inventários; a expansão V2 mantém os 52 IDs anteriores. Evite renomear IDs para mudar nomes de apresentação.
+- No modo legado V2, preserve os 104 IDs, os dez IDs dos conjuntos, os quatro slots e a propriedade individual dos inventários; a expansão V2 mantém os 52 IDs anteriores. Evite renomear IDs para mudar nomes de apresentação.
 - Mantenha o catálogo TypeScript em `src/utils/equipmentCatalog.ts` e o JSON FastAPI em `backend/app/data/equipment.json` equivalentes. Rode a paridade e as verificações visuais/econômicas descritas em [docs/ci.md](docs/ci.md).
 - O backend define requisito, modalidade e preço. `buy` é a aquisição (compra ou resgate), `equip` exige posse. Preserve o bloqueio de progresso por usuário, a idempotência, o débito único de compras e o resgate sem débito. Não equipar automaticamente nem reemitir recompensas já possuídas.
 - Preserve 15 recompensas (sete ranks e oito reinos), 87 compras e dois iniciais. Mudanças de preços ou bônus exigem revisão explícita de progressão/economia; bônus de quatro peças substitui o de duas.
@@ -125,7 +125,7 @@ Verifique a lista de skills disponíveis na sessão e os diretórios reais do am
 
 ### Avatar V2 e publicação
 
-- Preserve Three.js, React Three Fiber, GLBs originais, sete clips, quatro slots de inventário, cinco sockets internos, 104 IDs e fallback. Não adicionar motores, servidores ou dependências sem necessidade demonstrada.
+- No V2, preserve Three.js, React Three Fiber, fallback funcional, sete clips, quatro slots de inventário, cinco sockets internos e 104 IDs. No V3, os modelos podem ser substituídos após validação; preserve contratos e alternativas de recuperação. Não adicionar motores, servidores ou dependências sem necessidade demonstrada.
 - Use o laboratório `feature/avatar-v2-glb` para gerar/exportar os modelos e validar a matriz rígido/skinned/Blender. Não execute `frontend/experiments/avatar-v2/prepare.mjs` na main integrada. Transfira apenas artefatos homologados, conferindo hashes e lockfile.
 - Respeite os limites de 1,5 MB e 18.000 triângulos por GLB; métricas de software e proxies de colisão não comprovam desempenho físico ou ausência de interseções completas. Consulte [Avatar 3D](docs/avatar-3d.md) e [homologação](docs/HOMOLOGACAO-AVATAR-V2.md).
 - Por decisão do proprietário, os `vercel.json` da raiz, frontend e backend configuram bloqueio de deploy automático para main, laboratório e transferência. Preserve esse bloqueio; não dispare deploy manual, reative publicação ou crie release sem autorização específica. CI e publicação de código são distintas do deploy.
@@ -152,7 +152,7 @@ Revise `git diff --check`, `git diff` e `git status --short`; confirme que apena
 
 ### Avatar/Arsenal V3 integrado
 
-A main contém V3 desde `0bbab99`. As regras de 104 IDs, quatro slots e orçamento V2 acima continuam aplicáveis ao modo legado; V3 preserva esses IDs e acrescenta 172 peças, cinco slots principais e 26 capas cosméticas. Preserve flag desligada por padrão, modo de recompensa reversível, transações por proprietário, rig/morphs, PBR e limites totais 350/200/100/50 mil triângulos. Não confundir pacote runtime de CI com deploy. Consulte [ARSENAL-V3.md](frontend/experiments/avatar-v3/ARSENAL-V3.md) antes de alterar V3. Não declarar aprovação artística ou física com base na CI.
+A main contém V3 desde `0bbab99`. As regras de 104 IDs, quatro slots e orçamento V2 acima continuam aplicáveis ao modo legado; V3 preserva esses 104 IDs (78 principais e 26 cosméticos) e acrescenta 172 IDs principais, totalizando 250 equipamentos principais em cinco slots + 26 capas cosméticas = 276 itens. A preservação é de dados, não da geometria antiga. Preserve flag desligada por padrão, modo de recompensa reversível, transações por proprietário, rig/morphs, PBR e limites totais 350/200/100/50 mil triângulos. Não confundir pacote runtime de CI com deploy. Consulte [ARSENAL-V3.md](frontend/experiments/avatar-v3/ARSENAL-V3.md) antes de alterar V3. Não declarar aprovação artística ou física com base na CI.
 
 ## 11. Migração Carbon v1.0
 

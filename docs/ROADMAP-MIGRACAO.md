@@ -7,19 +7,19 @@ Base: `00060a434a4425289dbab67f80eca9c5d9edd1f7`. Branch: `feature/shadcn-migrat
 - [x] Branch criada e HEAD conferido.
 - [x] Manifesto frontend inspecionado: MUI 7, Emotion e MUI X Charts 8 ainda presentes; Next, React, TypeScript, TanStack Query, Zod, React Hook Form e Three.js preservados.
 - [ ] Inventário completo de páginas, imports e tokens; revisar AGENTS.md, README e DESIGN.md.
-- [ ] Configurar Tailwind, shadcn/ui, Radix e gerar bun.lock com Bun real; manter MUI durante transição.
+- [x] Configurar Tailwind, shadcn/ui, Radix e gerar bun.lock com Bun real; manter MUI durante transição.
 - [ ] Migrar componentes e páginas, Recharts, Sonner e Motion; validar acessibilidade, CSP e regressões antes de remover dependências antigas.
 - [ ] Ícones locais Solar Bold Duotone, Health Icons e Game Icons via Iconify; licenças e atribuições.
 - [ ] Wger, Free Exercise DB, Open Food Facts, Open-Meteo, OpenAQ; reaproveitar Strava, Gemini e Health Connect; validar limites e privacidade.
 - [ ] Calistenia: árvore, ranks F–S, séries, isometria, recordes, missões, XP/Qi idempotentes.
-- [ ] Avatar/Arsenal V3: preservar IDs, economia e fallback; validar rig, encaixes, GLB, LOD e hardware; flag de produção desligada até homologação.
+- [ ] Avatar/Arsenal V3: desenvolver/refinar dois personagens e 276 itens (250 principais + 26 capas) em Blender, sem Meshy; preservar IDs, economia e fallback; validar rig, encaixes, GLB, LOD e hardware; flag de produção desligada até homologação.
 - [ ] Saúde e nutrição: sem humor, ciclo menstrual ou pontuação do sono.
 - [ ] CI por SHA: frontend/backend/Android, Arsenal/Avatar, CodeQL, auditorias, k6 10/20, backup e rollback em ambiente descartável.
 - [ ] Homologação final e preparação da release; sem deploy automático ou alterações de produção.
 
 ## Evidências e retomada
 
-Consulta de workflows do SHA base não retornou execuções; não há aprovação comprovada para este SHA. Nenhum teste novo foi executado. Próximo passo: inventário de imports e preparação de dependências em ambiente com Bun e checkout real. Não fabricar lockfile. Verificar CI antes de commits dependentes e usar expected_sha quando disponível. Registrar SHA, arquivos, testes e links a cada incremento. Skills visuais condicionadas à disponibilidade. Não modificar secrets, Neon real ou proteção de branches.
+Consulta de workflows do SHA base não retornou execuções; não há aprovação comprovada para este SHA. Nenhum teste novo foi executado. Próximo passo: inventário de imports e preparação de dependências em ambiente com Bun e checkout real. Não fabricar lockfile. Executar verificações proporcionais durante a migração e CI completa no SHA final; usar expected_sha quando disponível. Registrar SHA, arquivos, testes e links a cada incremento. Skills visuais condicionadas à disponibilidade. Não modificar secrets, Neon real ou proteção de branches.
 
 ## Progresso da fundação visual
 
@@ -64,3 +64,12 @@ Stack-alvo consolidada em AGENTS.md; manter Next.js/React/FastAPI/Neon/Kotlin. B
 
 - Evidência do SHA `bcb4a3e`: sete de oito workflows aprovados; [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46319919944) teve 38 testes aprovados e dois falhos pelo seletor `#health-evolucao` após migração Radix. Corrigir teste/contrato de acessibilidade sem enfraquecer cobertura; verificar outras falhas no próximo run.
 - Continuar migração visual, concluir Motion/Sonner/ícones, integrações, calistenia e Avatar/Arsenal conforme checklist. Não iniciar reescrita de framework ou integração Rust sem necessidade comprovada.
+
+## Plano definitivo de execução
+
+> **Diretriz vigente (29/11/2026):** Avatar/Arsenal V3: 250 equipamentos principais (50 por slot: elmo, peitoral, calça, botas e arma) + 26 capas cosméticas = 276 itens. Os 104 IDs legados são compatibilidade de dados, não limite de catálogo nem obrigação de preservar geometria. Remodelar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy; manter identidade artística, IDs, propriedade, economia, progresso, contratos, fallback e compatibilidade cruzada. Rig/sockets/LOD devem ser validados antes de ativar V3.
+
+1. Finalizar páginas shadcn, Motion/Sonner/ícones; corrigir regressão de aba Saúde e remover legado após paridade.
+2. Validar integrações e privacidade; implementar calistenia F–S, recordes/isometria e XP/Qi idempotentes.
+3. Refinar ou substituir modelos no Blender/Python/Geometry Nodes; Rigify, Mixamo opcional, Cloth, PBR, GLB, glTF Transform, Meshoptimizer, KTX2 e validador conforme necessidade. Manter limites totais 350/200/100/50 mil, compatibilidade e 30 conjuntos/60 famílias como metas de arte.
+4. Homologar hardware físico, Android/Health Connect, segurança, backup/rollback e k6 10/20. CI completa no SHA final; não ativar V3 nem publicar produção sem autorização e gates aprovados.

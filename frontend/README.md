@@ -1,6 +1,6 @@
 # Murim — Next.js
 
-Next.js, React, Material UI e TanStack Query. Execute bun install --frozen-lockfile em frontend/ e configure .env.local com MURIM_FASTAPI_ORIGIN. O proxy Next.js encaminha autenticação e API ao FastAPI. O único login é Google.
+Next.js, React, TypeScript e TanStack Query. Stack-alvo: shadcn/ui, Tailwind CSS 4, Radix, Recharts, Motion e Sonner; MUI/Emotion permanecem temporariamente. Execute bun install --frozen-lockfile em frontend/ e configure .env.local com MURIM_FASTAPI_ORIGIN. O proxy Next.js encaminha autenticação e API ao FastAPI. O único login é Google.
 
 Comandos: bun run dev --port 38200; bun run generate:api; bun run typecheck; bun run build; bun run test.
 
@@ -13,7 +13,7 @@ Execute `bun run lint` em `frontend/`. O comando usa Biome 2.2.6 via bunx, sem i
 
 ## Arsenal V2
 
-O componente `components/arsenal.tsx` apresenta catálogo de 104 peças, filtros, ordenação, paginação local de 24 itens, conjuntos, compra e resgate. TanStack Query consulta e invalida os dados da API; Zod valida a resposta em `lib/rpg-api.ts`. O cliente usa `acquisition` para distinguir recompensa, compra e item inicial; a autorização é do FastAPI.
+O componente `components/arsenal.tsx` apresenta o catálogo legado V2 de 104 peças, filtros, ordenação, paginação local de 24 itens, conjuntos, compra e resgate. TanStack Query consulta e invalida os dados da API; Zod valida a resposta em `lib/rpg-api.ts`. O cliente usa `acquisition` para distinguir recompensa, compra e item inicial; a autorização é do FastAPI.
 
 A prévia usa o catálogo compartilhado em `../src/utils/equipmentCatalog.ts` e não persiste alterações. `lib/equipment-art.ts` contém 33 famílias SVG e encaixes; `components/equipment-art.tsx`, `avatar-equipment-layer.tsx` e `warrior-avatar.tsx` renderizam miniaturas e mascote. Preservar teclado, foco, contraste, pausa e movimento reduzido.
 
@@ -32,3 +32,5 @@ V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 cap
 Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
 
 O painel `components/arsenal-v3.tsx` depende da API V3 habilitada; `components/avatar-v3-preview.tsx` carrega os GLBs gerados e comprimidos pela CI. Os oito GLBs não estão versionados como binários; o build de publicação precisa incluir o pacote runtime validado. Consulte [homologação V3](experiments/avatar-v3/ARSENAL-V3.md).
+
+> **Diretriz vigente (29/11/2026):** Avatar/Arsenal V3: 250 equipamentos principais (50 por slot: elmo, peitoral, calça, botas e arma) + 26 capas cosméticas = 276 itens. Os 104 IDs legados são compatibilidade de dados, não limite de catálogo nem obrigação de preservar geometria. Remodelar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy; manter identidade artística, IDs, propriedade, economia, progresso, contratos, fallback e compatibilidade cruzada. Rig/sockets/LOD devem ser validados antes de ativar V3.

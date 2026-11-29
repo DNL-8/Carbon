@@ -59,7 +59,7 @@ node scripts/check-equipment-art.mjs
 node scripts/check-arsenal-economy.mjs
 ```
 
-O primeiro script valida catálogo, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
+O primeiro script valida catálogo legado V2, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
 
 Os sete workflows de homologação disparam em pushes para main e feature/**, PRs para main e execução manual. O workflow reutilizável `ci-changes.yml` avalia o diff completo de pushes em feature: documentação isolada não inicia as suítes pesadas; alterações exclusivamente em android/ iniciam apenas Android; demais caminhos executam todas as suítes por segurança, inclusive dependências compartilhadas. PRs, main e execução manual sempre executam todas as verificações do workflow acionado. Push inicial ou diff indisponível executa por segurança. Confira todos os sete workflows e jobs obrigatórios no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
 
@@ -69,8 +69,12 @@ Consulte o [procedimento de publicação segura e rollback](publicacao-segura.md
 
 ## Evidências visuais de homologação
 
-O fluxo Playwright registra capturas das telas principais usando somente fixtures sintéticas, e `tests/arsenal-visual.spec.ts` verifica a prévia e o encaixe das 104 peças, uma captura por família visual e a preservação de posse/equipamento. As imagens ficam no artefato `murim-web-homologacao` por sete dias; a inspeção humana das imagens continua necessária. Não execute a coleta com credenciais reais nem publique dados de saúde.
+O fluxo Playwright registra capturas das telas principais usando somente fixtures sintéticas, e `tests/arsenal-visual.spec.ts` verifica a prévia e o encaixe das 104 peças legadas V2, uma captura por família visual e a preservação de posse/equipamento. As imagens ficam no artefato `murim-web-homologacao` por sete dias; a inspeção humana das imagens continua necessária. Não execute a coleta com credenciais reais nem publique dados de saúde.
 
 ## Laboratório Avatar V2
 
 O workflow `.github/workflows/avatar-v2-lab.yml` testa a branch `feature/avatar-v2-glb` quando o frontend, `src/` ou o workflow muda, e aceita execução manual. Matriz rigid/skinned/blender: orçamento GLB, sockets, rig, materiais, lint, typecheck, build e Playwright desktop/mobile; em seguida, integração autenticada do Arsenal. `.github/workflows/avatar-v2-blender.yml` verifica a exportação pelo Blender. Artefatos incluem capturas, relatórios de trajetórias e pacote de integração. Último candidato integrado: `c36846f`, [46173361553](https://github.com/DNL-8/Carbon/actions/runs/46173361553), 4/4 jobs aprovados; transferência [46174356809](https://github.com/DNL-8/Carbon/actions/runs/46174356809) conferiu hashes. Não executar `prepare.mjs` na main. Testes usam dados sintéticos. FPS do Chromium com SwiftShader não mede o hardware móvel real. Não realizar deploy; os arquivos Vercel versionados desabilitam deploy automático das branches main, laboratório e transferência, com efetividade a confirmar.
+
+## Gates finais da migração
+
+CI completa concentrada no SHA final; manter workflows intermediários ativos e corrigir regressões sem reduzir cobertura. V3: validar 276 IDs (104 legados), cinco slots e capas, ambos os personagens, transações, rig/GLB, LOD, fallback e compatibilidade cruzada. Testes de software não certificam acabamento artístico ou FPS físico. Verificar backup/rollback descartável e k6 10/20; manter produção e flag V3 inalteradas até aprovação.

@@ -1,4 +1,8 @@
-# Avatar V3 — evolução artística com Meshy 3D
+# Avatar V3 — histórico de tentativas de geração (arquivado como plano)
+
+> **Diretriz vigente (29/11/2026):** Avatar/Arsenal V3: 250 equipamentos principais (50 por slot: elmo, peitoral, calça, botas e arma) + 26 capas cosméticas = 276 itens. Os 104 IDs legados são compatibilidade de dados, não limite de catálogo nem obrigação de preservar geometria. Remodelar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy; manter identidade artística, IDs, propriedade, economia, progresso, contratos, fallback e compatibilidade cruzada. Rig/sockets/LOD devem ser validados antes de ativar V3.
+
+**Histórico, não instrução de execução:** a missão anterior com Meshy e alternativas de geração não é o plano vigente. Não iniciar novas tarefas Meshy, consumir créditos, comprar plano ou depender de exportação desse serviço. Consulte [Avatar V3 — plano Blender](CHECKLIST-AVATAR-V3-BLENDER.md). Os registros abaixo são mantidos como evidência de trabalho anterior.
 
 Atualização: 29/11/2026. Base auditada: [036fcacf](https://github.com/DNL-8/Carbon/commit/036fcacf7346c0c30e174cffa002d5d60d27a08b). Este checklist acompanha a nova missão, não substitui a homologação anterior em `frontend/experiments/avatar-v3/ARSENAL-V3.md`.
 
