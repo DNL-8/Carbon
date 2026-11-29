@@ -9,6 +9,9 @@
 | android-ci.yml | Kotlin, testes unitários, emulador Health Connect e APK debug. |
 | arsenal-v3-ci.yml | Catálogo, economia, downgrade/upgrade Alembic, persistência e navegador com V3 ativo. |
 | avatar-v3-ci.yml | Blender, geometria, compressão GLB, prévia e integração com assets reais. |
+| security-ci.yml | Auditoria de dependências e CodeQL. |
+| load-ci.yml | Carga autenticada com 10/20 usuários e integridade PostgreSQL. |
+| release-ci.yml | Testes do gate de publicação; preflight e smoke públicos manuais. |
 
 Frontend CI centraliza lint e typecheck em pushes e PRs. Os workflows V3 preservam build e testes de navegador específicos; quando acionados manualmente, executam também as verificações estáticas para manter autonomia. O Arsenal mantém o artefato OpenAPI; o Avatar usa o contrato versionado validado pelo Frontend CI. Não excluir esses testes por mudança de filtros sem garantir a execução da CI responsável.
 
@@ -44,7 +47,11 @@ node scripts/check-arsenal-economy.mjs
 
 O primeiro script valida catálogo, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
 
-Os cinco workflows disparam em pushes para main e feature/**, PRs para main e execução manual. O workflow reutilizável `ci-changes.yml` avalia o diff completo de pushes em feature: documentação isolada não inicia as suítes pesadas; alterações exclusivamente em android/ iniciam apenas Android; demais caminhos executam todas as suítes por segurança, inclusive dependências compartilhadas. PRs, main e execução manual sempre executam todas as verificações do workflow acionado. Push inicial ou diff indisponível executa por segurança. Confira todos os cinco workflows e jobs obrigatórios no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
+Os sete workflows de homologação disparam em pushes para main e feature/**, PRs para main e execução manual. O workflow reutilizável `ci-changes.yml` avalia o diff completo de pushes em feature: documentação isolada não inicia as suítes pesadas; alterações exclusivamente em android/ iniciam apenas Android; demais caminhos executam todas as suítes por segurança, inclusive dependências compartilhadas. PRs, main e execução manual sempre executam todas as verificações do workflow acionado. Push inicial ou diff indisponível executa por segurança. Confira todos os sete workflows e jobs obrigatórios no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
+
+## Publicação
+
+Consulte o [procedimento de publicação segura e rollback](publicacao-segura.md). Release CI testa o gate em PRs, e a execução manual na main exige os sete workflows e os 20 jobs de homologação do SHA exato. Nenhum deploy é disparado pelo gate.
 
 ## Evidências visuais de homologação
 
