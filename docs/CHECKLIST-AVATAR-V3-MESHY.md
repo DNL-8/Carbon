@@ -226,3 +226,14 @@ Meshoptimizer indisponível localmente; tentativa npm retornou EAI_AGAIN. Compac
 | Caçador | 29671536 | 19821196 | 81978 | 96/96/96 | 2,722° |
 
 Erro máximo UV <=7,65e-6, pesos <=1,10e-5 e normais geométricas <=1,53e-5. Ilhas UV únicas e não degeneradas; igualdade exata das posições, joints e inverse bind após leitura do arquivo emitido. PSNR normal/base/MR Murim 39,85/45,15/45,33 dB, Caçador 41,59/46,64/49,91 dB. SHA256 Murim 4c2546455d0dab377cbbae103ccd27bbb09fdde61b519b1e446fee82349a0e5e; Caçador 6222e2ff52550ac9c100a4fb67d1c884c460028ddefae738412e0c75fc9327a4. Entrega privada carbon_size_lab.zip com 2 GLBs, script e relatórios; ZIP testado. Inventário confirmou 8/8 candidatos abaixo de 20 MB. Isso não equivale a Meshopt, KTX2, render PBR, homologação artística ou teste de loader. Atlas por face sem mipmaps permanece experimental. Rig canônico, modularização, morphs, animações, licença, validação Khronos e CI pendentes. Nenhum ativo runtime alterado, nenhum binário publicado.
+
+## Teste de adaptação aos pontos articulares canônicos — 29/11/2026
+
+Reutilizados GLBs Alto corrigidos e coordenadas de cabeça/cauda de rig.py (larguras .97 Murim e 1.10 Caçador). Conversão Blender Z-up para glTF Y-up, rotação de arco mínimo preservando roll experimental, escala longitudinal estimada por segmento, skinning linear ponderado, recalculadas inverse binds e normais aproximadas. Não é equivalência das matrizes canônicas exportadas pelo Blender. UVs, materiais, imagens, pesos e índices mantidos.
+
+| Estilo | Triângulos | Bytes | Deslocamento máximo de cabeça articular (m) | Razão de alongamento de arestas p99 | Novos conflitos face/normal | Arestas abertas / não manifold |
+|---|---:|---:|---:|---:|---:|---:|
+| Murim | 179998 | 18302708 | 0,1290 | 1,239 | 267 | 0 / 0 |
+| Caçador | 179996 | 16657440 | 0,1950 | 3,368 | 724 | 0 / 0 |
+
+Ambos: zero faces degeneradas detectadas e erro máximo de bind <=5,37e-8. SHA256 Murim 81a92bb3519423b02f4f3a75f4f171287b38eaabc06225db70857287c51c2206; Caçador 37db0bfb2c51eba4fd5767bbd73c871f082030b841198913e1a2a52cf26ce36c. Rejeitados para runtime: deformações excessivas e conflitos de normais, sobretudo Caçador. Não propagar aos demais seis LODs. Entrega privada carbon_canonical_lab.zip (dois GLBs rejeitados para diagnóstico, scripts, comparação projetada e relatório), ZIP testado. Blender indisponível: corrigir landmarks, máscaras de pesos e matrizes canônicas com revisão visual e testes de animação/socket; modularização real de cabelo/roupas permanece pendente. Nenhuma alteração de catálogo, runtime ou binário publicado; nenhuma nova CI executada.
