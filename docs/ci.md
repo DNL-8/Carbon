@@ -74,3 +74,10 @@ O fluxo Playwright registra capturas das telas principais usando somente fixture
 ## Laboratório Avatar V2
 
 O workflow `.github/workflows/avatar-v2-lab.yml` testa a branch `feature/avatar-v2-glb` quando o frontend, `src/` ou o workflow muda, e aceita execução manual. Matriz rigid/skinned/blender: orçamento GLB, sockets, rig, materiais, lint, typecheck, build e Playwright desktop/mobile; em seguida, integração autenticada do Arsenal. `.github/workflows/avatar-v2-blender.yml` verifica a exportação pelo Blender. Artefatos incluem capturas, relatórios de trajetórias e pacote de integração. Último candidato integrado: `c36846f`, [46173361553](https://github.com/DNL-8/Carbon/actions/runs/46173361553), 4/4 jobs aprovados; transferência [46174356809](https://github.com/DNL-8/Carbon/actions/runs/46174356809) conferiu hashes. Não executar `prepare.mjs` na main. Testes usam dados sintéticos. FPS do Chromium com SwiftShader não mede o hardware móvel real. Não realizar deploy; os arquivos Vercel versionados desabilitam deploy automático das branches main, laboratório e transferência, com efetividade a confirmar.
+
+## Cadastro e demonstração visitante
+
+Backend inclui testes de capacidade, preservação de vínculo e limite de configuração manual. Frontend inclui `tests/visitor.spec.ts` para simulação local sem API e descarte do progresso. Carga de 20 usuários virtuais é teste sintético, não capacidade de cadastro em produção.
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.

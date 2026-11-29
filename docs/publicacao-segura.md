@@ -12,6 +12,8 @@ Objetivo: liberar somente uma revisão homologada, sem introduzir infraestrutura
 - Se houver migração necessária, confirmar conexão direta, revisão, compatibilidade retroativa, backup real e autorização específica antes de executar upgrade. Nunca usar bootstrap de banco vazio em produção. Não executar downgrade destrutivo como rollback de aplicativo.
 - Manter ENABLE_ARSENAL_V3=false até homologação física, pacote GLB de runtime, backup e migrações autorizadas. Não publicar recursos não preparados.
 
+- Confirmar limite de cadastro, acesso das contas existentes e isolamento da demonstração visitante no SHA candidato. Não abrir cadastro ou alterar flags como parte de testes.
+
 ## Publicação manual autorizada
 
 1. Preferir deployments production preparados sem atribuição dos domínios, no mesmo SHA aprovado, quando o ambiente oferecer esse recurso. Não promover um preview como se fosse o mesmo build de produção.
@@ -29,3 +31,6 @@ Ao detectar falha de readiness, versão divergente, autenticação ou regressão
 [561ebff — Load CI](https://github.com/DNL-8/Carbon/actions/runs/46242103454): 10 usuários, 2016 requisições, p95 29,57 ms, p99 70,40 ms; 20 usuários, 4032 requisições, p95 40,77 ms, p99 106,07 ms. Zero erros HTTP, todos os checks aprovados, um débito por proprietário e observador intacto. PostgreSQL local descartável, não produção.
 
 A execução real da publicação e do rollback permanece pendente. O workflow não exige token Vercel, não promove deployments nem configura proteção de branch.
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.

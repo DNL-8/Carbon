@@ -3,7 +3,7 @@
     {
       "id": "0000000000000001",
       "type": "text",
-      "text": "# Murim — Carbon\nFitness RPG & Saúde\n\nPrimeira versão: 10 usuários\n\nSnapshot: 04030c0",
+      "text": "# Murim — Carbon\nFitness RPG & Saúde\n\nPrimeira versão: 10 usuários\n\nSnapshot: 00060a4",
       "x": 0,
       "y": 0,
       "width": 380,
@@ -273,7 +273,7 @@
     {
       "id": "0000000000000054",
       "type": "text",
-      "text": "## Autenticação\n\n- Google OAuth2/OIDC e Authlib\n- Sessões próprias, cookie HttpOnly, sem senha ou visitante\n- Cadastro fechado por padrão; modo aberto configurável",
+      "text": "## Autenticação\n\n- Google OAuth2/OIDC e Authlib\n- Sessões próprias, cookie HttpOnly, sem senha ou sessão autenticada de visitante\n- Demonstração web fictícia, sem API ou persistência\n- Cadastro automático limitado a dez contas\n- Cadastro fechado por padrão; modo aberto configurável",
       "x": 1320,
       "y": -2652.5,
       "width": 480,
@@ -423,7 +423,7 @@
     {
       "id": "0000000000000084",
       "type": "text",
-      "text": "## Evidência\n\n- 04030c0: cinco workflows aprovados\n- PR 31; não comprova deploy ou hardware físico",
+      "text": "## Evidência\n\n- 00060a4: CI ainda não confirmada\n- PR 31; não comprova deploy ou hardware físico",
       "x": 1320,
       "y": 1465,
       "width": 480,
@@ -463,7 +463,7 @@
     {
       "id": "0000000000000092",
       "type": "text",
-      "text": "## Fontes\n\n- frontend/components/murim.tsx e frontend/app/page.tsx\n- Manifests, READMEs, docs/ci.md e AGENTS.md\n- Snapshot 04030c0 de 29/11/2026",
+      "text": "## Fontes\n\n- frontend/components/murim.tsx e frontend/app/page.tsx\n- Manifests, READMEs, docs/ci.md e AGENTS.md\n- Snapshot 00060a4 de 29/11/2026",
       "x": 1320,
       "y": 2755,
       "width": 480,

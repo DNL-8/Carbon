@@ -10,6 +10,10 @@ uv run uvicorn app.main:app --host 127.0.0.1 --port 38202 --no-access-log
 
 Configure APP_ORIGIN com a origem pública exata do frontend. As credenciais e IDs autorizados são privados; consulte [autenticação](../docs/python-auth-cutover.md). ENABLE_WRITES deve ser habilitado somente em ambiente preparado. /api/health verifica processo; /api/ready verifica configuração e banco.
 
+## Capacidade de cadastro
+
+`MAX_GOOGLE_USERS=10`: novos cadastros automáticos usam bloqueio transacional PostgreSQL e contagem de `auth_user`; capacidade atingida retorna 403. Contas já vinculadas continuam acessíveis. Configuração manual com mais de dez mapeamentos é rejeitada. Cadastro fechado por padrão.
+
 ## Testes
 uv run ruff check . e uv run pytest -q. Testes de integração exigem PostgreSQL descartável, loopback e banco murim_fastapi_test. Veja [CI](../docs/ci.md). Não use dados de produção.
 
@@ -28,3 +32,6 @@ Os testes `tests/test_equipment.py` e `tests/test_arsenal_postgres.py` verificam
 ## Arsenal V3 (experimental)
 
 Integrado à main em `0bbab99`, desabilitado por padrão (`ENABLE_ARSENAL_V3=false`). GET/POST `/api/arsenal/v3` usam sessão, autorização de escrita e catálogo de servidor. Revisões Alembic `0002_arsenal_v3` e `0003_arsenal_v3_mode` adicionam persistência e modo de recompensa reversível por conta. Preservar inventário legado, bloqueio por proprietário, idempotência e débito transacional. Não executar migrações de produção sem backup e autorização. Consulte [plano e evidências](../frontend/experiments/avatar-v3/ARSENAL-V3.md).
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.

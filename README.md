@@ -16,6 +16,8 @@
 
 Murim é um aplicativo web e Android de treinos e saúde, mantido no repositório Carbon. Atividades reais alimentam duas trilhas de evolução: **Caçador (XP)** e **cultivo (Qi)**. O público inicial é de dez usuários; simplicidade, desempenho, segurança e baixo custo orientam as decisões técnicas.
 
+O acesso autenticado é limitado a dez contas Google; cadastro fechado por padrão. A demonstração visitante web usa somente dados fictícios em memória, sem API ou persistência.
+
 ## Prévia visual
 
 Conheça o [app web](https://carbon-web-nine.vercel.app), o [Avatar 3D](docs/avatar-3d.md) e o [laboratório V3](frontend/experiments/avatar-v3/README.md). Capturas com dados sintéticos estão nos artefatos da [Frontend CI](https://github.com/DNL-8/Carbon/actions/workflows/frontend-ci.yml?query=branch%3Amain) e da [Android CI](https://github.com/DNL-8/Carbon/actions/workflows/android-ci.yml?query=branch%3Amain), quando disponíveis. Os artefatos têm retenção limitada. O mascote acima é uma arte do projeto.
@@ -157,10 +159,10 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 
 ## Status do projeto
 
-- [x] Arquitetura web, API, PostgreSQL e Android integrada; CI da main aprovada na publicação.
+- [x] Arquitetura web, API, PostgreSQL e Android integrada; CI aprovada em revisões anteriores; verificação do SHA atual pendente.
 - [x] Backup criptografado real, restauração isolada e migrações Alembic validadas; contagens dos registros preservadas no ensaio local.
 - [x] Backend e frontend publicados no Vercel; health/readiness e página inicial respondendo com sucesso nos smoke tests diretos.
-- [ ] Executar o workflow manual de Release CI e concluir homologação funcional com Google, Gemini e Strava reais.
+- [ ] Executar o workflow manual de Release CI e concluir homologação funcional com Google e Gemini reais; Strava opcional, sem homologação real.
 - [ ] Validar Health Connect em dispositivo físico e os fluxos essenciais de ponta a ponta.
 - [ ] Finalizar acabamento, clipping, pacote GLB e orçamento de desempenho móvel do Avatar/Arsenal V3 antes de ativá-lo.
 - [x] Licença MIT e tradução, documentação de segurança e aviso de privacidade inicial.
@@ -170,6 +172,10 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 - Publicação automática desabilitada; seguir [publicação segura e rollback](docs/publicacao-segura.md).
 - [Web](https://carbon-web-nine.vercel.app) · [API](https://carbon-api-indol.vercel.app) · [Actions](https://github.com/DNL-8/Carbon/actions). O checklist registra a publicação validada, não monitoramento contínuo.
 
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.
+
 ## Documentação
 
 | Tema | Guias existentes |
@@ -177,6 +183,7 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 | Aplicações | [Frontend](frontend/README.md) · [Backend](backend/README.md) · [Android](android/README.md) |
 | Dados e autenticação | [Neon](docs/neon-postgresql.md) · [Google OAuth](docs/python-auth-cutover.md) · [Migração legada](docs/migracao-legado.md) |
 | Avatar e Arsenal | [V2](docs/plano-arsenal.md) · [Avatar 3D](docs/avatar-3d.md) · [Homologação V2](docs/HOMOLOGACAO-AVATAR-V2.md) · [V3](frontend/experiments/avatar-v3/ARSENAL-V3.md) |
+| Estado atual | [Snapshot e pendências](docs/estado-atual.md) |
 | Qualidade e operação | [CI](docs/ci.md) · [Homologação](docs/homologacao.md) · [Auditoria](docs/auditoria.md) · [Publicação e rollback](docs/publicacao-segura.md) |
 | Design e projeto | [Design system](DESIGN.md) · [Mapa mental](docs/mapa-mental/README.md) · [Agentes](AGENTS.md) |
 

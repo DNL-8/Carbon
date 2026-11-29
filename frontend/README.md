@@ -1,6 +1,6 @@
 # Murim — Next.js
 
-Next.js, React, Material UI e TanStack Query. Execute bun install --frozen-lockfile em frontend/ e configure .env.local com MURIM_FASTAPI_ORIGIN. O proxy Next.js encaminha autenticação e API ao FastAPI. O único login é Google.
+Next.js, React, Material UI e TanStack Query. Execute bun install --frozen-lockfile em frontend/ e configure .env.local com MURIM_FASTAPI_ORIGIN. O proxy Next.js encaminha autenticação e API ao FastAPI. O único login autenticado é Google. A demonstração visitante em `components/visitor-demo.tsx` oferece Início, Treino, Saúde e Arsenal com estado local fictício, sem API ou persistência. `tests/visitor.spec.ts` verifica isolamento e descarte do progresso.
 
 Comandos: bun run dev --port 38200; bun run generate:api; bun run typecheck; bun run build; bun run test.
 
@@ -32,3 +32,6 @@ V3 oferece 250 peças principais (elmo, peitoral, calça, botas e arma) e 26 cap
 Evidências no SHA `bae4f71`: [CI Avatar](https://github.com/DNL-8/Carbon/actions/runs/46199924106) (21 testes e dois previews) e [CI aplicação](https://github.com/DNL-8/Carbon/actions/runs/46199924202) (201 Python, 36 Playwright, Android e Alembic). A CI da main após integração não foi confirmada nesta revisão documental. Restam hardware físico, aprovação artística, clipping em movimento, empacotamento de deploy, backup e migrações autorizadas. Não usar FPS de software como medida de GPU física.
 
 O painel `components/arsenal-v3.tsx` depende da API V3 habilitada; `components/avatar-v3-preview.tsx` carrega os GLBs gerados e comprimidos pela CI. Os oito GLBs não estão versionados como binários; o build de publicação precisa incluir o pacote runtime validado. Consulte [homologação V3](experiments/avatar-v3/ARSENAL-V3.md).
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.

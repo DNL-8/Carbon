@@ -4,7 +4,7 @@ Use uma instalação de homologação separada, com duas identidades Google auto
 
 ## 1. Identificar a versão e o ambiente
 
-- [ ] Confirmar SHA exato em `main`, status dos dois jobs em [GitHub Actions](https://github.com/DNL-8/Carbon/actions) e correspondência do deployment com o SHA.
+- [ ] Confirmar SHA exato em `main`, status de todos os jobs obrigatórios em [GitHub Actions](https://github.com/DNL-8/Carbon/actions) e correspondência do deployment com o SHA.
 - [ ] Confirmar que a origem web de homologação executa Next.js em `frontend/` e o upstream executa FastAPI em `backend/`, não um deployment legado Nuxt/Nitro.
 - [ ] Confirmar separação entre banco de teste e produção; conferir o [schema Neon](neon-postgresql.md) e restaurar um backup de teste em ambiente isolado antes de qualquer migração real.
 - [ ] Confirmar `APP_ORIGIN`, `MURIM_FASTAPI_ORIGIN` e as variáveis necessárias do backend, apenas pela presença e configuração no ambiente autorizado; não divulgar valores.
@@ -35,6 +35,9 @@ Seguir [python-auth-cutover.md](python-auth-cutover.md).
 - [ ] Criar registro sintético distinto em cada conta, confirmar que A nunca lê/altera B e vice-versa.
 - [ ] Validar Android com package e SHA-1 do APK de teste e o cliente Google adequado. Sessão inválida deve exigir novo login.
 - [ ] Validar expiração e revogação; não reutilizar tokens nem compartilhar cookies.
+
+- [ ] Validar capacidade de dez contas sintéticas, rejeição da próxima e acesso das contas vinculadas; testar concorrência em PostgreSQL descartável.
+- [ ] Validar demonstração visitante desktop/mobile sem chamadas API nem persistência e descarte ao sair.
 
 ## 5. Saúde, Gemini e Strava
 
@@ -91,3 +94,8 @@ Provedores reais, aparelho Android físico, revisão visual de capturas e mediç
 ## 11. Avatar V2 integrado — 28/11/2026
 
 A revisão `c36846f` passou nos quatro jobs da [CI 46173361553](https://github.com/DNL-8/Carbon/actions/runs/46173361553); [transferência 46174356809](https://github.com/DNL-8/Carbon/actions/runs/46174356809) aprovada e código integrado em `e55aec8`. [CI da main 46174423506](https://github.com/DNL-8/Carbon/actions/runs/46174423506): consultar conclusão pelo SHA, sem presumir aprovação. A prévia GLB é opcional e mantém o avatar anterior; ver [guia](avatar-3d.md) e [evidências](HOMOLOGACAO-AVATAR-V2.md). Testes sintéticos não substituem revisão visual integral, colisões exatas, bateria/FPS físico ou testes com provedores reais. Deploy automático configurado como desativado na raiz, frontend e backend; não executar deploy manual. A correspondência do ambiente público com a main permanece pendente. As seções anteriores registram o histórico, não o estado mais recente.
+
+## 12. Cadastro e demonstração — 29/11/2026
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.

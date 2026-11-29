@@ -43,3 +43,7 @@ O job Android executa os testes de interface Compose em emulador API 35 com dado
 ## Compatibilidade com Arsenal V2
 
 A expansão de equipamentos, os filtros e o mascote pertencem à interface web e às regras de negócio do FastAPI; não representam novas telas de Arsenal no APK nativo. O fluxo de autenticação, Health Connect e sincronização descrito acima permanece separado. Consulte [Arsenal V2](../docs/plano-arsenal.md) e [homologação](../docs/homologacao.md) para o status do app completo.
+
+## Acesso
+
+O limite inicial de dez usuários é aplicado pelo backend. A demonstração visitante pertence somente à web; não cria sessão Android nem permite sincronizar saúde sem autenticação.

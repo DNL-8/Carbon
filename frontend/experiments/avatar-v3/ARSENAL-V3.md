@@ -147,3 +147,10 @@ Encerrar o ciclo automático nesta etapa: os gates restantes exigem hardware, av
 ## Integração à main — 28/11/2026
 
 Autorizada pelo proprietário: fast-forward de `20181d09` para `0bbab99`, 40 commits, sem reescrever histórico. Flag V3 permanece desligada por padrão e bloqueio de deploy automático permanece versionado. Nenhuma migração de produção ou release executada. CI da main após integração ainda não confirmada nesta revisão. Gates físicos, artísticos e de publicação continuam abertos; o encerramento automático anterior permanece válido.
+
+## Estado de publicação — 29/11/2026
+
+A demonstração visitante não usa a API V3 nem concede equipamentos reais. Preservar V2, IDs e economia; V3 permanece experimental e desativado por padrão.
+
+
+Referência de código: [`00060a4`](https://github.com/DNL-8/Carbon/commit/00060a434a4425289dbab67f80eca9c5d9edd1f7). Testes novos de cadastro e visitante presentes; resultados de CI desse SHA ainda não confirmados. Vercel reporta sucesso para web e API, sem comprovar homologação ou promoção. Release v1.0.0 pendente.

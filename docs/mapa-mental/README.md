@@ -31,7 +31,8 @@ mindmap
       n3_3[Estrutura]
     g4[Dados e segurança]
       n4_0[PostgreSQL / Neon]
-      n4_1[Autenticação]
+      n4_1[Google: até 10 usuários]
+      n4_4[Demonstração visitante local]
       n4_2[Integridade]
       n4_3[Privacidade]
     g5[Integrações e Android]
@@ -55,6 +56,6 @@ mindmap
 
 ## Estado da documentação
 
-Snapshot de [`04030c0`](https://github.com/DNL-8/Carbon/commit/04030c0541ce65682cedc2cf703ba190598ec017), em 29/11/2026. Os cinco workflows desse commit foram concluídos com sucesso. V3 continua experimental e desativado por padrão. CI aprovada não equivale a homologação física ou publicação em produção.
+Snapshot de código `00060a4`, em 29/11/2026. CI desse SHA ainda não confirmada. V3 experimental e desativado por padrão.
 
 Fontes: [navegação web](../../frontend/components/murim.tsx), [frontend](../../frontend/README.md), [backend](../../backend/README.md), [CI](../ci.md), [AGENTS](../../AGENTS.md).

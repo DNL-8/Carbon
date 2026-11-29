@@ -15,7 +15,7 @@ Dados de saúde são dados pessoais sensíveis e requerem proteção especial. O
 
 ## Serviços e integrações
 
-- **Google:** autenticação OAuth/OIDC. Não há login por senha nem modo visitante. O cadastro fechado é o padrão; o mantenedor pode habilitar cadastro Google verificado.
+- **Google:** autenticação OAuth/OIDC. Não há login por senha nem sessão autenticada de visitante. A demonstração web usa dados fictícios em memória, sem API ou persistência; o progresso é descartado ao sair ou recarregar. O cadastro automático é limitado a dez contas existentes. O cadastro fechado é o padrão; o mantenedor pode habilitar cadastro Google verificado.
 - **Vercel e Neon:** hospedagem da aplicação e persistência PostgreSQL. Localização, transferências internacionais e condições contratuais de tratamento precisam ser avaliadas pelo responsável.
 - **Health Connect:** sincronização de dados autorizados no Android; permissões podem ser revogadas pelo sistema. Revogação não equivale a excluir dados já importados. Há limites de reconciliação documentados no [guia Android](android/README.md).
 - **Strava:** integração opcional por OAuth para importação de atividades, com possibilidade de desconexão. Dados anteriormente importados podem permanecer.

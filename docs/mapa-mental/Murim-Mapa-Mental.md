@@ -90,7 +90,9 @@ markmap:
   - Backup age, pg_dump e pg_restore
 - **Autenticação**
   - Google OAuth2/OIDC e Authlib
-  - Sessões próprias, cookie HttpOnly, sem senha ou visitante
+  - Sessões próprias, cookie HttpOnly, sem senha ou sessão autenticada de visitante
+  - Demonstração web local fictícia, sem API ou persistência
+  - Cadastro automático limitado a dez contas
   - Cadastro fechado por padrão; modo aberto configurável
 - **Integridade**
   - Isolamento por proprietário, transações e idempotência
@@ -128,7 +130,7 @@ markmap:
 - **Avatar V3 CI**
   - Blender, Meshoptimizer, prévia e integração GLB
 - **Evidência**
-  - 04030c0: cinco workflows aprovados
+  - 00060a4: CI ainda não confirmada
   - PR 31; não comprova deploy ou hardware físico
 
 ## Roadmap e fontes
@@ -143,4 +145,4 @@ markmap:
 - **Fontes**
   - frontend/components/murim.tsx e frontend/app/page.tsx
   - Manifests, READMEs, docs/ci.md e AGENTS.md
-  - Snapshot 04030c0 de 29/11/2026
+  - Snapshot 00060a4 de 29/11/2026
