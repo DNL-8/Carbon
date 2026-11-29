@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, FormLabel, IconButton, LinearProgress, MenuItem, Radio, RadioGroup, Switch, TextField } from '@mui/material'
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, FormLabel, IconButton, MenuItem, Radio, RadioGroup, Switch, TextField } from '@mui/material'
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { WorkoutTemplate } from '../../src/types/fitness'
 import { calculateLevel, getLevelProgress } from '../../src/utils/rpgLogic'
@@ -12,6 +12,9 @@ import {
 } from '../lib/api'
 import { authRequest, errorMessage, notifySessionChange } from '../lib/auth'
 import { Catalog } from './catalog'
+import { Alert } from './ui/alert'
+import { Button as UiButton } from './ui/button'
+import { Progress } from './ui/progress'
 import { Glyph } from './glyph'
 import { CustomWorkouts } from './custom-workouts'
 import { Achievements, Missions } from './missions'
@@ -159,7 +162,7 @@ export function Murim({ owner }: { owner: string }) {
       else main.current?.focus()
     })
   }} />
-  const signOutButton = <Button disabled={signingOut} onClick={signOut}>{signingOut ? 'Saindo…' : 'Sair da conta'}</Button>
+  const signOutButton = <UiButton variant="ghost" disabled={signingOut} onClick={signOut}>{signingOut ? 'Saindo…' : 'Sair da conta'}</UiButton>
   if (sessionError) return <main className="profile-page"><section className="surface profile-card">
     <h1>Sessão encerrada</h1><p>Entre novamente para continuar.</p>
     {error && <Alert severity="error">{error}</Alert>}
@@ -175,12 +178,12 @@ export function Murim({ owner }: { owner: string }) {
   </main>
 
   const choices = [...(custom.data ?? []), ...(catalog.data ?? [])]
-  const menus = navigation.map(([id, label, icon]) => <Button href={id === 'inicio' ? '/' : '/?tab=' + id}
-    key={id} className="menu-item" aria-current={view === id ? 'page' : undefined}
+  const menus = navigation.map(([id, label, icon]) => <UiButton asChild variant="ghost" key={id} className="menu-item"><a href={id === 'inicio' ? '/' : '/?tab=' + id}
+    aria-current={view === id ? 'page' : undefined}
     onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault(); navigate(id)
-    }}><span aria-hidden="true">{icon}</span>{label}</Button>)
+    }}><span aria-hidden="true">{icon}</span>{label}</a></UiButton>)
 
   return <div className="shell">
     <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -192,7 +195,7 @@ export function Murim({ owner }: { owner: string }) {
           <div><strong>{profile.data?.profile?.name}</strong><p className="orange">Rank {metrics?.rank ?? '—'} · Nv. {metrics?.level ?? '—'}</p></div>
         </div>
         {metrics && <><p className="mono">{totals(metrics.xp, metrics.coins)}</p>
-          <LinearProgress variant="determinate" value={level?.progressPercent ?? 0} aria-label="Progresso de experiência" />
+          <Progress value={level?.progressPercent ?? 0} aria-label="Progresso de experiência" />
           <p className="muted">{metrics.currentStreak} {metrics.currentStreak === 1 ? 'dia' : 'dias'} de sequência</p>
         </>}
       </div>

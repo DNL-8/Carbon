@@ -29,3 +29,8 @@ Consulta de workflows do SHA base não retornou execuções; não há aprovaçã
 - `7d83bb3`: manifestos e lockfile gerados pelo [runner Bun](https://github.com/DNL-8/Carbon/actions/runs/46317788698), conferidos byte a byte na transferência.
 - Incremento atual: PostCSS/Tailwind v4, configuração shadcn, aliases, cn e Button com Radix/CVA; login utiliza o novo Button. Preflight omitido enquanto MUI CssBaseline existir. A detecção Tailwind é limitada a components/ui até revisar colisões com classes legadas. Workflow temporário de dependências removido; CI normal preservada.
 - Build, lint, tipagem, Playwright, revisão visual e CSP pendentes. CI completa concentrada no final conforme autorização; não desativar workflows ou gates.
+
+## Navegação e alertas
+
+- Migração dos links de navegação, botão de saída, indicador de XP e alertas persistentes do shell para componentes compartilhados da nova UI. Mantidos href, histórico, atalhos de abertura de links e foco; demais controles MUI permanecem temporariamente.
+- CI intermediária do SHA `b4dee0b`: [Load CI](https://github.com/DNL-8/Carbon/actions/runs/46318032842) falhou nos dois cenários durante provisionamento de contas sintéticas (`403 Limite de usuarios atingido`), antes de executar k6. Corrigir fixture descartável sem relaxar limite de produção, nem reduzir usuários/cobertura. Build e testes do novo incremento pendentes.

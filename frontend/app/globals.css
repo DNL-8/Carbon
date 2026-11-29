@@ -79,7 +79,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 .topbar strong { font-size: 14px; }
 .content { width: min(100%, 1280px); padding: 22px 16px calc(148px + env(safe-area-inset-bottom)); margin: auto; display: grid; gap: 16px; }
 .bottom-menu { position: fixed; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; bottom: 0; inset-inline: 0; z-index: 20; padding: 4px 5px calc(4px + env(safe-area-inset-bottom)); background: var(--inset); border-top: 1px solid var(--border); }
-.menu-item.MuiButton-root { color: var(--muted); gap: 4px; padding: 3px; font-size: 12px; min-width: 0; }
+.menu-item.MuiButton-root, .menu-item[data-slot="button"] { color: var(--muted); gap: 4px; padding: 3px; font-size: 12px; min-width: 0; }
 .bottom-menu .menu-item { flex-direction: column; min-height: 48px; line-height: 1.25; }
 /* Keep the 3D stage inside the area above fixed navigation, including compact screens. */
 .avatar-v3-stage { height: min(360px, max(160px, calc(100svh - 160px - env(safe-area-inset-bottom)))); scroll-margin-bottom: calc(148px + env(safe-area-inset-bottom)); }
@@ -327,3 +327,9 @@ summary { cursor: pointer; color: #d4d4d8; }
 /* Avatar V2: keep keyboard-accessible camera controls within the preview width. */
 .avatar-camera { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: 260px; }
 .avatar-camera .MuiButton-root { min-width: 44px; min-height: 44px; }
+
+.menu-item[data-slot="button"] { text-decoration: none; }
+.carbon-progress { appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: 999px; overflow: hidden; background: var(--ui-muted); color: var(--ui-primary); }
+.carbon-progress::-webkit-progress-bar { background: var(--ui-muted); }
+.carbon-progress::-webkit-progress-value { background: var(--ui-primary); }
+.carbon-progress::-moz-progress-bar { background: var(--ui-primary); }

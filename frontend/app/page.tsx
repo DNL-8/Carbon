@@ -1,5 +1,5 @@
 import { headers } from 'next/headers'
-import { Alert } from '@mui/material'
+import { Alert } from '../components/ui/alert'
 import { Login } from '../components/login'
 import { Murim } from '../components/murim'
 import { getAccount } from '../lib/upstream'
