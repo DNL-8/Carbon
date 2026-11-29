@@ -191,3 +191,16 @@ Reaproveitados GLBs Alto reparados para simplificação VTK DecimatePro. Ângulo
 Todos também têm zero conflitos de orientação, nomes dos 21 joints, matrizes inverse bind e até quatro influências normalizadas. SHA256 dos NPZ ponderados: Murim Médio 62e4333df643cb90aaae4dc1642eb6079178d479bf4918a0fba2747f053e4363; Murim Econômico 677bf314d97bfebcb1c53d9f0f4d5186d0bf0aaf745c7d3de009c6e9d2fc81e8; Caçador Médio 1524e18d2a8556fb4d1a6c79030c1691a7134a81aa553fdbd2ae12001ebfbe2a; Caçador Econômico 802da19864873ecaf306160fa586b5892547a7b4efac73a3738f341673110ee3. Entrega privada carbon_retopology_weighted.zip inclui NPZs, relatório e scripts; integridade ZIP verificada.
 
 8/8 candidatos passaram na checagem de arestas; os quatro perfis inferiores são somente NPZs geométricos com pesos, ainda sem UV ou PBR transferidos. Não são GLBs finais. Checagem de arestas não certifica auto-interseções, singularidades de vértices ou deformações. Próximo gate: unwrap/baking dos três mapas PBR, validação visual no Blender, rig canônico, modularização, morphs, compressão e CI. Sem alteração de runtime ou publicação de binários; sem novos gastos.
+
+## Laboratório UV/PBR — Econômico (29/11/2026)
+
+Reprojeção experimental de três mapas PBR (base color, normal e metallic-roughness) da fonte rigada Hunyuan de 4K para atlas de 2048×2048, com ilha independente por face, 21 amostras por triângulo, preenchimento de borda e conversão aproximada de normais entre referenciais tangentes. VTK locator para projeção na superfície mais próxima. Primeira tentativa com 74 amostras atingiu limite de execução; a versão com 21 amostras concluiu os dois Econômicos.
+
+| Estilo | Triângulos | Bytes | Distância p95 de projeção (mm) | Máximo (mm) | Arestas abertas / não manifold após soldagem exata |
+|---|---:|---:|---:|---:|---:|
+| Murim | 36932 | 14691376 | 1,433 | 13,731 | 0 / 0 |
+| Caçador | 36954 | 14146072 | 1,226 | 22,080 | 0 / 0 |
+
+Validação independente dos GLBs: buffers dentro dos limites, geometria e pesos idênticos aos NPZ ponderados por face, 21 joints e matrizes inverse bind preservados, UVs finitas com área positiva e ilhas em tiles únicos, três PNG 2K, zero degenerações de face, zero conflitos de orientação, arquivos inferiores a 20 MB. SHA256 Murim: 4333d37d8c863be12420bc6d0d577f3560f4308b4577c8db34ab56544d5ecd2f; Caçador: 380f5b23dc96cde6f66d88d36b626448edd604bbc4327aa166d610eb02b97ed0.
+
+Projeções diagnósticas frente/costas/perfil com base color plano por face inspecionadas: preservam silhuetas e identidade, porém exibem triangulação aparente e possíveis artefatos. Não são renders PBR. Atlas por face aumenta vértices de renderização (110796 Murim, 110862 Caçador), desabilita mipmaps e pode sofrer aliasing ou projeção incorreta em superfícies próximas; não homologado para produção. Entrega privada carbon_uv_lab.zip, integridade ZIP verificada, inclui GLBs, diagnósticos, scripts e relatórios. Médio ainda precisa de UV/PBR. Rig canônico, modularização, morphs, animações, Blender, compressão Meshopt, licença e CI continuam pendentes. Nenhum ativo runtime alterado ou publicado; nenhum gasto adicional.
