@@ -1,7 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Alert, Button, MenuItem, Tab, Tabs, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { NativeSelect } from './ui/native-select'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
 import { useQuery } from '@tanstack/react-query'
 import { BarChart } from '@mui/x-charts/BarChart'
 import { tokens } from '../lib/theme-tokens'
@@ -60,20 +63,21 @@ export function Health({ owner, overview, profile, onProfile }: {
 
   return <section className="view" aria-labelledby="health-heading">
     <header className="view-heading"><h1 id="health-heading">Saúde e relatórios</h1><p>Acompanhe suas atividades, métricas e recuperação.</p></header>
-    <Tabs value={section} onChange={(_, value: Section) => change(value)} aria-label="Relatórios de saúde" variant="scrollable" allowScrollButtonsMobile>
-      {sections.map(([id, label]) => <Tab key={id} value={id} label={label} id={'health-tab-' + id} aria-controls={'health-' + id} />)}
-    </Tabs>
+    <Tabs value={section} onValueChange={value => { if (sections.some(([id]) => id === value)) change(value as Section) }}>
+      <TabsList aria-label="Relatórios de saúde">
+        {sections.map(([id, label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
+      </TabsList>
     {(section === 'visao-geral' || section === 'atividades') && <section className="surface catalog-filter" aria-label="Filtros do relatório">
       <div className="filter-row" role="group" aria-label="Período do relatório">
-        {(['7', '28', '90'] as const).map(days => <Button key={days} variant={days === period ? 'contained' : 'outlined'} aria-pressed={days === period} onClick={() => setPeriod(days)}>{days} dias</Button>)}
+        {(['7', '28', '90'] as const).map(days => <Button key={days} variant={days === period ? 'default' : 'outline'} aria-pressed={days === period} onClick={() => setPeriod(days)}>{days} dias</Button>)}
       </div>
-      <TextField select size="small" label="Origem" value={source} onChange={event => setSource(event.target.value as Source)}>
-        {Object.entries(sources).map(([key, name]) => <MenuItem key={key} value={key}>{name}</MenuItem>)}
-      </TextField>
+      <label className="profile-field">Origem<NativeSelect value={source} onChange={event => setSource(event.target.value as Source)}>
+        {Object.entries(sources).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+      </NativeSelect></label>
       {summary.isPending && <p role="status">Carregando relatório…</p>}
       {summary.isError && <Alert severity="error" action={<Button onClick={() => summary.refetch()}>Tentar novamente</Button>}>Não foi possível carregar o relatório.</Alert>}
     </section>}
-    <div id="health-visao-geral" role="tabpanel" aria-labelledby="health-tab-visao-geral" className="view" hidden={section !== 'visao-geral'}>
+    <TabsContent value="visao-geral" className="view">
       {totals && <>
         <div className="health-metrics">{([
           ['Tempo de treino', totals.durationMinutes, 'min'], ['Distância', totals.distanceKm, 'km'],
@@ -82,9 +86,9 @@ export function Health({ owner, overview, profile, onProfile }: {
         <p>Distância e calorias consideram os registros disponíveis. Calorias estimadas anteriormente pelo importador GPX não entram no relatório.</p>
         <section className="surface overview" aria-labelledby="trend-title">
           <header className="between"><h2 id="trend-title">Tendência de atividade</h2>
-            <TextField select label="Métrica do gráfico" value={metric} onChange={event => setMetric(event.target.value as TrendMetric)} size="small">
-              {Object.entries(details).map(([key, [label]]) => <MenuItem key={key} value={key}>{label}</MenuItem>)}
-            </TextField></header>
+            <label className="profile-field">Métrica do gráfico<NativeSelect value={metric} onChange={event => setMetric(event.target.value as TrendMetric)}>
+              {Object.entries(details).map(([key, [label]]) => <option key={key} value={key}>{label}</option>)}
+            </NativeSelect></label></header>
           {!data.trend.length && <p>Nenhuma atividade importada no período.</p>}
           {!!data.trend.length && <>
             {hasTrendMeasurements ? <div className="health-chart" role="group" aria-label="Gráfico de tendência de atividade">
@@ -108,8 +112,8 @@ export function Health({ owner, overview, profile, onProfile }: {
               <strong className="mono">{formatMetric(value, 'min')}</strong></div>)}</div>}
         </section>
       </>}
-    </div>
-    <div id="health-atividades" role="tabpanel" aria-labelledby="health-tab-atividades" className="view" hidden={section !== 'atividades'}>
+    </TabsContent>
+    <TabsContent value="atividades" className="view">
       {data && <><section className="surface overview" aria-labelledby="activity-heading">
         <h2 id="activity-heading">Atividades recentes</h2>
         {!data.activities.length && <p>Nenhuma atividade importada no período.</p>}
@@ -127,8 +131,8 @@ export function Health({ owner, overview, profile, onProfile }: {
               <td>{formatMetric(row.data.steps)}</td><td>{formatMetric(row.data.sleepHours, 'h')}</td><td>{formatMetric(row.data.restingHeartRate, 'bpm')}</td><td>{formatMetric(row.data.activeCalories, 'kcal')}</td></tr>)}</tbody>
           </table></div>}
       </section></>}
-    </div>
-    <div id="health-evolucao" role="tabpanel" aria-labelledby="health-tab-evolucao" className="view" hidden={section !== 'evolucao'}>
+    </TabsContent>
+    <TabsContent value="evolucao" className="view">
       {section === 'evolucao' && <>
         {overview ? <Weight stats={overview} profile={profile} onProfile={onProfile} /> : <p role="status">Aguardando dados do painel.</p>}
         <section className="surface overview" aria-labelledby="recovery-title">
@@ -142,9 +146,10 @@ export function Health({ owner, overview, profile, onProfile }: {
           <p>Indicador educativo do Murim.</p>
         </section>
       </>}
-    </div>
-    <div id="health-sincronizacao" role="tabpanel" aria-labelledby="health-tab-sincronizacao" className="view" hidden={section !== 'sincronizacao'}>
+    </TabsContent>
+    <TabsContent value="sincronizacao" className="view">
       {section === 'sincronizacao' && <><HealthConnect /><Strava callback={callback} /><HealthImport owner={owner} /></>}
-    </div>
+    </TabsContent>
+    </Tabs>
   </section>
 }

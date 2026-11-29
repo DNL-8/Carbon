@@ -1,0 +1,52 @@
+name: Migration chart dependencies (temporary)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/migration-chart-dependencies.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/shadcn-migration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Resolve charts, animation and notification dependencies
+        run: |
+          bun add --exact --ignore-scripts recharts@3 motion@12 sonner@2
+          bun install --frozen-lockfile --ignore-scripts
+          git diff --check -- package.json bun.lock
+          sha256sum package.json bun.lock
+      - name: Export public dependency files
+        run: |
+          for file in package.json bun.lock; do
+            echo "CARBON_FILE_BEGIN $file"
+            base64 -w 512 "$file" | sed 's/^/CARBON_DATA /'
+            echo "CARBON_FILE_END $file"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: carbon-chart-dependency-candidate
+          path: |
+            frontend/package.json
+            frontend/bun.lock
+          retention-days: 7
+          if-no-files-found: error

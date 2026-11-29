@@ -47,3 +47,8 @@ Modo visitante e catálogo de treinos migrados integralmente dos imports MUI par
 
 - Perfil e pendências offline migrados sem imports MUI; mantidos React Hook Form, Zod, campos opcionais, API, identificação por proprietário e confirmação de descarte. Select HTML nativo com área de toque de 44px e rótulos/erros associados.
 - SHA `d2ae9c4`: Load CI aprovado com os dois jobs k6 10/20; Backend, Android, Security e Release aprovados. Frontend, Avatar e Arsenal falharam em helper Playwright que ainda exigia ausência do botão visitante, em conflito com a demonstração autorizada. Helper atualizado para verificar botão e ausência de sessão autenticada; teste visitante independente preservado, sem reduzir cobertura. Revalidação pendente; outras falhas eventualmente remanescentes devem ser corrigidas.
+
+## Saúde e sincronização
+
+- Abas de saúde, filtros de período/origem/métrica, Health Connect, Strava e importação manual migrados para componentes Radix/HTML compartilhados. Contratos, consentimento OAuth, processamento em lotes, deduplicação e estados mantidos; gráficos MUI e formulário de peso ainda presentes.
+- Runner temporário somente leitura gera manifesto e lockfile reais para Recharts 3, Motion 12 e Sonner 2. Incorporar somente após sucesso e conferência de bytes; remover workflow temporário depois. Testes finais pendentes.

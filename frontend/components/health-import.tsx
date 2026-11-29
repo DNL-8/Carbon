@@ -1,7 +1,9 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Alert, Button, MenuItem, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { NativeSelect } from './ui/native-select'
 import { useQueryClient } from '@tanstack/react-query'
 import { manualHealthImportSchema, manualHealthSource } from '../shared/health'
 import { api, read } from '../lib/api'
@@ -68,19 +70,19 @@ export function HealthImport({ owner }: { owner: string }) {
     <header><h2 id="import-health">Importação manual</h2><p>Importe treinos e métricas dos seus arquivos de saúde.</p></header>
     <form className="health-stack" onSubmit={event => { event.preventDefault(); void importFiles() }}>
       <div className="rpg-grid">
-        <TextField label="Formato do arquivo" select size="small" value={source} disabled={busy} onChange={event => {
+        <label className="profile-field">Formato do arquivo<NativeSelect value={source} disabled={busy} onChange={event => {
           setSource(manualHealthSource.parse(event.target.value))
           if (files.current) files.current.value = ''
           setSelected(0); setMessage(''); setError(''); setWarnings([])
         }}>
-          {manualHealthSource.options.map(option => <MenuItem key={option} value={option}>{sources[option]}</MenuItem>)}
-        </TextField>
+          {manualHealthSource.options.map(option => <option key={option} value={option}>{sources[option]}</option>)}
+        </NativeSelect></label>
         <div className="health-stack"><label htmlFor="health-file">Arquivos de saúde</label>
           <input id="health-file" type="file" ref={files} className="health-file" accept={formats[source]} multiple={source === 'samsung_health'}
             disabled={busy} onChange={event => setSelected(event.target.files?.length ?? 0)} />
         </div>
       </div>
-      <div><Button type="submit" variant="contained" disabled={busy || !selected}>{busy ? 'Importando…' : 'Importar dados'}</Button></div>
+      <div><Button type="submit" variant="default" disabled={busy || !selected}>{busy ? 'Importando…' : 'Importar dados'}</Button></div>
     </form>
     {error && <Alert severity="error">{error}</Alert>}
     {message && <p className="green" role="status">{message}</p>}
