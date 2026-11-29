@@ -18,6 +18,10 @@ O Android usa origem fictícia no APK e fixtures sintéticas. A rotina de backup
 
 `security-ci.yml` concentra pip-audit e Bun Audit com os critérios existentes e acrescenta CodeQL para Python e JavaScript/TypeScript. CodeQL executa em PRs para main, pushes na main, execução manual e rotina semanal; auditorias de dependências também executam em pushes relevantes de feature. A permissão de escrita de alertas limita-se ao job CodeQL. Os gates antigos de auditoria permanecem durante a primeira homologação para evitar regressão; remover duplicação somente após confirmar a aprovação do novo workflow. A configuração do Dependabot cobre Bun, uv, Gradle, Docker e GitHub Actions; não implica atualização automática nem comprova cobertura de alertas Android. Trate achados de segurança antes da publicação; execução bem-sucedida do CodeQL não comprova ausência de vulnerabilidades. Não alterar configurações do repositório, segredos ou produção.
 
+## Carga e concorrência
+
+`load-ci.yml` executa k6 1.0.0 com 10 e 20 usuários virtuais, em jobs separados, cada qual com PostgreSQL descartável e API FastAPI em loopback. Usa sessões emitidas pelo serviço de autenticação para contas sintéticas, sem acessar Google, Gemini ou Strava. Exercita perfil, painel, progresso, saúde e compras concorrentes V3, validando identidade e persistência. Verifica no banco um único débito por proprietário e uma conta observadora intacta. Limites iniciais: 30 segundos por cenário, nenhum erro HTTP ou check reprovado, p95 abaixo de 1 segundo, p99 abaixo de 2,5 segundos e ao menos um ciclo por usuário em média, além de compra confirmada de todos os usuários. Os limites são objetivos de homologação local, não SLA de produção. Não testa renderização, rede pública ou Neon real. Resumos k6 são artefatos; tokens sintéticos temporários nunca são publicados.
+
 ## Caches de dependências
 
 - Python: cache de downloads e builds do uv (`~/.cache/uv`), indexado por sistema, arquitetura, Python 3.13 e hash de `backend/uv.lock`.

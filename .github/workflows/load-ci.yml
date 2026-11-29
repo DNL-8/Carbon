@@ -1,0 +1,95 @@
+name: Load CI
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  changes:
+    uses: ./.github/workflows/ci-changes.yml
+    with:
+      scope: load
+  load:
+    name: k6 · ${{ matrix.users }} usuários
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        users: [10, 20]
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: murim_fastapi_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U ci -d murim_fastapi_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:local-test-only@127.0.0.1:5432/murim_fastapi_test
+      MURIM_TEST_DATABASE_URL: postgresql://ci:local-test-only@127.0.0.1:5432/murim_fastapi_test
+      MURIM_MIGRATION_DATABASE_URL: postgresql://ci:local-test-only@127.0.0.1:5432/murim_fastapi_test
+      APP_ORIGIN: http://127.0.0.1:38212
+      GOOGLE_CLIENT_ID: load-fixture
+      GOOGLE_CLIENT_SECRET: load-fixture
+      GOOGLE_OPEN_SIGNUP: 'true'
+      PYTHON_AUTH_SECRET: load-fixture-only-not-for-production-123456
+      ENABLE_WRITES: 'true'
+      ENABLE_ARSENAL_V3: 'true'
+      LOAD_USERS: ${{ matrix.users }}
+      LOAD_FIXTURE: ${{ runner.temp }}/carbon-load-users.json
+      K6_NO_USAGE_REPORT: 'true'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-py313-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/uv.lock') }}
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '1.0.0'
+      - name: Preparar banco e sessões sintéticas
+        working-directory: backend
+        run: |
+          python -m pip install uv
+          uv sync --locked
+          MURIM_BOOTSTRAP_EMPTY=1 uv run alembic upgrade head
+          uv run python -m scripts.load_fixture seed
+      - name: Executar carga e verificar integridade
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          uv run uvicorn app.main:app --host 127.0.0.1 --port 38212 --no-access-log > "$RUNNER_TEMP/carbon-load-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -f "$LOAD_FIXTURE"' EXIT
+          curl --fail --silent --show-error --max-time 2 --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:38212/api/ready
+          k6 run --summary-export "$RUNNER_TEMP/carbon-load-summary.json" ../scripts/load/carbon.js
+          uv run python -m scripts.load_fixture verify
+      - name: Limpar sessões de teste
+        if: always()
+        run: rm -f "$LOAD_FIXTURE"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: carbon-load-${{ matrix.users }}
+          path: ${{ runner.temp }}/carbon-load-summary.json
+          if-no-files-found: warn
+          retention-days: 7
