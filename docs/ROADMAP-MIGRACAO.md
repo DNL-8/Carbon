@@ -38,3 +38,7 @@ Consulta de workflows do SHA base não retornou execuções; não há aprovaçã
 ## Correção de carga
 
 Fixture de k6 pré-provisiona identidades sintéticas vinculadas exclusivamente no PostgreSQL descartável vazio (guardas existentes preservadas), depois emite sessões pelo serviço de autenticação normal. Limite de cadastro Google de dez usuários permanece intacto. Matriz 10/20 e observador preservados. Revalidação pendente no SHA deste incremento.
+
+## Visitante e catálogo
+
+Modo visitante e catálogo de treinos migrados integralmente dos imports MUI para componentes compartilhados Button, Alert, Badge, Input e Tabs (Radix). Mantidos comportamento local sem API, filtros, busca, rótulos e ações. CSS global de transição preserva layout e não ativa Preflight. Build, testes de teclado, acessibilidade e regressão visual pendentes.
