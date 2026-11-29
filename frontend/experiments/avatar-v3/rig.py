@@ -40,12 +40,28 @@ def weights(point, width):
     arm = blend(single("Hand_"+side),single("Forearm_"+side),smooth(.92,1.015,z))
     arm = blend(arm,single("UpperArm_"+side),smooth(1.10,1.235,z))
     arm = blend(arm,single("Clavicle_"+side),smooth(1.40,1.50,z))
-    arm_mask = smooth(.20,.32,ax)*smooth(.78,.87,z)*(1-smooth(1.49,1.58,z))
+    # Distal fingers extend below the previous vertical cutoff. Preserve hand
+    # weights there without extending the arm influence into the central hips.
+    lateral = smooth(.36,.43,ax)
+    lower = smooth(.78,.87,z)*(1-lateral) + smooth(.70,.78,z)*lateral
+    arm_mask = smooth(.20,.32,ax)*lower*(1-smooth(1.49,1.58,z))
     return blend(core,arm,arm_mask)
+
+
+def validate_distal_weights(width):
+    for sign, side in ((-1,"L"),(1,"R")):
+        for x, z in ((.46,.815),(.49,.84),(.51,.865)):
+            values = weights((sign*x*width,-.039,z),width)
+            assert values.get("RIG_Hand_"+side,0)> .999, (side,x,z,values)
+        for x, z in ((.10,.83),(.14,.90)):
+            values = weights((sign*x*width,0,z),width)
+            assert values.get("RIG_Hand_"+side,0)<1e-6, (side,x,z,values)
+            assert abs(sum(values.values())-1)<1e-6, values
 
 
 def rig_avatar(style, body, facial, hair, clothing, armor, gear):
     width = 1.10 if style == "cacador" else .97
+    validate_distal_weights(width)
     data = bpy.data.armatures.new("V3_Skeleton")
     rig = bpy.data.objects.new("V3_Armature",data)
     bpy.context.collection.objects.link(rig)

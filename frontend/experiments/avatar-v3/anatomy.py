@@ -89,13 +89,16 @@ def add_body(style):
         m('ForearmFlexors',q(.379*width,-.013,1.15),q(.442*width,-.016,1.01),.046*mass,.039*mass,1.35)
         e('Wrist',wrist,(.032,.031,.044))
         e('Palm',q(.482*width,-.014,.913),(.044,.027,.063))
-        # Four individually shaped, separated fingertips; thumbs face inward.
+        # Slightly flexed fingers, tapering from knuckle to fingertip.
+        # Keep the palm, wrist, and weapon socket positions unchanged.
         for i,length in enumerate((.061,.075,.070,.055)):
             x=(.450+.021*i)*width
             a=q(x,-.017,.890)
-            b=q(x+.013*width,-.023,.890-length)
-            m('Finger',a,b,.010,.012,1.27)
-            e('Fingertip',b,(.0095,.011,.012))
+            joint=q(x+.006*width,-.025,.890-length*.54)
+            b=q(x+.010*width,-.039,.890-length)
+            m('FingerProximal',a,joint,.010,.012,1.65)
+            m('FingerDistal',joint,b,.0085,.010,1.65)
+            e('Fingertip',b,(.0085,.010,.011))
         m('Thumb',q(.456*width,-.020,.938),q(.427*width,-.042,.880),.015,.014,1.22)
         hip=q(.098*width,0,.914)
         knee=q(.107*width,-.014,.505)
@@ -201,18 +204,20 @@ def face_details(style, skin):
         x=sign*.046*width
         z=1.733
         y=-.096
-        eye=part('Eye_'+side,(x,y,z),(.024,.018,.013),white)
-        color=part('Iris_'+side,(x,-.113,z),(.0085,.0035,.009),iris)
-        pupil=part('Pupil_'+side,(x,-.116,z),(.0038,.002,.0048),dark)
-        lid=ring('Eyelid_'+side,(x,-.110,z),.024,.013,.0022,skin,sign*.002)
+        # Shallower sclera and a narrower aperture reduce the spherical, protruding look.
+        eye=part('Eye_'+side,(x,y,z),(.023,.018,.0115),white)
+        color=part('Iris_'+side,(x,-.113,z),(.008,.0035,.008),iris)
+        pupil=part('Pupil_'+side,(x,-.116,z),(.0035,.002,.0042),dark)
+        lid=ring('Eyelid_'+side,(x,-.110,z),.023,.0115,.0018,skin,sign*.0018)
         for obj in (eye,color,pupil,lid):
             shape(obj,'Blink',lambda v:(v.x,v.y,v.z*.09))
             shape(obj,'Focus',lambda v:(v.x,v.y,v.z*.63))
         brow=attach(ellipsoid('Brow_'+side,(x,-.113,1.756),(.024,.004,.0052 if hunter else .0038),
                     Vector((0,1,0)).rotation_difference(Vector((0,1,0))),segments=32,rings=20),dark)
         shape(brow,'Focus',lambda v:(v.x,v.y,v.z+sign*v.x*.22-.003))
-    mouth=part('LowerLip',(0,-.111,1.646),(.026,.006,.0046),lips)
-    upper=part('UpperLip',(0,-.112,1.654),(.025,.005,.0038),lips)
+    # Lower relief keeps the lips closer to the fused facial surface.
+    mouth=part('LowerLip',(0,-.110,1.647),(.025,.0045,.0036),lips)
+    upper=part('UpperLip',(0,-.111,1.653),(.024,.004,.0032),lips)
     for obj in (mouth,upper):
         shape(obj,'Smile',lambda v:(v.x*1.08,v.y,v.z+.006*(abs(v.x)/.026)**2))
     if hunter:
@@ -621,6 +626,13 @@ def render(body, style, folder):
     camera.location=(0,-1.5,1.72)
     camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
     scene.render.filepath=str(folder/(style+'-face.png'))
+    bpy.ops.render.render(write_still=True)
+    # Additional hand close-up for reviewing articulation and the silhouette.
+    camera.data.ortho_scale=.29
+    hand_x=.482*(1.10 if style=='cacador' else .97)
+    camera.location=(hand_x,-1.5,.89)
+    camera.rotation_euler=(Vector((hand_x,0,.89))-camera.location).to_track_quat('-Z','Y').to_euler()
+    scene.render.filepath=str(folder/(style+'-hand.png'))
     bpy.ops.render.render(write_still=True)
     camera.data.ortho_scale=.70
     target=Vector((0,0,1.64))
