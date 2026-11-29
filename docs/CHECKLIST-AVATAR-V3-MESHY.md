@@ -124,3 +124,21 @@ SHA256 Murim: `99bccc1f60ed5df7dba7a1354f3a0cd9895448517c452a01a46165f33efa03ad`
 SHA256 Caçador: `2af824707237ff89e47aedc8b8789603787914b9e12ede8e3fa25123352daa3e`.
 
 Índices e posições finitas validados. Projeções diagnósticas texturizadas frente/costas/perfil inspecionadas, não equivalentes a render PBR completo: ambos sem armadura, capa ou pedestal aparentes; Caçador com camisa azul e calça escura, braços baixos, pele marrom; Murim com roupa marcial escura, braços mais afastados e cabelo comprido projetado para trás. Não são T-pose nem malhas modulares: corpo, roupas e cabelo permanecem unidos. Necessário ajustar pose de repouso ao rig A existente, separar ou reconstruir cabelo/roupas conforme encaixes e avaliar tom de pele do Caçador sob iluminação neutra. Nenhuma garantia de ausência de autointerseções. Ambos excedem orçamento Ultra total e limite de 20 MB do runtime. Não gerar novamente sem necessidade. Nenhuma integração, alteração de catálogo, rigging, decimação ou CI de novos modelos executada nesta revisão; verificar licença antes de publicação.
+
+## Laboratório privado de rig Hunyuan — 29/11/2026
+
+Processamento local dos GLBs de v1.zip via Python/NumPy/SciPy (Blender indisponível). Criados dois GLBs experimentais, sem publicação dos binários no Git. Transformação original incorporada à geometria, altura normalizada a 1,85 m, 21 joints com nomes e hierarquia do rig.py, posições de repouso estimadas a partir das projeções dos novos personagens, pesos heurísticos de até quatro influências. Não equivalem às matrizes canônicas do Carbon.
+
+| Métrica | Murim | Caçador |
+| --- | ---: | ---: |
+| Triângulos | 498.860 | 500.000 |
+| Joints | 21 | 21 |
+| Erro máximo da soma dos pesos | 1,79e-7 | 1,79e-7 |
+| Erro máximo de bind pose amostrada (m) | 2,03e-7 | 2,32e-7 |
+| Deslocamento máximo amostrado na rotação sintética de braço 10 graus (m) | 0,1165 | 0,1139 |
+| Bytes do GLB experimental | 51.188.180 | 46.429.020 |
+
+SHA256 Murim rig lab: `f64c401b5cf1c6dc72dda9f66289ea034726d619372b7fcae4449a8b94fcb309`.
+SHA256 Caçador rig lab: `90f4f411ddcba8a23c1e815ec37bd008651ab919892688d39d9c6ca8fd60cb42`.
+
+Verificados limites de buffer, 21 joints, índices e imagens incorporadas idênticos ao original (hashes). Rotação sintética e bind pose validados numericamente em amostras; não equivalem a inspeção visual de deformação ou execução do Blender/Playwright. Entrega privada carbon_rig_lab.zip inclui dois GLBs, relatório JSON, projeção de pontos, script reproduzível e instruções. Nenhuma textura ou topologia original removida, sem morphs/animações; roupa/cabelo ainda fundidos, LOD e retarget canônico pendentes. Rig etapa 07 parcialmente executada; etapa 06 Blender não concluída. Não substituir runtime, catálogo, fallback ou flag. Licença de redistribuição continua pendente.
