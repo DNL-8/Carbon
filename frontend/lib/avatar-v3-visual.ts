@@ -137,6 +137,14 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
     return undefined
   }
   const width=style==='cacador'?1.10:.97
+  const mass=style==='cacador'?1.12:.95
+  // Match the procedural hand and garment proportions in anatomy.py.
+  const grip=(group:THREE.Group,side:'R'|'L')=>{
+    const sign=side==='R'?1:-1
+    group.userData.hand=side
+    group.position.set(sign*.482*width,.89,.039)
+    group.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(sign*.22,-1,.05).normalize())
+  }
   let maskedSkinTriangles=0
   let exposedSkinRegions={head:0,leftHand:0,rightHand:0}
   scene.updateMatrixWorld(true)
@@ -202,8 +210,11 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
         if(family!=='faixa')for(let i=-2;i<=2;i++)gem(group,.012+(i===0?.01:0),trim,i*.04,1.795,.104)
         if(family==='coroa')for(let i=-2;i<=2;i++)mesh(group,new THREE.ConeGeometry(.014,.052,5),trim,i*.04,1.825,.10)
       }else if(family==='mascara'||family==='visor'){
-        box(group,.18*width,family==='mascara'?.048:.022,.016,main,0,family==='mascara'?1.705:1.762,.116)
-        box(group,.12*width,.008,.02,trim,0,family==='mascara'?1.695:1.765,.125)
+        // Nose tip extends to about .14 m in front of the face. Give the
+        // lower mask clearance; keep the visor above the eye line.
+        const front=family==='mascara'?.153:.134
+        box(group,.18*width,family==='mascara'?.048:.022,.016,main,0,family==='mascara'?1.705:1.762,front)
+        box(group,.12*width,.008,.02,trim,0,family==='mascara'?1.695:1.765,front+.010)
       }else if(family==='chifrudo'){
         for(const side of [-1,1]){const horn=mesh(group,new THREE.ConeGeometry(.024,.10,12),trim,side*.115*width,1.85,0);horn.rotation.z=-side*.35}
       }else if(family==='nasal')box(group,.022,.083,.018,trim,0,1.738,.134)
@@ -211,10 +222,17 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
       else torus(group,r,.005+detail*.001,trim,0,1.79,0)
     }else if(item.slot==='peitoral'){
       if(['dobok','robe','manto','tunica'].includes(family)){
-        const sash=box(group,.26*width,.025+detail*.003,.016,trim,0,1.04,.17);sash.rotation.z=.06
+        const sash=box(group,.26*width,.025+detail*.003,.016,trim,0,1.04,.19*mass);sash.rotation.z=.06
+        sash.userData.waist=true
       }else{
-        const motif=gem(group,.025+detail*.002,trim,0,1.27,.205);motif.scale.set(1,1.3,.35)
-        if(['brigandina','malha','laminado'].includes(family))for(let i=0;i<4;i++)for(const side of [-1,1])gem(group,.008,trim,side*(.08+i*.015)*width,1.18+i*.045,.17)
+        const front=(heavy.has(family)?.225:.205)*mass+.012
+        const motif=gem(group,.025+detail*.002,trim,0,1.27,front);motif.scale.set(1,1.3,.35)
+        if(['brigandina','malha','laminado'].includes(family))for(let i=0;i<4;i++)for(const side of [-1,1]){
+          const x=(.08+i*.015)*width
+          const radius=(.218+i*.023)*width
+          const depth=(.184+i*.014)*mass
+          gem(group,.008,trim,side*x,1.18+i*.045,depth*Math.sqrt(1-(x/radius)**2)+.012)
+        }
       }
     }else if(item.slot==='calca'||item.slot==='botas'){
       const leg=item.slot==='calca',index=(FAMILY_KEYS[item.slot] as readonly string[]).indexOf(family)
@@ -225,8 +243,7 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
           if(index%3===0)torus(group,r*.97,.004,main,side*.105*width,y-.03,0)}
       }
     }else if(item.slot==='arma'){
-      group.position.set(.482*width,.913,.06)
-      group.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(.22,-1,.05).normalize())
+      grip(group,'R')
       rod(group,.017,.017,.18,main,0);rod(group,.023,.023,.025,trim,-.10)
       switch(family){
         case 'bastao':rod(group,.022,.021,.70,main,.34);break
@@ -236,7 +253,15 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
         case 'martelo':rod(group,.019,.021,.43,main,.21);box(group,.22,.14,.12,trim,0,.47);break
         case 'maca':rod(group,.020,.022,.40,main,.20);gem(group,.076,trim,0,.45,0);break
         case 'leque':for(let i=-3;i<=3;i++){const fan=box(group,.032,.27,.016,trim,i*.035,.23);fan.rotation.z=i*.20}break
-        case 'duplas':blade(group,.29,.028,.025,trim,.10);{const b=blade(group,.26,.027,-.03,main,.10);b.position.x=.07}break
+        case 'duplas':{
+          blade(group,.29,.028,.025,trim,.10)
+          const left=new THREE.Group()
+          left.name=group.name+'_L';left.userData={...group.userData}
+          extra.add(left);grip(left,'L')
+          rod(left,.017,.017,.18,main,0);rod(left,.023,.023,.025,trim,-.10)
+          blade(left,.26,.027,-.03,trim,.10)
+          break
+        }
         default:{
           box(group,family==='montante'?.24:.16,.026,.035,trim,0,.10)
           blade(group,family==='adaga'?.28:family==='montante'?.65:.58,family==='montante'?.045:.032,family==='sabre'?.09:0,trim)
@@ -250,9 +275,14 @@ export function assembleV3(source:THREE.Group, style:StyleV3, selected:readonly 
   scene.traverse(o=>{if(o instanceof THREE.Bone)bones.set(o.name,o)})
   for(const group of [...extra.children]){
     const slot=group.userData.slot
-    if(slot==='arma')bones.get('RIG_Hand_R')?.attach(group)
+    if(slot==='arma')bones.get('RIG_Hand_'+group.userData.hand)?.attach(group)
     else if(slot==='elmo')bones.get('RIG_Head')?.attach(group)
-    else if(slot==='peitoral')bones.get('RIG_Chest')?.attach(group)
+    else if(slot==='peitoral'){
+      for(const child of [...group.children]){
+        const bone=child.userData.waist?(bones.get('RIG_Spine')??bones.get('RIG_Chest')):bones.get('RIG_Chest')
+        bone?.attach(child)
+      }
+    }
     else if(slot==='calca'||slot==='botas'){
       for(const child of [...group.children]){
         const side=child.position.x>=0?'R':'L'

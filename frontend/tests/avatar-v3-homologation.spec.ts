@@ -64,7 +64,7 @@ test('catálogo completo: montagem cruzada e orçamento conservador de todos os 
   for(const style of ['murim','cacador'] as const){
     // Isolated attachment geometry audit. Real skinned GLBs are exercised in browser below.
     const source=new THREE.Group()
-    for(const name of ['Head','Chest','Hand_R','Thigh_L','Thigh_R','Shin_L','Shin_R']){
+    for(const name of ['Head','Chest','Spine','Hand_R','Hand_L','Thigh_L','Thigh_R','Shin_L','Shin_R']){
       const bone=new THREE.Bone();bone.name='RIG_'+name;source.add(bone)
     }
     const maxima:Record<string,number>={}
@@ -100,6 +100,17 @@ test('catálogo completo: montagem cruzada e orçamento conservador de todos os 
         if(item.slot!=='cosmetico_capa')expect(added).toBeGreaterThan(0)
         maxima[item.slot]=Math.max(maxima[item.slot]??0,added)
       }
+      const weapon=selected.find(item=>item.slot==='arma')
+      if(weapon){
+        const right=assembly.scene.getObjectByName('V3_Item_'+weapon.id)!
+        expect(right.parent?.name).toBe('RIG_Hand_R')
+        expect(right.getWorldPosition(new THREE.Vector3()).x).toBeGreaterThan(0)
+        if(familyOf(weapon)==='duplas'){
+          const left=assembly.scene.getObjectByName('V3_Item_'+weapon.id+'_L')!
+          expect(left.parent?.name).toBe('RIG_Hand_L')
+          expect(left.getWorldPosition(new THREE.Vector3()).x).toBeLessThan(0)
+        }
+      }
       expect(Object.values(byItem).reduce((a,b)=>a+b,0)).toBe(assembly.triangles)
       expect(assembly.textureBytes).toBeLessThanOrEqual(1200000)
       applyAvatarMotion(assembly.scene,'attack',.7,style)
@@ -111,7 +122,7 @@ test('catálogo completo: montagem cruzada e orçamento conservador de todos os 
       expect([disposedGeometries-before[0],disposedMaterials-before[1],disposedTextures-before[2]]).toEqual([geometries.size,materials.size,textures.size])
     }
     expect(seen.size).toBe(276)
-    expect(source.children).toHaveLength(7)
+    expect(source.children).toHaveLength(9)
     const extra=Object.values(maxima).reduce((a,b)=>a+b,0)+1728
     for(const quality of QUALITY_ORDER)expect(manifest.models[style][quality].triangles+extra).toBeLessThanOrEqual(QUALITY_BUDGETS[quality])
     results.push({style,items:seen.size,maxAdditionalTrianglesWithAura:extra,maxima,elapsedMs:Math.round(performance.now()-started),disposedGeometries,disposedMaterials,disposedTextures})
