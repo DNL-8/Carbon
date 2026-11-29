@@ -1,0 +1,37 @@
+# Avatar V3 — evolução artística com Meshy 3D
+
+Atualização: 29/11/2026. Base auditada: [036fcacf](https://github.com/DNL-8/Carbon/commit/036fcacf7346c0c30e174cffa002d5d60d27a08b). Este checklist acompanha a nova missão, não substitui a homologação anterior em `frontend/experiments/avatar-v3/ARSENAL-V3.md`.
+
+## Evidências da auditoria inicial
+
+- AGENTS.md e documentação V3 consultados. O AGENTS.md ainda descreve 104 itens legados; o catálogo V3 efetivamente contém 250 equipamentos + 26 cosméticos, 276 IDs únicos, 104 IDs legados, cinco slots, sete raridades, 30 conjuntos e 60 famílias.
+- `rig.py` define e valida 21 ossos RIG_*, até quatro influências normalizadas, incluindo dois ossos de capa. Preservar nomes, hierarquia, repouso, sockets, morphs e animações; não substituir pelo rig automático Meshy.
+- `avatar-v3-quality.ts` define 350/200/100/50 mil triângulos para o conjunto completo; `lod.py` reserva margem para acessórios/energia. V2 GLBs permanecem versionados. V3 é gerado na CI e a documentação indica flag desligada por padrão.
+- [CI Avatar V3 46265123720](https://github.com/DNL-8/Carbon/actions/runs/46265123720) aprovada na base auditada: jobs anatomy (murim), anatomy (cacador), integration e changes/detect. Artefatos runtime de ambos os estilos e web-runtime disponíveis na consulta. [CI Frontend](https://github.com/DNL-8/Carbon/actions/runs/46265123725), [CI Arsenal](https://github.com/DNL-8/Carbon/actions/runs/46265123643), [CI Backend](https://github.com/DNL-8/Carbon/actions/runs/46265123639) também aprovadas nessa base; isso não testa nenhum novo modelo Meshy.
+- Direção artística existente: Murim marcial com roupa escura em camadas, lapelas cruzadas, vinho/bronze, cabelo comprido amarrado, Qi dourado; Caçador mercenário medieval europeu, pele marrom média quente, mandíbula quadrada, cabelo curto para trás, barba aparada, gambeson azul-marinho, couro e aço envelhecidos, Mana azul. Criar arte original, não copiar personagens de terceiros.
+- Auditoria visual e binária ainda não realizada nesta missão; não afirmar ausência de clipping, qualidade de skin ou FPS físico. Artefatos da CI não equivalem a deploy.
+- Ambiente atual: Blender e Meshy CLI ausentes do PATH; tentativa temporária de Meshy CLI 0.8.5 via npx falhou com EAI_AGAIN (DNS do npm). Usar pipeline Blender/CI já existente para refinamento quando houver insumos; nenhuma nova execução iniciada.
+
+## Créditos
+
+Saldo consultado pelo conector Meshy: 100 créditos; seis modelos existentes listados, nenhum identificado como Murim/Caçador. Nenhuma geração enviada nesta missão. Geometria T2.5/T2: 5 créditos; 7.1/7: 20; texturas 2K listadas: 10. Recomendação: Image-to-3D T2.5 + N1 (base color) para personagem rigável; T2 + N1 para famílias, com PBR refinado offline. Alternativa 7.1 + 7 para fonte detalhada PBR, exige retopologia. Confirmar escolha dos modelos antes da criação; custo de etapas CLI não consultado. Sem compras, assinaturas, retentativas pagas ou extrapolação do saldo. Referências artísticas devem respeitar aparência existente.
+
+## Checklist da nova missão
+
+- [ ] 01. Auditar modelos existentes — inventário, código, documentação e CI consultados; inspeção GLB/capturas pendente.
+- [x] 02. Consultar saldo e custos de geração disponíveis no Meshy — 100 créditos e tabela consultados.
+- [ ] 03. Criar referências artísticas dos personagens existentes — direção recuperada; imagens ainda não geradas/aprovadas.
+- [ ] 04. Gerar Murim com Meshy.
+- [ ] 05. Gerar Caçador com Meshy.
+- [ ] 06. Validar/refinar modelos no Blender.
+- [ ] 07. Adaptar ao rig original de 21 ossos e preservar morphs.
+- [ ] 08. Gerar equipamentos modulares por famílias; preservar todos os IDs, sem gerar 250 modelos individualmente.
+- [ ] 09. Validar encaixes, clipping e deformações nos dois estilos.
+- [ ] 10. Otimizar materiais/texturas PBR.
+- [ ] 11. Validar os quatro LODs com acessórios e aura dentro dos tetos totais.
+- [ ] 12. Exportar/comprimir GLBs e validar manifesto e limites.
+- [ ] 13. Integrar ao Carbon reaproveitando runtime, flag e fallback V2.
+- [ ] 14. Executar CI dos novos modelos e Playwright.
+- [ ] 15. Corrigir falhas e documentar resultados finais, incluindo inspeção artística e hardware físico quando disponível.
+
+Não alterar regras econômicas, inventários, rotas, autenticação, páginas não relacionadas, deploy, banco ou flag de produção. Não marcar etapas como concluídas sem evidência específica dos novos assets.
