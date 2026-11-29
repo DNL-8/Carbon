@@ -39,11 +39,11 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-1.4.5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
@@ -58,11 +58,11 @@ jobs:
           sudo apt-get update
           echo "key=${VERSION_ID}-$(apt-cache policy blender python3-numpy | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/avatar-debs"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/avatar-debs
           key: avatar-v3-apt-${{ runner.os }}-${{ runner.arch }}-${{ steps.apt.outputs.key }}-v1
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ${{ runner.temp }}/avatar-pip
@@ -166,7 +166,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python frontend/experiments/avatar-v3/package_assets.py "$RUNNER_TEMP/v3-runtime" frontend/public/assets/avatar-v3 --revision "$GITHUB_SHA"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/uv
           key: uv-py313-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/uv.lock') }}
@@ -179,11 +179,11 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-1.4.5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
