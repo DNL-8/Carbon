@@ -40,3 +40,7 @@ Ordem de trabalho: (1) refinar volumes do rosto fundido e detalhes palpebrais/ba
 ## Incremento facial A — candidato Blender
 
 Refinamento da máscara facial fundida, bochechas, mandíbula, nariz e orelhas; suavização localizada antes da escultura orbital. Olhos ajustados à profundidade real da órbita; sobrancelhas, lábios e sete módulos da barba do Caçador seguem a superfície decimada via raycast. Nomes, três morphs, direção artística, esqueleto, equipamentos e limites LOD mantidos. Captura adicional de rosto em três quartos. Sem texturas novas ou retopologia manual. CI Blender e comparação visual pendentes; não considerar aprovação artística comprovada. Blender Cloud indisponível na tentativa anterior; execução via CI.
+
+## Correção de execução facial A
+
+[Avatar CI 46405122539](https://github.com/DNL-8/Carbon/actions/runs/46405122539), SHA 0636360: geração do Caçador falhou em anatomy.py:139, `RuntimeError: Error: DeformGroup 'FacialBlend' not in object 'cacador_anatomy_sculpt'`, imediatamente após aplicação do modificador de suavização. Murim cancelado pelo fail-fast; integração não executada. A referência RNA do grupo não deve ser reutilizada após aplicar modificador: resolver pelo nome no objeto atualizado, remover apenas se presente e confirmar ausência. Critérios de validação, rig, anatomia e limites preservados. Novos GLBs/renderizações e CI pendentes.

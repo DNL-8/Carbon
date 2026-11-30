@@ -192,3 +192,7 @@ SHA e95c2d5: oito workflows concluídos com sucesso; [Frontend CI 46402430785](h
 ## Remodelagem facial V3 — incremento A
 
 Gerador bpy anatomy.py refinado para reduzir volumes faciais bulbosos e adaptar olhos, sobrancelhas, boca e barba à geometria real. Preservados nomes dos meshes/morphs, estilos, esqueleto, sockets e limites. Render 3/4 adicional. Fonte procedural candidata; sem novos GLBs locais (Blender ausente do container; Cloud indisponível). CI Blender e comparação visual pendentes; nenhuma ativação V3 ou alteração de produção.
+
+## Correção de execução Blender
+
+SHA 0636360: sete workflows aprovados; [Avatar CI 46405122539](https://github.com/DNL-8/Carbon/actions/runs/46405122539) falhou no Caçador por referência de grupo temporário FacialBlend após modifier_apply; Murim cancelado. Resolver novamente o grupo pelo nome e remover somente se existir. Manter assertion de ausência, sem afrouxar gates. Revalidação pendente. Nenhuma mudança em produção.

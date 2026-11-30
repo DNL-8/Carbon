@@ -136,7 +136,12 @@ def add_body(style):
     blend.factor=.75
     blend.iterations=24
     bpy.ops.object.modifier_apply(modifier=blend.name)
-    body.vertex_groups.remove(head_group)
+    # Applying a modifier can invalidate the original RNA group handle or
+    # discard the group. Resolve it again from the current object by name.
+    applied_group=body.vertex_groups.get('FacialBlend')
+    if applied_group is not None:
+        body.vertex_groups.remove(applied_group)
+    assert body.vertex_groups.get('FacialBlend') is None
     # Sculpt shallow orbital recesses on the fused surface, without opening holes.
     for v in body.data.vertices:
         x,y,z=v.co
