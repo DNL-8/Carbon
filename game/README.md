@@ -1,46 +1,42 @@
 # Carbon Game — Godot
 
-Protótipo isolado do RPG 3D, inspirado na experiência de jogos de navegador como Hordes.io, com identidade própria Murim/Caçador. Não modifica o aplicativo de saúde, a API, o banco ou a produção.
+Laboratório isolado do RPG 3D de navegador, inspirado na experiência do Hordes.io, com identidade própria Murim/Caçador. Fase atual: fundação da stack, não desenvolvimento de gameplay.
 
-## Abrir e executar
+[Stack oficial e decisões técnicas](STACK.md).
 
-1. Instale Godot 4 (edição padrão, sem .NET; projeto configurado para 4.3 ou superior).
-2. No gerenciador de projetos, importe `game/project.godot`.
-3. Execute com F6 (cena aberta) ou F5 (cena principal). A arena contém o jogador de teste e os dois modelos V2 para inspeção. Use as setas para deslocar a cápsula; câmera fixa em perspectiva. Os modelos ainda não são personagens jogáveis.
+## Abrir
 
-Via terminal, a partir da raiz do repositório, com Godot no PATH:
+1. Instale [Godot 4.6.3 stable](https://godotengine.org/download/archive/4.6.3-stable/) padrão, sem .NET.
+2. Importe game/project.godot no editor. Instale os export templates da mesma versão em Editor > Manage Export Templates.
+3. F5 executa a arena. Setas movimentam a cápsula; Murim e Caçador V2 são prévias, não personagens jogáveis.
+
+## Validação local
+
+A partir da raiz do repositório, com Godot no PATH:
 
 ```sh
 godot --headless --path game --editor --import
-godot --headless --path game --quit-after 120
-godot --path game --editor
+godot --headless --path game --script res://tests/smoke.gd
 ```
 
-Esses comandos são instruções de validação, não resultados já executados. O projeto não foi executado neste ambiente.
+## Exportação Web
 
-## Estrutura
+Preset Web versionado, renderizador Compatibility, WebAssembly, sem threads. Crie game/build/web antes de exportar:
 
-- `scenes/`: arena de teste, futuros mapas Murim/Caçador e cidade.
-- `characters/`: controlador de movimento, futuros rigs e cenas de personagens.
-- `assets/`: cópias de trabalho dos GLB V2 e futuras texturas, mapas e áudios.
-- `equipment/`, `combat/`, `enemies/`: encaixes, habilidades e NPCs futuros.
-- `ui/`, `api/`, `multiplayer/`, `tests/`: módulos reservados; ainda sem implementação.
+```sh
+mkdir -p game/build/web
+godot --headless --path game --export-release Web build/web/index.html
+python3 -m http.server 38180 --bind 127.0.0.1 --directory game/build/web
+```
 
-## Web primeiro
+No PowerShell, use New-Item -ItemType Directory -Force game/build/web e python em vez de python3 quando necessário. Abra http://127.0.0.1:38180/index.html. Não use file://. Para testar via Playwright, instale as dependências congeladas em frontend (bun install --frozen-lockfile; bunx playwright install chromium), volte à raiz e execute node game/tests/web-smoke.mjs com o servidor local ativo.
 
-Renderizador Compatibility (WebGL 2), GDScript, exportação Web sem threads inicialmente. Instale os templates da mesma versão do editor e crie um preset Web no editor. Exporte para `build/web/index.html` (fora do Git). Teste em servidor HTTP local, não via file://. A hospedagem estática e integração ao Carbon exigem validação de tamanho, MIME WASM, cache, autenticação e desempenho. Sem publicação automática. Controles de toque e exportação Android/Windows ficam para etapas posteriores.
+## CI exclusiva
 
-## Personagens e segurança
+Game CI · Godot Web importa e valida a arena, gera export Web, testa Chromium desktop e viewport mobile, guarda relatórios/capturas e pacote Web como artefatos por sete dias. Não publica automaticamente. Os resultados devem ser confirmados na execução do SHA correspondente; configuração não significa aprovação.
 
-Os GLBs V2 em `assets/characters/v2/` são cópias de blobs já presentes em `../frontend/public/assets/avatar-v2/`. Os originais permanecem intactos; sincronizar somente mediante revisão de hashes e licenças. V3 recente não está incluído. Validar escala, rig, animações, materiais, sockets, clipping e LOD no Godot antes de utilizar modelos em combate. Não alterar IDs do Arsenal nem ativar V3.
+## Segurança
 
-O protótipo é offline, sem autenticação ou progresso real. Integração futura deve usar a API FastAPI autorizada, nunca conexão direta ao Neon ou acesso a dados de saúde desnecessários. Recompensas e posse permanecem autoritativas no servidor. Multiplayer persistente é etapa separada.
+O projeto continua offline. Os dois GLBs V2 são cópias dos blobs existentes no frontend. Não há V3 integrado, API conectada, progresso real ou multiplayer. Não conectar ao Neon diretamente nem alterar IDs do Arsenal. Não modificar o aplicativo fitness, o banco ou a produção. Sem novas dependências do app.
 
-## Próximos gates
-
-- Importação real dos dois GLBs e smoke test da arena.
-- Personagem jogável com rig, animação, câmera e controles touch.
-- Orçamento gráfico e exportação Web; testar desktop e celular físico.
-- Integração de inventário e progressão em ambiente isolado, depois CI e revisão.
-
-Sem alteração de workflows existentes, deploy, migrações de banco ou integração à main.
+Próximos gates: aprovar CI e export, testar navegador físico e registrar orçamento gráfico antes de evoluir jogabilidade.

@@ -1,0 +1,126 @@
+name: Game CI · Godot Web
+
+on:
+  push:
+    branches: [main, 'feature/**']
+    paths: ['game/**', '.github/workflows/game-ci.yml', 'frontend/bun.lock', 'frontend/package.json']
+  pull_request:
+    branches: [main]
+    paths: ['game/**', '.github/workflows/game-ci.yml', 'frontend/bun.lock', 'frontend/package.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: '4.6.3'
+      GODOT_TAG: '4.6.3-stable'
+      GODOT_EDITOR_SHA256: d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3
+      GODOT_TEMPLATES_SHA256: 3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/carbon-godot/4.6.3
+            ~/.local/share/godot/export_templates/4.6.3.stable
+          key: carbon-godot-web-4.6.3-v1-${{ runner.os }}-${{ runner.arch }}
+      - name: Instalar editor e template Web oficiais
+        shell: bash
+        run: |
+          set -euo pipefail
+          editor="$HOME/.cache/carbon-godot/$GODOT_VERSION"
+          templates="$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable"
+          mkdir -p "$editor" "$templates"
+          url="https://github.com/godotengine/godot-builds/releases/download/$GODOT_TAG"
+          if [[ ! -x "$editor/godot" ]]; then
+            curl --fail --location --retry 3 --output "$RUNNER_TEMP/editor.zip" "$url/Godot_v${GODOT_TAG}_linux.x86_64.zip"
+            echo "$GODOT_EDITOR_SHA256  $RUNNER_TEMP/editor.zip" | sha256sum --check
+            unzip -p "$RUNNER_TEMP/editor.zip" "Godot_v${GODOT_TAG}_linux.x86_64" > "$editor/godot"
+            chmod +x "$editor/godot"
+            rm "$RUNNER_TEMP/editor.zip"
+          fi
+          if [[ ! -s "$templates/web_nothreads_release.zip" ]]; then
+            curl --fail --location --retry 3 --output "$RUNNER_TEMP/templates.tpz" "$url/Godot_v${GODOT_TAG}_export_templates.tpz"
+            echo "$GODOT_TEMPLATES_SHA256  $RUNNER_TEMP/templates.tpz" | sha256sum --check
+            unzip -p "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip > "$templates/web_nothreads_release.zip"
+            unzip -t "$templates/web_nothreads_release.zip"
+            rm "$RUNNER_TEMP/templates.tpz"
+          fi
+          "$editor/godot" --version | grep -F "$GODOT_VERSION.stable"
+          echo "$editor" >> "$GITHUB_PATH"
+      - name: Importar projeto e validar arena
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p game/build/reports
+          godot --headless --path game --editor --import 2>&1 | tee game/build/reports/import.log
+          ! grep -E '(^|[[:space:]])(SCRIPT ERROR:|ERROR:)' game/build/reports/import.log
+          timeout 60 godot --headless --path game --script res://tests/smoke.gd 2>&1 | tee game/build/reports/native.log
+          grep -F CARBON_NATIVE_SMOKE_OK game/build/reports/native.log
+          ! grep -E '(^|[[:space:]])(SCRIPT ERROR:|ERROR:)' game/build/reports/native.log
+      - name: Exportar Web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p game/build/web
+          godot --headless --path game --export-release Web build/web/index.html 2>&1 | tee game/build/reports/export.log
+          for file in index.html index.js index.wasm index.pck; do
+            test -s "game/build/web/$file"
+          done
+          ! grep -E '(^|[[:space:]])(SCRIPT ERROR:|ERROR:)' game/build/reports/export.log
+          du -ah game/build/web
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/ms-playwright
+          key: carbon-game-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/bun.lock') }}
+      - name: Instalar Playwright do lockfile existente
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bunx playwright install --with-deps chromium
+      - name: Testar exportação em navegador
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 38180 --bind 127.0.0.1 --directory game/build/web > game/build/reports/http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:38180/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:38180/index.html >/dev/null
+          node game/tests/web-smoke.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: carbon-game-reports
+          path: game/build/reports/
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: carbon-game-web
+          path: game/build/web/
+          retention-days: 7
+          if-no-files-found: error
