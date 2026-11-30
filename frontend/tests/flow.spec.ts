@@ -322,7 +322,7 @@ test('peso, importações, Android, Strava e consentimento no Oráculo', async (
     await route.fulfill({ status: 302, headers: { Location: callback.href } })
   })
   await strava.getByRole('button', { name: 'Conectar Strava' }).click()
-  await expect(strava.getByRole('alert')).toContainText('Strava conectado.')
+  await expect(strava.getByRole('status').filter({ hasText: 'Strava conectado.' })).toBeVisible()
   await strava.getByRole('button', { name: 'Sincronizar Strava' }).click()
   await expect(strava.getByText(/1 atividades novas/)).toBeVisible()
   await strava.getByRole('button', { name: 'Desconectar Strava' }).click()

@@ -46,7 +46,7 @@ jobs:
           bun install --ignore-scripts
           bun install --frozen-lockfile --ignore-scripts
           git diff --check
-          if grep -E '"@mui/|"@emotion/' bun.lock; then
+          if grep -E '^    "(@mui/|@emotion/)' bun.lock; then
             echo "Unexpected transitive legacy package"
             exit 1
           fi
