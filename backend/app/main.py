@@ -14,6 +14,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from .arsenal import router as arsenal_router
 from .arsenal_v3_routes import router as arsenal_v3_router
 from .auth import current_user, require_user
+from .calisthenics_routes import router as calisthenics_router
 from .catalog import router as catalog_router
 from .completion import router as completion_router
 from .config import Settings, get_settings
@@ -44,6 +45,7 @@ app.include_router(profile_router)
 app.include_router(python_auth_router)
 app.include_router(workouts_router)
 app.include_router(catalog_router)
+app.include_router(calisthenics_router)
 app.include_router(history_router)
 app.include_router(progress_router)
 app.include_router(arsenal_router)

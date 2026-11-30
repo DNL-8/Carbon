@@ -3,13 +3,13 @@ import { upstream } from '../../../lib/upstream'
 
 const business: Record<string, readonly string[]> = {
   GET: [
-    'arsenal', 'arsenal/v3', 'arsenal/conjuntos', 'catalogo', 'conquistas', 'conta', 'estado', 'extrato',
+    'arsenal', 'arsenal/v3', 'arsenal/conjuntos', 'calistenia', 'catalogo', 'conquistas', 'conta', 'estado', 'extrato',
     'health', 'heroi', 'missao', 'mobile/config', 'painel', 'progresso', 'ready',
     'saude/health-connect', 'saude/resumo', 'strava/callback', 'strava/config', 'strava/status',
     'treinos/historico', 'treinos/personalizados', 'votos',
   ],
   POST: [
-    'arsenal', 'arsenal/v3', 'arsenal/v3/mode', 'arsenal/conjuntos', 'missao', 'oracle/ask', 'saude/health-connect', 'saude/importar',
+    'arsenal', 'arsenal/v3', 'arsenal/v3/mode', 'arsenal/conjuntos', 'calistenia/tentativas', 'missao', 'oracle/ask', 'saude/health-connect', 'saude/importar',
     'strava/auth-url', 'strava/disconnect', 'strava/sync', 'treinos/concluir', 'votos',
   ],
   PUT: ['heroi', 'saude/peso'],
