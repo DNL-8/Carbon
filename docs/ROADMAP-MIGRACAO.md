@@ -101,3 +101,7 @@ Migrado custom-workouts.tsx para Button, Input, NativeSelect, Textarea, Alert e 
 ## Motion e Sonner
 
 Integrados MotionConfig com reducedMotion=user e nonce existente, LazyMotion/domAnimation e animação discreta do resumo de treino (sem esconder conteúdo); Toaster Sonner com CSS local importado, português, notificação curta ao salvar aparência e ID estável. Erros inline, feedback de treino e consentimento permanecem. Teste de confirmação adicionado. CSP do proxy não foi modificada; compatibilidade efetiva de estilos Sonner/Radix, build e Playwright precisam ser verificados no SHA. Referências: https://motion.dev/docs/react-motion-config e https://github.com/emilkowalski/sonner. React Best Practices consultada; cinco skills solicitadas não encontradas. Próximos: Iconify, retirar provider MUI, lockfile real e homologação final.
+
+## Correção Sonner
+
+Os jobs Frontend e Arsenal do SHA 7c0431c falharam no TypeScript (TS2322): ToasterProps não declara closeButtonAriaLabel. Removida somente a prop incompatível, preservando botão de fechar com rótulo padrão da biblioteca e o container em português. Nova validação pendente; nenhuma flexibilização de CSP ou redução de testes. [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46382835598).

@@ -68,7 +68,7 @@ export function Providers({ children, nonce }: { children: ReactNode; nonce?: st
       <MotionConfig reducedMotion="user" nonce={nonce}>
         <LazyMotion features={domAnimation} strict>{children}</LazyMotion>
       </MotionConfig>
-      <Toaster theme="dark" position="top-center" duration={4000} visibleToasts={1} closeButton closeButtonAriaLabel="Dispensar notificação"
+      <Toaster theme="dark" position="top-center" duration={4000} visibleToasts={1} closeButton
         containerAriaLabel="Notificações do Carbon" offset={64} mobileOffset={64}
         toastOptions={{ className: 'carbon-toast' }} />
     </QueryClientProvider>
