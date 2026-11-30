@@ -36,6 +36,7 @@ const EMPTY_AVATAR_GEAR: never[] = []
 const Health = dynamic(() => import('./health').then(module => module.Health), { loading: loadingModule })
 const Arsenal = dynamic(() => import('./arsenal').then(module => module.Arsenal), { loading: loadingModule })
 const Oracle = dynamic(() => import('./oracle').then(module => module.Oracle), { loading: loadingModule })
+const Calisthenics = dynamic(() => import('./calisthenics').then(module => module.Calisthenics), { loading: loadingModule })
 
 const navigation = [
   ['inicio', 'Início', 'home'], ['painel', 'Painel', 'dashboard'], ['treinar', 'Treinar', 'training'],
@@ -238,6 +239,7 @@ export function Murim({ owner }: { owner: string }) {
         {view === 'treinar' && <>
           {(catalog.isError || custom.isError) && <Alert severity="error" action={<Button onClick={() => {void catalog.refetch(); if (ready) void custom.refetch()}}>Tentar novamente</Button>}>Não foi possível carregar todos os treinos.</Alert>}
           {catalog.isPending && <p role="status">Carregando treinos…</p>}
+          <Calisthenics owner={owner} />
           {custom.data && <CustomWorkouts workouts={custom.data} />}
           {!catalog.isPending && <Catalog workouts={choices} onStart={start} />}
         </>}
