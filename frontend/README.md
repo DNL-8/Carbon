@@ -1,10 +1,10 @@
 # Murim — Next.js
 
-Next.js, React, TypeScript e TanStack Query. Stack-alvo: shadcn/ui, Tailwind CSS 4, Radix, Recharts, Motion e Sonner; MUI/Emotion permanecem temporariamente. Execute bun install --frozen-lockfile em frontend/ e configure .env.local com MURIM_FASTAPI_ORIGIN. O proxy Next.js encaminha autenticação e API ao FastAPI. O único login é Google.
+Next.js, React, TypeScript e TanStack Query. Na branch `feature/shadcn-migration`, a UI usa componentes compartilhados no padrão shadcn/ui, Tailwind CSS 4, Radix, Recharts, Motion, Sonner e nove SVGs locais via Iconify. MUI, MUI X Charts e Emotion foram retirados das dependências diretas e do código ativo; o peer opcional `@emotion/is-prop-valid` de Motion não está instalado. Typecheck e instalação congelada aprovados no runner de geração do lockfile; build e homologação final pendentes. Execute bun install --frozen-lockfile em frontend/ e configure .env.local com MURIM_FASTAPI_ORIGIN. O proxy Next.js encaminha autenticação e API ao FastAPI. O único login é Google.
 
 Comandos: bun run dev --port 38200; bun run generate:api; bun run typecheck; bun run build; bun run test.
 
-Playwright inicia a stack isolada, usando PostgreSQL descartável e provedores Google, Gemini e Strava simulados. Valida desktop, mobile, acessibilidade, sessões, treinos, arsenal e saúde. Não use credenciais reais.
+Playwright inicia a stack isolada, usando PostgreSQL descartável e provedores Google, Gemini e Strava simulados. Valida desktop, mobile, acessibilidade, sessões, treinos, arsenal e saúde. Não use credenciais reais. A suíte `tests/ui-migration.spec.ts` cobre 360/390/1280 px, foco, alvos de toque, axe, movimento reduzido, ícones locais e diagnóstico de recursos/CSP. Artefato `murim-web-homologacao`; inspeção das capturas e hardware físico ainda pendentes. [Licenças dos ícones](../docs/ICON-LICENSES.md).
 
 
 ## Lint React

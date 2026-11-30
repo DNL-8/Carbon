@@ -6,10 +6,11 @@ Base: `00060a434a4425289dbab67f80eca9c5d9edd1f7`. Branch: `feature/shadcn-migrat
 
 - [x] Branch criada e HEAD conferido.
 - [x] Manifesto frontend inspecionado: MUI 7, Emotion e MUI X Charts 8 ainda presentes; Next, React, TypeScript, TanStack Query, Zod, React Hook Form e Three.js preservados.
-- [ ] Inventário completo de páginas, imports e tokens; revisar AGENTS.md, README e DESIGN.md.
+- [x] Inventário dos imports legados e tokens; git grep nas áreas rastreadas da UI aprovado, AGENTS.md, README e DESIGN.md revisados.
 - [x] Configurar Tailwind, shadcn/ui, Radix e gerar bun.lock com Bun real; manter MUI durante transição.
-- [ ] Migrar componentes e páginas, Recharts, Sonner e Motion; validar acessibilidade, CSP e regressões antes de remover dependências antigas.
-- [ ] Ícones locais Solar Bold Duotone, Health Icons e Game Icons via Iconify; licenças e atribuições.
+- [x] Implementar migração dos componentes e páginas, Recharts, Sonner e Motion; retirar seis dependências diretas e gerar lockfile Bun real, com typecheck aprovado.
+- [ ] Confirmar homologação de acessibilidade, CSP, build, Playwright e regressões no SHA final; inspeção visual humana e hardware físico pendentes.
+- [x] Ícones locais Solar Bold Duotone, Health Icons e Game Icons via Iconify; licenças e atribuições (nove SVGs, créditos no Perfil).
 - [ ] Wger, Free Exercise DB, Open Food Facts, Open-Meteo, OpenAQ; reaproveitar Strava, Gemini e Health Connect; validar limites e privacidade.
 - [ ] Calistenia: árvore, ranks F–S, séries, isometria, recordes, missões, XP/Qi idempotentes.
 - [ ] Avatar/Arsenal V3: desenvolver/refinar dois personagens e 276 itens (250 principais + 26 capas) em Blender, sem Meshy; preservar IDs, economia e fallback; validar rig, encaixes, GLB, LOD e hardware; flag de produção desligada até homologação.
@@ -123,3 +124,7 @@ Auditoria de arquivos rastreados por git grep aprovada: sem imports MUI/Emotion 
 ## Homologação visual da UI sem MUI
 
 Adicionada suíte responsiva em 360/390/1280 px nos projetos Chromium desktop/mobile, foco por teclado, alvos de 44px, axe, ícones SVG locais, diálogo, Escape, retorno de foco, movimento reduzido e capturas. Diagnóstico de navegação/transferência local e diretivas CSP sem dados pessoais, incluído no artefato existente. Testes anteriores preservados. No SHA d1af6fd, typecheck da remoção comprovado no runner de geração; cinco workflows já aprovados na consulta (release/backend/security/load/arsenal), frontend/Android/Avatar em execução. Nova suíte ainda não executada; análise visual humana, hardware físico e métricas de produção pendentes. Nenhuma alteração em produção.
+
+## Consolidação documental do frontend
+
+Atualizados README, frontend/README, DESIGN e AGENTS para descrever a implementação sem MUI da branch de migração, com licenças de ícones, baseline CSS e limitações da homologação. Evidência confirmada de instalação congelada e typecheck: [runner Bun 46385390489](https://github.com/DNL-8/Carbon/actions/runs/46385390489). A suíte responsiva do SHA 0964d8a estava em execução na consulta; não considerar a documentação como aprovação de CI ou produção. Manter V3 desativado até os gates aplicáveis.

@@ -16,8 +16,8 @@ Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em
 
 | Área | Caminho e tecnologia |
 | --- | --- |
-| Web | `frontend/`: Next.js App Router, React e TypeScript; migração autorizada para shadcn/ui, Tailwind CSS, Radix UI, Motion e Sonner. Material UI e Emotion permanecem durante a transição. |
-| Gráficos | Recharts é o destino aprovado; MUI X Charts permanece até a migração validada das visualizações existentes. |
+| Web | `frontend/`: Next.js App Router, React e TypeScript; componentes compartilhados shadcn/ui, Tailwind CSS 4, Radix UI, Motion e Sonner na branch de migração. Material UI e Emotion removidos das dependências diretas; homologação pendente. |
+| Gráficos | Recharts substituiu MUI X Charts na branch de migração; manter paridade e validar o build e a homologação. |
 | API | `backend/`: Python, FastAPI, Pydantic e Authlib. |
 | Persistência | PostgreSQL/Neon, SQLAlchemy e Alembic em `backend/`. |
 | Android | `android/`: Kotlin, Jetpack Compose, Health Connect e Gradle wrapper. |
@@ -41,7 +41,7 @@ Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em
 - Integrações: Google OAuth, Gemini, Strava, Health Connect; avaliar Wger, Free Exercise DB, Open Food Facts, Open-Meteo, OpenAQ e Resend segundo necessidade, licença, custo, limites e privacidade. Não enviar dados pessoais a serviços não autorizados.
 - Ferramentas: Bun, Turbopack, Biome, uv, Ruff, pytest, Playwright, axe-core, k6, CodeQL, Dependabot, GitHub Actions, pg_dump/pg_restore, age, Vercel e Neon.
 - Rust é opcional, não uma dependência obrigatória: WebAssembly/wasm-bindgen no frontend ou PyO3/Maturin no backend somente após perfil de desempenho demonstrar ganho líquido, com fallback, testes e custo de manutenção justificados. Não substituir React/Next.js nem FastAPI por Rust; Cargo só se um módulo for realmente aprovado para implementação.
-- Esta é a arquitetura de destino, não evidência de instalação ou homologação. Não instalar ferramentas redundantes, não usar Meshy no fluxo de modelagem, não adicionar serviços pagos sem aprovação. Validar a migração atual antes de remover MUI/Emotion/MUI X e executar CI completa no SHA final.
+- Esta é a arquitetura de destino, não evidência de instalação ou homologação. Não instalar ferramentas redundantes, não usar Meshy no fluxo de modelagem, não adicionar serviços pagos sem aprovação. Não reintroduzir MUI/Emotion/MUI X na branch de migração; validar a substituição já implementada e executar CI completa no SHA final.
 
 ## 3. Ambiente local e comandos
 
@@ -90,9 +90,9 @@ Execute cada comando em seu diretório. As versões abaixo seguem a CI e os READ
 ## 6. Design e acessibilidade
 
 - Preserve o tema Cultivo/Murim, a paleta e as cores semânticas das métricas de saúde, a composição minimalista, as bordas e animações discretas. Não redesenhe telas existentes sem solicitação.
-- Quando existir, `DESIGN.md` é a referência visual principal, respeitando a acessibilidade e os requisitos explícitos. Na ausência dele, siga o tema MUI, tokens, estilos globais e componentes atuais.
+- Quando existir, `DESIGN.md` é a referência visual principal, respeitando a acessibilidade e os requisitos explícitos. Na ausência dele, siga os tokens CSS, estilos globais e componentes compartilhados atuais.
 - Shippori Mincho, Chakra Petch e bordas retas são diretrizes visuais solicitadas, não uma afirmação sobre a implementação atual. Preserve-as onde já existirem; não substitua automaticamente a tipografia ou os raios atuais para introduzi-las. Trate divergências como decisões de design a validar.
-- Na branch de migração, adote progressivamente shadcn/ui e Tailwind CSS com Radix UI, preservando os tokens existentes. Use Motion com movimento reduzido, Sonner apenas para notificações transitórias e Recharts para gráficos. Mantenha alertas persistentes acessíveis. Não remova MUI/Emotion/MUI X Charts antes de substituir seus usos e validar a paridade.
+- Na branch de migração, reutilize os componentes no padrão shadcn/ui e Tailwind CSS com Radix UI, preservando os tokens existentes. Use Motion com movimento reduzido, Sonner apenas para notificações transitórias e Recharts para gráficos. Mantenha alertas persistentes acessíveis. Os seis pacotes legados foram removidos; não reintroduza MUI/Emotion/MUI X Charts para contornar regressões.
 - Use Solar Bold Duotone para navegação, Health Icons para saúde e Game Icons para RPG; selecione SVGs locais via Iconify e registre licenças/atribuições. Evite dependência da API de ícones em runtime.
 - Gere o lockfile com Bun real e preserve CSP, nonce, autenticação e isolamento de dados. Não declare a nova stack instalada antes de verificar os manifests, lockfile e build.
 - Busque conformidade WCAG AA: contraste adequado, foco visível, navegação por teclado, rótulos acessíveis, semântica, estados não dependentes apenas de cor e respeito a movimento reduzido.
