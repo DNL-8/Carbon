@@ -1,9 +1,9 @@
-@layer theme, base, mui, components, utilities;
+@layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../components/ui";
 
-/* Keep MUI's baseline active during migration; do not import Preflight yet. */
+/* Explicit baseline and local design tokens; avoid global Preflight changes. */
 @theme inline {
   --color-background: var(--ui-background);
   --color-foreground: var(--ui-foreground);
@@ -29,15 +29,46 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
-:root { color-scheme: dark; }
-body { margin: 0; color: var(--text); }
+:root {
+  color-scheme: dark;
+  --base: #09090b;
+  --inset: #111113;
+  --surface: #18181b;
+  --border: #27272a;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --orange: #fb923c;
+  --green: #34d399;
+  --focus: #fdba74;
+  --ui-background: var(--base);
+  --ui-foreground: var(--text);
+  --ui-card: var(--surface);
+  --ui-card-foreground: var(--text);
+  --ui-popover: var(--surface);
+  --ui-popover-foreground: var(--text);
+  --ui-primary: var(--orange);
+  --ui-primary-foreground: var(--base);
+  --ui-secondary: var(--inset);
+  --ui-secondary-foreground: var(--text);
+  --ui-muted: var(--inset);
+  --ui-muted-foreground: var(--muted);
+  --ui-accent: var(--surface);
+  --ui-accent-foreground: var(--text);
+  --ui-border: var(--border);
+  --ui-ring: var(--focus);
+  --ui-success: var(--green);
+  --ui-radius: 6px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; background: var(--base); color: var(--text); font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif; font-size: 16px; line-height: 1.5; font-weight: 400; }
+b, strong { font-weight: 700; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.2; }
 p { line-height: 1.55; }
 a { color: inherit; }
-button:not(.MuiButtonBase-root):not([data-slot="button"]):not([data-slot="tabs-trigger"]), input:not(.MuiInputBase-input):not([data-slot="input"]), select:not([data-slot="native-select"]), textarea:not([data-slot="textarea"]) { font: inherit; }
-button:focus-visible, a:focus-visible, summary:focus-visible, [role="tab"]:focus-visible,
-.MuiButtonBase-root.Mui-focusVisible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button:not([data-slot="button"]):not([data-slot="tabs-trigger"]), input:not([data-slot="input"]), select:not([data-slot="native-select"]), textarea:not([data-slot="textarea"]) { font: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [role="tab"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 input { min-width: 0; }
 main[tabindex], h1[tabindex], h2[tabindex] { outline: none; }
 .mono { font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
@@ -61,7 +92,7 @@ main[tabindex], h1[tabindex], h2[tabindex] { outline: none; }
 .auth-panel { padding: 28px 24px; border-top: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; }
 .auth-panel h2 { font-size: 24px; letter-spacing: -.025em; }
 .auth-panel p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-.auth-panel .MuiButton-root { font-size: 14px; font-weight: 600; }
+.auth-panel [data-slot="button"] { font-size: 14px; font-weight: 600; }
 .auth-panel .google-button { background: #f4f4f5; color: #09090b; gap: 10px; }
 .auth-panel .google-button:hover { background: white; }
 .google-button b { font-size: 12px; background: white; color: #1d4ed8; border-radius: 4px; width: 20px; }
@@ -79,7 +110,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 .topbar strong { font-size: 14px; }
 .content { width: min(100%, 1280px); padding: 22px 16px calc(148px + env(safe-area-inset-bottom)); margin: auto; display: grid; gap: 16px; }
 .bottom-menu { position: fixed; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; bottom: 0; inset-inline: 0; z-index: 20; padding: 4px 5px calc(4px + env(safe-area-inset-bottom)); background: var(--inset); border-top: 1px solid var(--border); }
-.menu-item.MuiButton-root, .menu-item[data-slot="button"] { color: var(--muted); gap: 4px; padding: 3px; font-size: 12px; min-width: 0; }
+.menu-item[data-slot="button"] { color: var(--muted); gap: 4px; padding: 3px; font-size: 12px; min-width: 0; }
 .bottom-menu .menu-item { flex-direction: column; min-height: 48px; line-height: 1.25; }
 /* Keep the 3D stage inside the area above fixed navigation, including compact screens. */
 .avatar-v3-stage { height: min(360px, max(160px, calc(100svh - 160px - env(safe-area-inset-bottom)))); scroll-margin-bottom: calc(148px + env(safe-area-inset-bottom)); }
@@ -106,7 +137,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 .list li time { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
 .catalog-filter { display: grid; padding: 14px; gap: 12px; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.filter-row .MuiButton-root, .filter-row [data-slot="button"] { font-size: 12px; min-height: 44px; }
+.filter-row [data-slot="button"] { font-size: 12px; min-height: 44px; }
 .workout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 .workout-card { padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .workout-card h2 { font-size: 18px; }
@@ -115,7 +146,6 @@ summary { cursor: pointer; color: #d4d4d8; }
 .session-header > div { display: flex; align-items: center; gap: 8px; max-width: 672px; margin: auto; }
 .session-header h1 { font-size: 15px; overflow-wrap: anywhere; }
 .session-header small { font-size: 11px; color: var(--orange); }
-.session-header .MuiButton-root { min-width: 44px; }
 .session-counter { margin-left: auto; padding: 4px 6px; font-size: 11px; color: var(--green); border: 1px solid var(--border); border-radius: 4px; }
 .session-main { max-width: 672px; margin: auto; display: grid; gap: 16px; padding: 16px 12px 100px; }
 .exercise-card, .combat-card { display: grid; gap: 12px; padding: 14px; }
@@ -123,8 +153,6 @@ summary { cursor: pointer; color: #d4d4d8; }
 .exercise-card h2 { font-size: 18px; }
 .exercise-card p, .exercise-card .mono, .boss p { font-size: 12px; }
 .set-grid { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 7px; align-items: center; font-size: 11px; }
-.set-grid .MuiButton-root { min-width: 0; padding: 0; }
-.set-grid .MuiInputBase-input { padding-inline: 7px; }
 .exercise-card .row > * { flex: 1; font-size: 12px; }
 .exercise-card details { border: 1px solid var(--border); padding: 9px; border-radius: 5px; background: var(--inset); }
 .exercise-card .inset, .boss { padding: 12px; }
@@ -134,9 +162,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 .boss { width: 100%; display: grid; gap: 10px; }
 .exercise-list { display: grid; gap: 8px; }
 .exercise-list h2 { font-size: 14px; }
-.exercise-list .MuiButton-root { justify-content: flex-start; text-align: left; }
 .session-footer { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; display: grid; place-items: center; background: #111113f7; border-top: 1px solid var(--border); padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
-.session-footer .MuiButton-root { max-width: 672px; }
 .session-main :is(button, input, summary), .content :is(button, input, a) { scroll-margin-block: 68px 148px; }
 @media (min-width: 640px) {
   .auth-page { padding-inline: 32px; }
@@ -182,7 +208,6 @@ summary { cursor: pointer; color: #d4d4d8; }
 .achievement { display: flex; align-items: flex-start; gap: 9px; padding: 12px; }
 .achievement > span { font-size: 20px; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
-.inline-form > .MuiFormControl-root { flex: 1 1 12rem; min-width: 0; }
 .arsenal-view { width: 100%; max-width: 69rem; margin-inline: auto; gap: 20px; }
 .arsenal-heading { grid-template-columns: 1fr; align-items: center; gap: 12px; }
 .arsenal-heading h1 { text-wrap: balance; }
@@ -209,7 +234,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 .arsenal-stage .arsenal-avatar-settings[aria-expanded=true] { background: color-mix(in srgb, var(--orange) 15%, var(--base)); }
 .arsenal-stage .avatar-camera { padding: 10px; margin-top: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--base); }
 .arsenal-avatar-options { display: grid; gap: 8px; width: 100%; }
-.arsenal-avatar-options .MuiButton-root { width: 100%; }
+.arsenal-avatar-options [data-slot="button"] { width: 100%; }
 .gear-slots { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .gear-slots li { min-width: 0; align-self: center; }
 .gear-slots .gear-slot {
@@ -270,14 +295,13 @@ summary { cursor: pointer; color: #d4d4d8; }
 
 /* Keep primary actions, clinical values and RPG statuses distinct. */
 .recommended { border-color: #fb923c66; background: var(--inset); }
-.recommended .MuiButton-root { flex-shrink: 0; }
-@media (max-width: 639px) { .recommended > .MuiButton-root { width: 100%; } }
+.recommended [data-slot="button"] { flex-shrink: 0; }
+@media (max-width: 639px) { .recommended > [data-slot="button"] { width: 100%; } }
 .health-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 640px) { .health-metrics { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
 .health-metrics .metric { display: grid; align-content: start; gap: 6px; }
 .quest-state { font-size: 12px; font-weight: 700; }
 .gear-rarity { color: var(--muted); }
-.set-grid .MuiInputBase-root { min-height: 44px; }
 .timer-label { color: var(--text); font-weight: 700; }
 
 /* Avatar: short motion bursts, explicit pause and reduced-motion support. */
@@ -315,7 +339,6 @@ summary { cursor: pointer; color: #d4d4d8; }
 /* Arsenal catalog navigation and comparison. */
 .arsenal-results { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .arsenal-pagination { display: flex; justify-content: center; padding-block: 8px; }
-.arsenal-pagination .MuiPagination-ul { justify-content: center; }
 .arsenal-delta { display: block; font-size: .75rem; color: var(--muted); line-height: 1.5; margin-top: 4px; }
 .arsenal-delta[data-direction="1"] { color: var(--green); }
 .arsenal-delta[data-direction="-1"] { color: #fca5a5; }
@@ -326,7 +349,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 
 /* Avatar V2: keep keyboard-accessible camera controls within the preview width. */
 .avatar-camera { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: 260px; }
-.avatar-camera .MuiButton-root { min-width: 44px; min-height: 44px; }
+.avatar-camera [data-slot="button"] { min-width: 44px; min-height: 44px; }
 
 .menu-item[data-slot="button"] { text-decoration: none; }
 .carbon-progress { appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: 999px; overflow: hidden; background: var(--ui-muted); color: var(--ui-primary); }
@@ -346,7 +369,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 .field-error { color: #fca5a5; font-size: 12px; }
 .profile-field [aria-invalid=true] { border-color: #f87171; }
 
-/* Radix dialogs and native controls during the MUI transition. */
+/* Shared Radix dialogs and native controls. */
 .carbon-dialog-overlay { position: fixed; inset: 0; z-index: 1300; background: rgb(0 0 0 / 65%); }
 .carbon-dialog-content { position: fixed; z-index: 1301; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box; display: grid; gap: 16px; padding: 20px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-card); color: var(--ui-foreground); box-shadow: 0 12px 40px rgb(0 0 0 / 45%); }
 .carbon-dialog-title { margin: 0; font-size: 18px; }
@@ -400,3 +423,5 @@ summary { cursor: pointer; color: #d4d4d8; }
 @media (prefers-reduced-motion: reduce) { [data-sonner-toast], [data-sonner-toast] * { animation: none !important; transition: none !important; } }
 
 .carbon-app-icon { display: inline-block; flex: none; vertical-align: middle; }
+
+.carbon-app-icon { flex: 0 0 auto; }

@@ -111,3 +111,7 @@ Os jobs Frontend e Arsenal do SHA 7c0431c falharam no TypeScript (TS2322): Toast
 Nove SVGs reais das coleções Solar Bold Duotone (CC BY 4.0), Health Icons (CC0) e Game Icons (Lorc, CC BY 3.0), obtidos de revisões fixadas do Iconify e convertidos para atributos SVG JSX; navegação principal e engrenagem sem emoji, sem requisição externa, com nomes acessíveis existentes. Créditos em Perfil e docs/ICON-LICENSES.md. Preservado o commit concorrente f965f67 de correção Sonner. Build/Playwright do novo SHA pendentes. Próxima etapa provider MUI/lockfile.
 
 Complemento de ícones: reaproveitado AppIcon publicado no SHA 399aaa0 para as engrenagens do Arsenal clássico e V3; mantidas as nove geometrias existentes, as atribuições e os labels de acessibilidade. Nenhum catálogo adicional nem nova dependência. Revisão estática; validação do SHA pendente.
+
+## Remoção do Provider MUI
+
+Retirados AppRouterCacheProvider, ThemeProvider, CssBaseline e GlobalStyles. Tokens existentes movidos para CSS estático (mesmas cores, fontes e aliases semânticos); baseline explícito mantém box-sizing, fundo e tipografia sem Preflight global. QueryClient, sessão entre abas, Motion com nonce e Sonner preservados. Removidos seletores .Mui e migrado template histórico Avatar V2 para não reintroduzir MUI; script antigo continua protegido contra reaplicação em runtime integrado. Dependências e bun.lock ainda intactos até geração real e validação. React Best Practices consultada; cinco skills externas não localizadas. Build e testes pendentes, CSP inalterada.
