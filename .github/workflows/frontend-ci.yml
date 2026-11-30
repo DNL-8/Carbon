@@ -98,7 +98,7 @@ jobs:
           name: murim-web-homologacao
           path: |
             frontend/test-results/**/homologacao-*.png
-            frontend/test-results/**/homologacao-diagnostico-ui.json
+            frontend/test-results/**/homologacao-diagnostico-*.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Guardar relatórios de falha do Playwright

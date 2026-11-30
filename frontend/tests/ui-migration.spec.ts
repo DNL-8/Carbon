@@ -94,3 +94,64 @@ test('interface sem MUI: 360/390/1280 px, foco e movimento reduzido', async ({ p
     note: 'Chromium, fixture sintética e loopback; cache pode zerar transferSize; não representa hardware físico nem produção. CSP é diagnóstico, revisar violações antes de publicar.',
   }, null, 2) + '\n')
 })
+
+type CspViolation = { stage: string; directive: string; blocked: string; source: string; line: number; column: number; disposition: string }
+
+test('CSP da interface: login, diálogo e Sonner sem instrumentação axe', async ({ page, request }, info) => {
+  test.setTimeout(90_000)
+  expect((await request.post('http://127.0.0.1:38212/__fixture/reset?profiles=false')).ok()).toBeTruthy()
+  await page.addInitScript(() => {
+    const state = { stage: 'navigation', violations: [] as CspViolation[] }
+    Object.defineProperty(window, '__carbonCspAudit', { value: state })
+    document.addEventListener('securitypolicyviolation', event => {
+      function category(value: string) {
+        if (['inline', 'eval', 'wasm-eval', 'trusted-types-sink', 'trusted-types-policy'].includes(value)) return value
+        if (!value) return 'empty'
+        try {
+          const parsed = new URL(value, location.origin)
+          if (parsed.origin !== location.origin) return 'external'
+          return parsed.pathname.startsWith('/_next/static/') ? parsed.pathname : 'same-origin-document'
+        } catch { return 'other' }
+      }
+      state.violations.push({
+        stage: state.stage, directive: event.effectiveDirective,
+        blocked: category(event.blockedURI), source: category(event.sourceFile),
+        line: event.lineNumber, column: event.columnNumber, disposition: event.disposition,
+      })
+    })
+  })
+  const records: CspViolation[] = []
+  const checkpoint = async (stage: string) => {
+    const events = await page.evaluate(next => {
+      const state = (window as Window & { __carbonCspAudit?: { stage: string; violations: CspViolation[] } }).__carbonCspAudit
+      if (!state) throw Error('Diagnóstico CSP não instalado')
+      state.stage = next
+      return state.violations.splice(0)
+    }, stage)
+    records.push(...events)
+  }
+  try {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Acessar o Murim' })).toBeVisible()
+    await checkpoint('login')
+    await login(page, 'a')
+    await expect(page.getByRole('textbox', { name: 'Nome do herói' })).toBeVisible()
+    await checkpoint('profile')
+    await page.getByRole('textbox', { name: 'Nome do herói' }).fill('Herói CSP')
+    await page.getByRole('button', { name: 'Criar ficha' }).click()
+    await expect(page.getByRole('heading', { name: 'Seu herói' })).toBeVisible()
+    await checkpoint('open-dialog')
+    await page.getByRole('button', { name: 'Personalizar personagem', exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: 'Personalizar personagem' })
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('radio', { name: 'Murim · artista marcial' }).check()
+    await checkpoint('save-and-toast')
+    await dialog.getByRole('button', { name: 'Concluir' }).click()
+    await expect(page.locator('[data-sonner-toast]').getByText('Aparência salva.', { exact: true })).toBeVisible()
+    await expect(dialog).not.toBeVisible()
+    await checkpoint('finished')
+  } finally {
+    await writeFile(info.outputPath('homologacao-diagnostico-csp.json'), JSON.stringify({ project: info.project.name, violations: records, note: 'Fluxo independente de axe; nenhum nonce, amostra de script ou dado pessoal.' }, null, 2) + '\n')
+  }
+  expect(records.filter(record => record.disposition === 'enforce'), 'Violações CSP efetivas da interface; revisar diagnóstico no artefato').toEqual([])
+})
