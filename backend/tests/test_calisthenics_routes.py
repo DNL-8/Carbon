@@ -85,3 +85,62 @@ def test_mutation_contract_and_transaction(client, monkeypatch):
     save.side_effect = HTTPException(409, "Tentativa ja registrada com outros dados")
     assert client.post(PATH + "/tentativas", json=BODY, headers=headers).status_code == 409
     db.commit.assert_not_called()
+
+
+@pytest.mark.parametrize("identity,status", [(None, 401), ({"id": "u", "emailVerified": False}, 403)])
+def test_milestones_require_authentication(client, identity, status):
+    app.dependency_overrides[current_user] = lambda: identity
+    app.dependency_overrides[get_db] = lambda: pytest.fail("unauthorized DB access")
+    assert client.get(PATH + "/recompensas").status_code == status
+    assert client.post(PATH + "/recompensas", json={"skillId": "cal-plank"},
+                       headers={"Origin": ORIGIN}).status_code == status
+
+
+def test_milestones_are_owner_scoped(client, monkeypatch):
+    db = MagicMock()
+    app.dependency_overrides[get_db] = lambda: db
+    milestones = [{"skillId": "cal-plank", "xpReward": 15, "eligible": True, "claimed": False}]
+    read = MagicMock(return_value=milestones)
+    monkeypatch.setattr(calisthenics_routes, "read_milestones", read)
+    response = client.get(PATH + "/recompensas?user_id=other")
+    assert response.status_code == 200
+    assert response.json() == milestones
+    assert response.headers["cache-control"] == "private, no-store"
+    read.assert_called_once_with(db, "owner")
+
+
+def test_milestone_claim_requires_origin_and_owner(client):
+    app.dependency_overrides[get_db] = lambda: pytest.fail("unauthorized DB access")
+    body = {"skillId": "cal-plank"}
+    assert client.post(PATH + "/recompensas", json=body).status_code == 403
+    assert client.post(PATH + "/recompensas", json=body, headers={
+        "Origin": ORIGIN, "X-Murim-Owner": "other",
+    }).status_code == 409
+
+
+def test_milestone_claim_transaction(client, monkeypatch):
+    db = MagicMock()
+    app.dependency_overrides[get_db] = lambda: db
+    claim = MagicMock(return_value={"claimed": True, "earnedXp": 15})
+    monkeypatch.setattr(calisthenics_routes, "claim_milestone", claim)
+    path = PATH + "/recompensas"
+    body = {"skillId": "cal-plank"}
+    headers = {"Origin": ORIGIN, "X-Murim-Owner": "owner"}
+    assert client.post(path, json={**body, "xp": 999}, headers=headers).status_code == 400
+    claim.assert_not_called()
+    response = client.post(path + "?user_id=other", json=body, headers=headers)
+    assert response.status_code == 200
+    assert response.json() == {"claimed": True, "earnedXp": 15}
+    claim.assert_called_once_with(db, "owner", "cal-plank")
+    db.commit.assert_called_once()
+    db.commit.reset_mock()
+    claim.side_effect = HTTPException(409, "Meta ou pre-requisitos pendentes")
+    assert client.post(path, json=body, headers=headers).status_code == 409
+    db.commit.assert_not_called()
+
+
+def test_milestone_claim_respects_write_flag(client):
+    app.dependency_overrides[get_settings] = lambda: Settings(app_origin=ORIGIN, _env_file=None)
+    app.dependency_overrides[get_db] = lambda: pytest.fail("disabled DB access")
+    assert client.post(PATH + "/recompensas", json={"skillId": "cal-plank"},
+                       headers={"Origin": ORIGIN}).status_code == 503
