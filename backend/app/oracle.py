@@ -6,6 +6,8 @@ import re
 import time
 import unicodedata
 from collections import defaultdict
+from collections.abc import Callable
+from contextlib import AbstractContextManager
 from datetime import date
 from threading import Lock
 from typing import Annotated
@@ -18,7 +20,7 @@ from sqlalchemy.engine import Connection
 
 from .config import Settings, get_settings
 from .dashboard import dashboard_context, recent_health, recent_workouts, recovery
-from .db import get_db
+from .db import get_db_factory
 from .health_summary import today_in_sao_paulo
 from .profile import js_length
 from .progression import dual_progression
@@ -143,7 +145,8 @@ def gemini_reply(key: str, model: str, question: str, context: dict) -> str:
 
 @router.post("/api/oracle/ask")
 def ask(body: Question, user: Annotated[str, Depends(require_write_user)],
-        db: Annotated[Connection, Depends(get_db)], settings: Annotated[Settings, Depends(get_settings)]):
+        db_factory: Annotated[Callable[[], AbstractContextManager[Connection]], Depends(get_db_factory)],
+        settings: Annotated[Settings, Depends(get_settings)]):
     today = today_in_sao_paulo()
     limit(user)
     if (answer := date_reply(body.question, today)) is not None:
@@ -151,24 +154,24 @@ def ask(body: Question, user: Annotated[str, Depends(require_write_user)],
     key, model = settings.gemini_api_key.strip(), settings.gemini_model.strip()
     if not key or key == "MY_GEMINI_API_KEY" or not model:
         raise HTTPException(503, "Configure GEMINI_API_KEY e GEMINI_MODEL no servidor")
-    params = dashboard_context(user, today)
-    stats = read_training_progress(db, user, params["today"])
-    hero = db.execute(text("SELECT data FROM fitness_hero_profile WHERE user_id = :uid"), params).scalar_one_or_none()
-    sessions = recent_workouts(db, params)
-    dual = dual_progression(stats, params["today"])
-    context = {
-        "currentDate": today.isoformat(), "timezone": "America/Sao_Paulo",
-        "xp": stats["totalXp"], "level": dual["hunter"]["level"], "realm": dual["murim"]["current"]["name"],
-        "training": {"periodDays": 28, **summarize_training(sessions)},
-    }
-    if hero:
-        context.update({key: hero[key] for key in ("heroClass", "objective", "experience") if key in hero})
-    if body.includeHealth:
-        activities, metrics = recent_health(db, params)
-        result = recovery(sessions, activities, metrics, stats["hunterHp"],
-                          (hero or {}).get("restingHrBaseline"), params["today"])
-        context["recovery"] = {"periodDays": 28, "acwr": result["acwr"],
-                               "readiness": (result["recovery"] or {}).get("score")}
-    db.rollback()
-    db.close()  # Return the pooled connection before the external HTTP call.
+    # Acquire only for local reads and release before contacting Gemini.
+    with db_factory() as db:
+        params = dashboard_context(user, today)
+        stats = read_training_progress(db, user, params["today"])
+        hero = db.execute(text("SELECT data FROM fitness_hero_profile WHERE user_id = :uid"), params).scalar_one_or_none()
+        sessions = recent_workouts(db, params)
+        dual = dual_progression(stats, params["today"])
+        context = {
+            "currentDate": today.isoformat(), "timezone": "America/Sao_Paulo",
+            "xp": stats["totalXp"], "level": dual["hunter"]["level"], "realm": dual["murim"]["current"]["name"],
+            "training": {"periodDays": 28, **summarize_training(sessions)},
+        }
+        if hero:
+            context.update({key: hero[key] for key in ("heroClass", "objective", "experience") if key in hero})
+        if body.includeHealth:
+            activities, metrics = recent_health(db, params)
+            result = recovery(sessions, activities, metrics, stats["hunterHp"],
+                              (hero or {}).get("restingHrBaseline"), params["today"])
+            context["recovery"] = {"periodDays": 28, "acwr": result["acwr"],
+                                   "readiness": (result["recovery"] or {}).get("score")}
     return {"reply": gemini_reply(key, model, body.question, context)}

@@ -1,3 +1,4 @@
+import logging
 import re
 from datetime import datetime
 from typing import Annotated
@@ -34,6 +35,7 @@ from .vows import router as vows_router
 from .weight import router as weight_router
 from .workouts import router as workouts_router
 
+logger = logging.getLogger(__name__)
 app = FastAPI(title="Murim API", version="0.1.0", docs_url="/docs")
 app.include_router(health_summary_router)
 app.include_router(health_import_router)
@@ -73,6 +75,18 @@ async def api_error(request: Request, exc: HTTPException):
         {"statusCode": exc.status_code, "statusMessage": exc.detail},
         status_code=exc.status_code,
         headers=exc.headers,
+    )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_error(request: Request, exc: SQLAlchemyError):
+    # Auth and other direct engine users may fail outside get_db.
+    # Never log the exception text, SQL statement, parameters, or request URL.
+    logger.warning("Database operation failed: %s", type(exc).__name__)
+    return JSONResponse(
+        {"statusCode": 503, "statusMessage": "Banco de dados indisponivel"},
+        status_code=503,
+        headers={"Cache-Control": "private, no-store"},
     )
 
 

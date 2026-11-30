@@ -32,3 +32,7 @@ Integrado à main em `0bbab99`, desabilitado por padrão (`ENABLE_ARSENAL_V3=fal
 ## Stack-alvo e compatibilidade
 
 FastAPI/Python, Pydantic, Authlib, SQLAlchemy, Alembic, Uvicorn e PostgreSQL/Neon permanecem. Rust/PyO3/Maturin é opcional somente se perfil de desempenho comprovar necessidade. V3 possui 250 principais + 26 capas (276 IDs, dos quais 104 legados); remodelagem visual não implica alterar posse, preço, benefícios, saldo, histórico ou contrato. Preservar transações por dono e modo reversível; não executar migrações em produção sem autorização.
+
+## Disponibilidade e conexões
+
+Pool SQLAlchemy limitado a três conexões por processo. Oráculo consulta contexto com get_db_factory apenas quando necessário, devolvendo a conexão antes de consultar Gemini. Autenticação continua obrigatória. Falhas SQLAlchemy fora de get_db retornam erro genérico 503 sem cache e registram apenas a classe de exceção, não SQL, parâmetros ou URL. Ver testes `test_api.py` e `test_provider_contracts.py`. Limites em memória do Oráculo são por processo; não equivalem a um limite global distribuído. Nenhuma mudança de schema ou novo serviço.

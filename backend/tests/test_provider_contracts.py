@@ -132,8 +132,10 @@ def test_strava_sync_reuses_import_and_refreshes_cookie(client, monkeypatch):
 def test_oracle_http_respects_health_opt_in(client, monkeypatch):
     from unittest.mock import MagicMock
 
+    from contextlib import contextmanager
+
     from app.dashboard import dashboard_context
-    from app.db import get_db
+    from app.db import get_db_factory
     from app.health_summary import today_in_sao_paulo
 
     app.dependency_overrides[get_settings] = lambda: Settings(
@@ -142,7 +144,19 @@ def test_oracle_http_respects_health_opt_in(client, monkeypatch):
     )
     connection = MagicMock()
     connection.execute.return_value.scalar_one_or_none.return_value = None
-    app.dependency_overrides[get_db] = lambda: connection
+    active = False
+
+    @contextmanager
+    def scoped_connection():
+        nonlocal active
+        assert not active
+        active = True
+        try:
+            yield connection
+        finally:
+            active = False
+
+    app.dependency_overrides[get_db_factory] = lambda: scoped_connection
     monkeypatch.setattr(oracle, "limit", lambda _user: None)
     monkeypatch.setattr(oracle, "read_training_progress", lambda *_args: {"totalXp": 100, "hunterHp": 90})
     monkeypatch.setattr(oracle, "dual_progression", lambda *_args: {
@@ -151,7 +165,11 @@ def test_oracle_http_respects_health_opt_in(client, monkeypatch):
     monkeypatch.setattr(oracle, "recent_workouts", lambda *_args: [])
     read_health = MagicMock(return_value=([], []))
     monkeypatch.setattr(oracle, "recent_health", read_health)
-    reply = MagicMock(return_value="Resposta.")
+    def provider(*_args):
+        assert not active, "Connection must be released before calling Gemini"
+        return "Resposta."
+
+    reply = MagicMock(side_effect=provider)
     monkeypatch.setattr(oracle, "gemini_reply", reply)
     body = {"question": "Como estou?"}
     headers = {"Origin": ORIGIN}
@@ -205,9 +223,9 @@ def test_oracle_date_endpoint_does_not_call_provider(client, monkeypatch):
     from datetime import date
     from unittest.mock import MagicMock
 
-    from app.db import get_db
+    from app.db import get_db_factory
 
-    app.dependency_overrides[get_db] = lambda: MagicMock()
+    app.dependency_overrides[get_db_factory] = lambda: lambda: pytest.fail("unnecessary Oracle DB access")
     monkeypatch.setattr(oracle, "limit", lambda _user: None)
     monkeypatch.setattr(oracle, "today_in_sao_paulo", lambda: date(2026, 11, 28))
     reply = MagicMock()
@@ -216,3 +234,13 @@ def test_oracle_date_endpoint_does_not_call_provider(client, monkeypatch):
     assert result.status_code == 200
     assert result.json() == {"reply": "Hoje é 28 de novembro de 2026."}
     reply.assert_not_called()
+
+
+def test_oracle_missing_configuration_does_not_acquire_context_db(client, monkeypatch):
+    from app.db import get_db_factory
+
+    app.dependency_overrides[get_db_factory] = lambda: lambda: pytest.fail("unnecessary Oracle DB access")
+    monkeypatch.setattr(oracle, "limit", lambda _user: None)
+    response = client.post("/api/oracle/ask", json={"question": "Como estou?"}, headers={"Origin": ORIGIN})
+    assert response.status_code == 503
+    assert response.json()["statusCode"] == 503
