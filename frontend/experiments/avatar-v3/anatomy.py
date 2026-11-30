@@ -182,7 +182,7 @@ def face_details(style, skin, surface):
     iris=material('Iris blue' if hunter else 'Iris amber',(.055,.22,.37) if hunter else (.32,.12,.035),.32)
     dark=material('Pupil and brows',(.026,.017,.014),.47)
     lips=material('Lip clay',(.193,.090,.071) if hunter else (.30,.185,.153),.72)
-    beard=material('Mercenary beard',(.023,.014,.012),.83) if hunter else None
+    beard=material('Mercenary beard',(.041,.025,.019),.88) if hunter else None
     def attach(obj,mat):
         obj.data.materials.append(mat)
         for f in obj.data.polygons: f.use_smooth=True
@@ -260,15 +260,15 @@ def face_details(style, skin, surface):
     for obj in (mouth,upper):
         shape(obj,'Smile',lambda v:(v.x*1.08,v.y,v.z+.006*(abs(v.x)/.026)**2))
     if hunter:
-        # Close-cropped beard: separate low-relief volumes along jaw and chin.
-        # Preserve mouth clearance and retain the existing Smile morph.
+        # Thin overlapping modules, still seven named pieces for compatibility.
+        # Keep the upper edge below the lips and preserve Smile.
         def beard_piece(name,center,radii):
             return relief(attach(ellipsoid(name,center,radii,segments=20,rings=12),beard),.0012)
-        beard_piece('Beard_Chin',(0,0,1.623),(.039,.0025,.018))
+        beard_piece('Beard_Chin',(0,0,1.624),(.042,.0018,.014))
         for s,side in [(-1,'L'),(1,'R')]:
-            beard_piece('Beard_Jaw_'+side,(s*.043,0,1.636),(.027,.0025,.017))
-            beard_piece('Beard_Side_'+side,(s*.064,0,1.661),(.012,.002,.025))
-            beard_piece('Beard_Moustache_'+side,(s*.015,0,1.663),(.013,.0018,.003))
+            beard_piece('Beard_Jaw_'+side,(s*.039,0,1.635),(.030,.0018,.016))
+            beard_piece('Beard_Side_'+side,(s*.060,0,1.654),(.016,.0016,.022))
+            beard_piece('Beard_Moustache_'+side,(s*.012,0,1.664),(.014,.0014,.0028))
     return parts
 
 def hair_details(style):
@@ -285,14 +285,17 @@ def hair_details(style):
         shader.inputs['Roughness'].default_value=.48
         return mat
     base=material('Hair base',(.022,.019,.028) if hunter else (.035,.024,.025))
-    sheen=material('Hair lock',(.043,.044,.064) if hunter else (.066,.037,.028))
+    sheen=material('Hair lock',(.030,.026,.037) if hunter else (.047,.031,.030))
     def attach(obj,mat):
         obj.data.materials.append(mat)
         for f in obj.data.polygons:f.use_smooth=True
         parts.append(obj)
         return obj
     # Cap follows the upper cranium. A closed, flattened lower surface avoids open hair cards.
-    attach(ellipsoid('Hair_Crown',(0,.017,1.801),(.105*width,.107,.058 if hunter else .065),segments=40,rings=24),base)
+    attach(ellipsoid('Hair_Crown',(0,.014,1.804),(.104*width,.108,.060 if hunter else .066),segments=40,rings=24),base)
+    # Continuous rear layer joins crown and side locks.
+    attach(ellipsoid('Hair_Nape',(0,.059,1.763 if hunter else 1.750),
+                    (.093*width,.064,.075 if hunter else .099),segments=32,rings=20),base)
     def lock(name,points,radii,mat):
         # Catmull-Rom centreline, elliptical cross sections and closed end caps.
         # Build in metres with the local frame transported against the prior tangent.
@@ -315,7 +318,8 @@ def hair_details(style):
             other=tangent.cross(axis).normalized()
             for j in range(sides):
                 t=2*math.pi*j/sides
-                verts.append(tuple(point+axis*(r*.70*math.cos(t))+other*(r*math.sin(t))))
+                flute=1+.045*math.cos(3*t)
+                verts.append(tuple(point+axis*(r*.65*flute*math.cos(t))+other*(r*flute*math.sin(t))))
         for i in range(len(samples)-1):
             for j in range(sides):
                 n=(j+1)%sides
@@ -331,25 +335,36 @@ def hair_details(style):
         bpy.context.collection.objects.link(obj)
         return attach(obj,mat)
     for i in range(9):
-        t=2*math.pi*i/9
-        x=.065*width*math.cos(t);y=.060*math.sin(t)
+        # Shallow overlapping parallel ridges instead of radial tufts.
+        x=(i-4)*.020*width
+        falloff=abs(i-4)/4
         if hunter:
-            # Close cropped textured crown swept back, no tall fantasy spikes.
-            lock(f'Hair_Sweep_{i:02}',[(x,y-.021,1.829),(x+.005,y+.012,1.863),(x+.010,y+.049,1.843)], [.022,.015,.002],sheen if i%3==0 else base)
+            points=[(x,-.073,1.810-.010*falloff),
+                    (x*.96,-.038,1.848-.020*falloff),
+                    (x*.91,.012,1.859-.025*falloff),
+                    (x*.85,.061,1.840-.018*falloff),
+                    (x*.75,.089,1.800-.009*falloff)]
+            radii=[.008,.014,.015,.012,.0025]
         else:
-            lock(f'Hair_Sweep_{i:02}',[(x,y,1.819),(x*.70,.047,1.872),(x*.20,.100,1.830)], [.023,.021,.002],sheen if i%3==0 else base)
+            points=[(x,-.064,1.820-.013*falloff),
+                    (x*.98,-.025,1.856-.020*falloff),
+                    (x*.85,.031,1.864-.022*falloff),
+                    (x*.62,.085,1.837-.016*falloff),
+                    (x*.35,.119,1.803)]
+            radii=[.009,.017,.018,.014,.0025]
+        lock(f'Hair_Sweep_{i:02}',points,radii,sheen if i%3==0 else base)
     for sign,side in [(-1,'L'),(1,'R')]:
         for i in range(4):
-            x=sign*(.079+.006*i)*width
+            x=sign*(.078+.005*i)*width
             if hunter:
-                points=[(x,.006+i*.011,1.816),(x*1.04,.015+i*.010,1.779),(x*.94,.035+i*.010,1.754+i*.004)]
+                points=[(x,.006+i*.011,1.816),(x*1.01,.022+i*.010,1.783),(x*.91,.049+i*.010,1.756+i*.004)]
             else:
                 points=[(x,.020+i*.014,1.820),(x*1.10,.040+i*.012,1.725),(x*.90,.081+i*.014,1.615-i*.013),(x*.65,.115+i*.010,1.510-i*.012)]
-            lock(f'Hair_Side_{side}_{i:02}',points,[.019,.018,.002] if hunter else [.021,.020,.015,.002],sheen if i%2==0 else base)
+            lock(f'Hair_Side_{side}_{i:02}',points,[.013,.011,.002] if hunter else [.017,.017,.012,.002],sheen if i%2==0 else base)
         for i in range(3):
             # Forehead locks stop above the eye line.
             points=[(sign*.025*width,-.065,1.819),(sign*(.039+.010*i)*width,-.064,1.842),(sign*(.073+.004*i)*width,-.023,1.835)] if hunter else [(sign*.025*width,-.047,1.847),(sign*(.039+.010*i)*width,-.088,1.809),(sign*(.073+.004*i)*width,-.093,1.772+i*.004)]
-            lock(f'Hair_Fringe_{side}_{i:02}',points,[.018,.014,.0017] if hunter else [.021,.016,.0017],sheen if i==0 else base)
+            lock(f'Hair_Fringe_{side}_{i:02}',points,[.011,.009,.0017] if hunter else [.017,.013,.0017],sheen if i==0 else base)
     if not hunter:
         attach(ellipsoid('Hair_Tie',(0,.108,1.802),(.038,.033,.031),segments=24,rings=16),sheen)
         for i in range(6):

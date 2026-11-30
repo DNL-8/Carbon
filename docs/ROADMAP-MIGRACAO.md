@@ -200,3 +200,7 @@ SHA 0636360: sete workflows aprovados; [Avatar CI 46405122539](https://github.co
 ## Avatar V3 — vestimentas B
 
 SHA dd63e90: 8/8 workflows aprovados, Blender gerou os dois personagens, LOD e integração. Comparação visual das capturas reais confirma redução de volumes exagerados faciais, mas ainda há pele visível no encontro gola/ombros e barba segmentada. Candidato B: geometria do torso superior e mangas ampliada, gola com acabamento e lapelas segmentadas para acompanhar o contorno da veste. Sem alteração de pesos, IDs, economia, API ou produção. Validar render, poses, clipping e limites antes de aprovar. Cabelo e barba continuam pendentes. CI nova pendente.
+
+## Avatar V3 — candidato C cabelo e barba
+
+Refinamento procedural: mechas penteadas em paralelo, camada de nuca, menor contraste, laterais/franjas menos volumosas, barba fina em sete módulos preservados. Mantidos estilos e contratos. Requer CI do candidato e comparação visual; não afirmar qualidade final ou encaixe físico antes dos testes. Sem mudanças de produção.
