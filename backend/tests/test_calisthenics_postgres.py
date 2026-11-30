@@ -9,6 +9,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 from app.calisthenics_records import AttemptInput, read_skill_records, record_attempt
+from app.calisthenics_rewards import claim_milestone
 
 
 @pytest.mark.parametrize("value", [True, 0, 301, 1.5])
@@ -55,6 +56,27 @@ def test_attempts_postgres_idempotence_and_owner_isolation():
             assert read_skill_records(db, b)[0]["bestValue"] == 20
             assert db.execute(text("SELECT count(*) FROM fitness_progress WHERE user_id IN (:a,:b)"),
                               {"a": a, "b": b}).scalar_one() == 0
+            with pytest.raises(HTTPException) as blocked:
+                claim_milestone(db, a, "cal-plank")
+            assert blocked.value.status_code == 409
+            record_attempt(db, a, AttemptInput(
+                id=uuid4(), skillId="cal-plank-knees", unit="seconds", value=10,
+            ))
+            assert claim_milestone(db, a, "cal-plank") == {"claimed": True, "earnedXp": 15}
+            assert claim_milestone(db, a, "cal-plank") == {"claimed": True, "earnedXp": 0}
+            record_attempt(db, a, body.model_copy(update={"id": uuid4(), "value": 60}))
+            assert claim_milestone(db, a, "cal-plank")["earnedXp"] == 0
+            with pytest.raises(HTTPException) as other:
+                claim_milestone(db, b, "cal-plank")
+            assert other.value.status_code == 409
+            assert db.execute(text("SELECT xp FROM fitness_progress WHERE user_id = :uid"),
+                              {"uid": a}).scalar_one() == 15
+            assert db.execute(text("SELECT coins FROM fitness_progress WHERE user_id = :uid"),
+                              {"uid": a}).scalar_one() == 0
+            assert db.execute(text("SELECT count(*) FROM fitness_progress_ledger WHERE user_id = :uid"),
+                              {"uid": a}).scalar_one() == 1
+            assert db.execute(text("SELECT count(*) FROM fitness_quest_claim WHERE user_id = :uid"),
+                              {"uid": a}).scalar_one() == 1
             db.rollback()
     finally:
         engine.dispose()
