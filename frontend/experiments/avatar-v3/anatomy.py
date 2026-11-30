@@ -408,8 +408,19 @@ def clothing_details(style):
         (.83,0,0,.205*w,.155*m),(.93,0,0,.206*w,.163*m),
         (1.02,0,0,.184*w,.151*m),(1.12,0,0,.182*w,.148*m),
         (1.23,0,-.005,.230*w,.182*m),(1.34,0,-.006,.263*w,.200*m),
-        (1.43,0,-.005,.265*w,.190*m),(1.49,0,.002,.215*w,.155*m),
-        (1.56,0,.006,.095*m,.096*m)],cloth,folds=14 if hunter else 8,amp=.032 if hunter else .021)
+        (1.43,0,-.005,.275*w,.190*m),(1.48,0,.002,.259*w,.160*m),
+        (1.51,0,.012,.235*w,.145*m),(1.535,0,.014,.190*w,.129*m),
+        (1.56,0,.010,.137*w,.112*m),(1.585,0,.008,.092*m,.099*m)],
+        cloth,folds=14 if hunter else 8,amp=.018 if hunter else .016)
+    # Layered stand collar extends above the trapezius transition. The neck
+    # remains exposed above the collar, while the shoulder yoke is covered.
+    shell('Cloth_Collar',[
+        (1.55,0,.010,.148*w,.123*m),(1.575,0,.008,.114*w,.109*m),
+        (1.599,0,.008,.090*m,.097*m),(1.607,0,.008,.087*m,.095*m)],
+        inner if not hunter else cloth,n=64)
+    shell('Cloth_CollarBinding',[
+        (1.595,0,.008,.092*m,.099*m),(1.607,0,.008,.089*m,.097*m)],
+        trim,n=64)
     shell('Cloth_Belt',[(.99,0,0,.193*w,.164*m),(1.035,0,0,.193*w,.163*m)],trim,folds=0,n=48)
     solid('Cloth_BeltClasp',(0,-.17*m,1.012),(.033,.013,.025),metal)
     for s,side in [(-1,'L'),(1,'R')]:
@@ -418,7 +429,10 @@ def clothing_details(style):
             (.96,s*.465*w,-.012,.044*m,.045*m),(1.00,s*.445*w,-.010,.055*m,.055*m),
             (1.10,s*.397*w,-.003,.074*m,.081*m),(1.17,s*.365*w,-.003,.079*m,.086*m),
             (1.29,s*.30*w,-.003,.094*m,.104*m),(1.39,s*.245*w,-.003,.113*m,.123*m),
-            (1.46,s*.222*w,-.003,.113*m,.121*m),(1.50,s*.193*w,.002,.095*m,.101*m)],cloth,folds=9,amp=.025,n=48)
+            (1.46,s*.222*w,-.003,.116*m,.124*m),
+            (1.50,s*.193*w,.002,.105*m,.108*m),
+            (1.525,s*.174*w,.010,.081*m,.086*m)],
+            cloth,folds=9,amp=.019,n=48)
         shell('Cloth_Cuff_'+side,[(.96,s*.465*w,-.012,.049*m,.050*m),(1.005,s*.443*w,-.009,.059*m,.060*m)],trim,n=40)
         shell('Cloth_Trouser_'+side,[
             (.20,s*.105*w,.01,.063*m,.065*m),(.32,s*.105*w,.013,.093*m,.094*m),
@@ -440,8 +454,17 @@ def clothing_details(style):
             solid('Cloth_PouchStud_'+side,(s*.16*w,-.154*m,.983),(.011,.006,.009),metal)
         else:
             # Crossed robe lapels and flowing split outer skirts.
-            seam('Cloth_Lapel_'+side,(s*.083,-.153*m,1.51),(-s*.120,-.169*m,1.05),.025,.017,inner)
-            seam('Cloth_LapelTrim_'+side,(s*.075,-.172*m,1.50),(-s*.112,-.188*m,1.052),.008,.009,trim)
+            # Segmented lapels follow the expanded yoke and chest instead of
+            # a straight strip that can sink into the garment between endpoints.
+            lapel=[(s*.076,-.126*m,1.57),(s*.108,-.164*m,1.48),
+                   (s*.055,-.199*m,1.36),(-s*.033,-.188*m,1.23),
+                   (-s*.120,-.169*m,1.05)]
+            for i,(a,b) in enumerate(zip(lapel,lapel[1:])):
+                suffix=side if i==0 else f'{side}_{i}'
+                seam('Cloth_Lapel_'+suffix,a,b,.021,.012,inner)
+                edge_a=(a[0],a[1]-.013*m,a[2])
+                edge_b=(b[0],b[1]-.013*m,b[2])
+                seam('Cloth_LapelTrim_'+suffix,edge_a,edge_b,.006,.006,trim)
             shell('Cloth_RobeSkirt_'+side,[
                 (.49,s*.145*w,.02,.148*w,.138*m),(.62,s*.139*w,.01,.135*w,.145*m),
                 (.78,s*.126*w,.006,.116*w,.151*m),(.98,s*.103*w,0,.102*w,.157*m)],cloth,folds=10,amp=.055,n=48)

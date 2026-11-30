@@ -196,3 +196,7 @@ Gerador bpy anatomy.py refinado para reduzir volumes faciais bulbosos e adaptar 
 ## Correção de execução Blender
 
 SHA 0636360: sete workflows aprovados; [Avatar CI 46405122539](https://github.com/DNL-8/Carbon/actions/runs/46405122539) falhou no Caçador por referência de grupo temporário FacialBlend após modifier_apply; Murim cancelado. Resolver novamente o grupo pelo nome e remover somente se existir. Manter assertion de ausência, sem afrouxar gates. Revalidação pendente. Nenhuma mudança em produção.
+
+## Avatar V3 — vestimentas B
+
+SHA dd63e90: 8/8 workflows aprovados, Blender gerou os dois personagens, LOD e integração. Comparação visual das capturas reais confirma redução de volumes exagerados faciais, mas ainda há pele visível no encontro gola/ombros e barba segmentada. Candidato B: geometria do torso superior e mangas ampliada, gola com acabamento e lapelas segmentadas para acompanhar o contorno da veste. Sem alteração de pesos, IDs, economia, API ou produção. Validar render, poses, clipping e limites antes de aprovar. Cabelo e barba continuam pendentes. CI nova pendente.
