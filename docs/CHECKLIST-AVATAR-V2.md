@@ -1,6 +1,8 @@
 # Checklist — Carbon Avatar V2
 
-Atualizado em 28/11/2026. Laboratório: `feature/avatar-v2-glb`. Última revisão integrada: `e55aec8` na main. O registro atual está na seção 14; seções anteriores preservam o histórico. O aplicativo é destinado a dois usuários. Manter a economia, IDs, progressão, segurança e fallback existentes. Não publicar release v1.0.0.
+Atualizado em 28/11/2026. Laboratório: `feature/avatar-v2-glb`. Última revisão integrada: `e55aec8` na main. O registro atual está na seção 14; seções anteriores preservam o histórico. Público histórico desta fase: dois usuários; a meta atual do Carbon é dez. Manter a economia, IDs, progressão, segurança e fallback existentes. Não publicar release v1.0.0.
+
+> Checklist histórico V2: 104 IDs e quatro slots. O destino atual é V3 com 250 principais + 26 capas (276 itens), 104 IDs legados preservados e remodelagem artística em Blender sem Meshy. Consulte [plano vigente](CHECKLIST-AVATAR-V3-BLENDER.md). Os resultados abaixo não homologam V3.
 
 ## 1. Base e infraestrutura
 - [x] CI da main aprovada no commit d4cb103 (FastAPI, Next.js e Android).

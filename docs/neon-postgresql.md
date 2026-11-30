@@ -19,3 +19,7 @@ No projeto murim, a branch padrão possui dois bancos: `carbon` com as 17 tabela
 ## Atualização de produção — 28/11/2026
 
 O deployment Carbon na Vercel confirmou /api/ready e a criação de conta, vínculo Google, perfil e progressão no banco `carbon`. O banco `neondb` legado permanece separado. Configure o backup com a conexão direta do banco `carbon`, nunca reutilize uma URL legada sem verificar o destino. A restauração criptografada em banco descartável passou na CI, mas o backup de produção ainda precisa ser validado. Não transfira chaves privadas para o GitHub.
+
+## Arsenal V3 e homologação
+
+Preservar os 104 IDs legados, propriedade, loadouts, saldos e progresso na transição para 276 itens; não confundir substituição de modelos 3D com migração de dados. Validar revisões 0002/0003, compra atômica e rollback apenas em ambiente descartável; produção exige backup restaurável e autorização. [Plano V3](../frontend/experiments/avatar-v3/ARSENAL-V3.md).

@@ -1,7 +1,9 @@
 'use client'
 
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Alert, Button, ButtonGroup } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { NativeSelect } from './ui/native-select'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -625,7 +627,7 @@ export function AvatarGlbPreview({preferences,gear,rank,realm,compact=false,acti
     {!compact && <><p><strong>Prévia GLB experimental</strong></p>
     <p className="muted">Modelos articulados e encaixes protótipos. O avatar original continua oficial; não altera inventário.</p></>}
     <div style={{height:compact?192:320,width:'100%',background:'#111113',borderRadius:8,overflow:'hidden'}}>
-      {contextFailed?<Alert severity="warning" action={<Button color="inherit" onClick={()=>setContextFailed(false)}>Tentar novamente</Button>}>Contexto 3D indisponível. Use o avatar original.</Alert>:<PreviewBoundary key={style}>
+      {contextFailed?<Alert severity="warning" action={<Button variant="ghost" onClick={()=>setContextFailed(false)}>Tentar novamente</Button>}>Contexto 3D indisponível. Use o avatar original.</Alert>:<PreviewBoundary key={style}>
         <Canvas frameloop="demand" dpr={resolvedQuality==='low'?1:[1,1.5]} camera={{position:[0,1.02,3.85],fov:34,near:.01,far:20}} fallback={<p role="status">WebGL indisponível. Use o avatar original.</p>}>
           <color attach="background" args={['#111113']}/>
           <ambientLight intensity={1.10}/>
@@ -639,18 +641,18 @@ export function AvatarGlbPreview({preferences,gear,rank,realm,compact=false,acti
       </PreviewBoundary>}
     </div>
     <p role="status">{contextFailed?'Prévia indisponível':loaded===style?'Prévia carregada (experimental)':'Carregando prévia GLB…'}</p>
-    {compact ? <Button size="small" variant="outlined" aria-pressed={paused||reduced} disabled={reduced} onClick={()=>setPaused(value=>!value)}>{paused?'Retomar animações 3D':'Pausar animações 3D'}</Button> : <>
-    <label style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>Qualidade gráfica <select aria-label="Qualidade gráfica" value={quality} onChange={event=>{const value=event.target.value;setQuality(value==='low'||value==='high'?value:'auto')}} style={{minHeight:44,color:'inherit',background:'#18181b'}}><option value="auto">Automática</option><option value="low">Econômica</option><option value="high">Detalhada</option></select></label>
+    {compact ? <Button  variant="outline" aria-pressed={paused||reduced} disabled={reduced} onClick={()=>setPaused(value=>!value)}>{paused?'Retomar animações 3D':'Pausar animações 3D'}</Button> : <>
+    <label style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>Qualidade gráfica <NativeSelect aria-label="Qualidade gráfica" value={quality} onChange={event=>{const value=event.target.value;setQuality(value==='low'||value==='high'?value:'auto')}}><option value="auto">Automática</option><option value="low">Econômica</option><option value="high">Detalhada</option></NativeSelect></label>
     <div className="row" style={{flexWrap:'wrap',gap:8}} aria-label="Controles do avatar" role="group">
-      <ButtonGroup variant="outlined" size="small" aria-label="Câmera experimental" sx={{flexWrap:"wrap","& .MuiButton-root":{minHeight:44}}}>
-        <Button aria-label="Girar GLB à esquerda" onClick={()=>setYaw(v=>v-Math.PI/4)}>Esquerda</Button>
-        <Button aria-label="Girar GLB à direita" onClick={()=>setYaw(v=>v+Math.PI/4)}>Direita</Button>
-        <Button onClick={()=>{setYaw(0);setZoom(false)}}>Restaurar</Button>
-      </ButtonGroup>
-      <Button size="small" sx={{minHeight:44}} variant="outlined" aria-pressed={zoom} onClick={()=>setZoom(v=>!v)}>{zoom?'Corpo inteiro':'Rosto'}</Button>
-      <Button size="small" sx={{minHeight:44}} variant="outlined" aria-pressed={hideHelmet} onClick={()=>setHideHelmet(v=>!v)}>{hideHelmet?'Exibir elmo':'Ocultar elmo'}</Button>
-      <Button size="small" sx={{minHeight:44}} variant="outlined" aria-pressed={paused||reduced} disabled={reduced} onClick={()=>setPaused(v=>!v)}>{paused?'Animar':'Pausar'}</Button>
-      {([['idle','Repouso'],['attack','Ataque'],['victory','Vitória'],['rest','Descanso'],['guard','Defesa'],['dodge','Esquiva'],['channel',style==='murim'?'Canalizar Qi':'Canalizar mana']] as const).map(([name,label])=><Button key={name} variant="outlined" size="small" sx={{minHeight:44}} disabled={reduced} aria-pressed={animation.clip===name} onClick={()=>play(name)}>{label}</Button>)}
+      <div className="avatar-control-group" role="group" aria-label="Câmera experimental">
+        <Button variant="outline" aria-label="Girar GLB à esquerda" onClick={()=>setYaw(v=>v-Math.PI/4)}>Esquerda</Button>
+        <Button variant="outline" aria-label="Girar GLB à direita" onClick={()=>setYaw(v=>v+Math.PI/4)}>Direita</Button>
+        <Button variant="outline" onClick={()=>{setYaw(0);setZoom(false)}}>Restaurar</Button>
+      </div>
+      <Button   variant="outline" aria-pressed={zoom} onClick={()=>setZoom(v=>!v)}>{zoom?'Corpo inteiro':'Rosto'}</Button>
+      <Button   variant="outline" aria-pressed={hideHelmet} onClick={()=>setHideHelmet(v=>!v)}>{hideHelmet?'Exibir elmo':'Ocultar elmo'}</Button>
+      <Button   variant="outline" aria-pressed={paused||reduced} disabled={reduced} onClick={()=>setPaused(v=>!v)}>{paused?'Animar':'Pausar'}</Button>
+      {([['idle','Repouso'],['attack','Ataque'],['victory','Vitória'],['rest','Descanso'],['guard','Defesa'],['dodge','Esquiva'],['channel',style==='murim'?'Canalizar Qi':'Canalizar mana']] as const).map(([name,label])=><Button key={name} variant="outline"   disabled={reduced} aria-pressed={animation.clip===name} onClick={()=>play(name)}>{label}</Button>)}
     </div></>}
   </section>
 }

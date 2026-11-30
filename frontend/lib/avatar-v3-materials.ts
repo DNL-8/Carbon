@@ -22,21 +22,29 @@ function tileNoise(u:number,v:number,cells:number,seed:number){
 }
 // Roughness maps modulate the authored material roughness, not replace it.
 const profile:Record<SurfaceKind,{rough:number;variation:number;normal:number;scale:number;tint:number;repeat:number}>={
-  skin:{rough:.91,variation:.06,normal:.16,scale:.35,tint:.045,repeat:3},
-  hair:{rough:.84,variation:.16,normal:.38,scale:.65,tint:.13,repeat:2},
-  fabric:{rough:.94,variation:.08,normal:.48,scale:.72,tint:.15,repeat:3},
-  leather:{rough:.87,variation:.18,normal:.38,scale:.68,tint:.17,repeat:2},
-  metal:{rough:.84,variation:.24,normal:.22,scale:.45,tint:.12,repeat:2},
+  skin:{rough:.94,variation:.07,normal:.13,scale:.28,tint:.035,repeat:3},
+  hair:{rough:.88,variation:.15,normal:.42,scale:.60,tint:.10,repeat:2},
+  fabric:{rough:.94,variation:.10,normal:.52,scale:.66,tint:.12,repeat:3},
+  leather:{rough:.90,variation:.17,normal:.42,scale:.62,tint:.14,repeat:2},
+  metal:{rough:.88,variation:.21,normal:.24,scale:.40,tint:.10,repeat:2},
   wood:{rough:.90,variation:.13,normal:.32,scale:.65,tint:.19,repeat:2},
 }
 export function surfaceKind(name:string,material:THREE.MeshStandardMaterial):SurfaceKind|null {
-  const s=(name+' '+material.name).toLowerCase()
-  if(/eye ivory|iris|pupil|lip clay|eyelid|eye_|iris_|pupil_|eyebrow|lip_/.test(s))return null
-  if(/mercenary dark skin|neutral sculpt clay|anatomy|desktop_blockout/.test(s))return 'skin'
-  if(/hair_|hair base|hair lock|beard/.test(s))return 'hair'
-  if(/leather|couro|boots|boot_/.test(s))return 'leather'
-  if(material.metalness>=.45||/steel|bronze clasp|gilded bronze|fittings/.test(s))return 'metal'
-  if(/cloth_|cape_|gambeson|silk|wool|fabric|trousers|embroidery/.test(s))return 'fabric'
+  const object=name.toLowerCase(), authored=material.name.toLowerCase()
+  const s=object+' '+authored
+  // Classify authored materials first: a steel clasp on a boot is not leather.
+  // Never apply grain to eyes, lips or facial expression meshes.
+  if(/eye ivory|iris|pupil|lip clay|eyelid|eye_|iris_|pupil_|eyebrow|brow_|lip_|upperlip|lowerlip/.test(s))return null
+  if(/mercenary dark skin|neutral sculpt clay/.test(authored))return 'skin'
+  if(/hair base|hair lock|beard/.test(authored))return 'hair'
+  if(material.metalness>=.45||/steel|bronze|fittings/.test(authored))return 'metal'
+  if(/leather|couro|boots/.test(authored))return 'leather'
+  if(/wood|madeira/.test(authored))return 'wood'
+  if(/gambeson|silk|wool|fabric|trousers|embroidery/.test(authored))return 'fabric'
+  if(/anatomy|desktop_blockout/.test(object))return 'skin'
+  if(/hair_|beard_/.test(object))return 'hair'
+  if(/boot_/.test(object))return 'leather'
+  if(/cloth_|cape_/.test(object))return 'fabric'
   return null
 }
 function texture(bytes:Uint8Array,srgb:boolean,repeat:number){
@@ -57,30 +65,34 @@ export function createSurfaceTextures(kind:SurfaceKind){
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const u=x/n,v=y/n,r=noise(x,y,seed)
     const broad=tileNoise(u,v,5,seed+11),fine=tileNoise(u,v,24,seed+29)
+    const detail=tileNoise(u,v,40,seed+47)
     let relief=0
     switch(kind){
       case 'skin':
         // Small pores and subtle unevenness, without exaggerated skin grain.
-        relief=.18*(r-.5)+.22*(fine-.5);break
+        relief=.12*(r-.5)+.18*(fine-.5)+.14*(detail-.5);break
       case 'hair':
-        relief=.46*Math.sin(TAU*(21*u+.25*Math.sin(TAU*v)))+.15*(fine-.5);break
+        relief=.34*Math.sin(TAU*(21*u+.25*Math.sin(TAU*v)))+.16*Math.sin(TAU*(37*u+.12*Math.sin(TAU*2*v)))+.12*(fine-.5);break
       case 'fabric':{
         // Alternating warp and weft strands form a tiled woven surface.
         const warp=Math.sin(TAU*16*u),weft=Math.sin(TAU*16*v)
-        relief=.20*warp+.20*weft+.17*warp*weft+.05*(r-.5);break
+        const thread=.08*Math.sin(TAU*32*u)*Math.cos(TAU*32*v)
+        relief=.18*warp+.18*weft+.17*warp*weft+thread+.035*(r-.5);break
       }
       case 'leather':
-        relief=.42*(fine-.5)+.18*(broad-.5)+.08*(r-.5);break
+        const grain=Math.abs(fine-.5)
+        relief=.38*(grain-.25)+.19*(detail-.5)+.15*(broad-.5)+.05*(r-.5);break
       case 'metal':
         // Directional brushing and low-frequency patina; no baked highlights.
-        relief=.15*Math.sin(TAU*(31*v+.11*Math.sin(TAU*3*u)))+.16*(fine-.5);break
+        relief=.14*Math.sin(TAU*(31*v+.11*Math.sin(TAU*3*u)))+.12*(fine-.5)+.10*(detail-.5);break
       case 'wood':
         relief=.40*Math.sin(TAU*(9*u+.32*Math.sin(TAU*2*v)))+.10*(fine-.5);break
     }
     height[y*n+x]=relief
     const a=(y*n+x)*4
     const c=Math.round(255*clamp(1-config.tint*(.50+.55*relief+.45*broad)))
-    const g=Math.round(255*clamp(config.rough+config.variation*(broad-.5+relief*.6)))
+    // Keep authored roughness and metalness authoritative; map modulates roughness only.
+    const g=Math.round(255*clamp(config.rough+config.variation*(broad-.5+relief*.6+(.12*(detail-.5)))))
     color.set([c,c,c,255],a);rough.set([g,g,g,255],a)
   }
   const sample=(x:number,y:number)=>height[((y+n)%n)*n+((x+n)%n)]

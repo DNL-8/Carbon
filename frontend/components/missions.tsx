@@ -1,11 +1,15 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
+import { Dialog, DialogActions, DialogContent, DialogTitle, DialogDescription } from './ui/dialog'
+import { Progress } from './ui/progress'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { z } from '../lib/zod'
 import { api, date, number, read } from '../lib/api'
 import { errorMessage } from '../lib/auth'
 import { achievementsResult, idResult, missionsResult, refreshRpg, vowsResult, type Quest, type VowInput } from '../lib/rpg-api'
@@ -19,6 +23,8 @@ export function Missions() {
   const [confirm, setConfirm] = useState<z.infer<typeof vowsResult>[number]>()
   const [message, setMessage] = useState('')
   const draft = useRef<{ id: string; title: string }>(null)
+  const confirmOpener = useRef<HTMLButtonElement>(null)
+  const missionsHeading = useRef<HTMLHeadingElement>(null)
   const form = useForm({ resolver: zodResolver(vowSchema), defaultValues: { title: '' } })
   const { ref, ...titleInput } = form.register('title')
   const action = useMutation({
@@ -45,7 +51,7 @@ export function Missions() {
     {action.error && <Alert severity="error">{errorMessage(action.error)}</Alert>}
     {message && <p className="green" role="status">{message}</p>}
     <section className="surface overview" aria-labelledby="daily-missions">
-      <header><h2 id="daily-missions">Missões de hoje</h2><p>Resgate as recompensas e registre seus compromissos pessoais.</p></header>
+      <header><h2 id="daily-missions" ref={missionsHeading} tabIndex={-1}>Missões de hoje</h2><p>Resgate as recompensas e registre seus compromissos pessoais.</p></header>
       {missions.isPending && <p role="status">Carregando missões…</p>}
       {(missions.isError || vows.isError) && <Alert severity="error" action={<Button onClick={() => {void missions.refetch(); void vows.refetch()}}>Tentar novamente</Button>}>Não foi possível carregar todas as missões.</Alert>}
       {missions.data?.daily.map(quest => <QuestCard key={quest.id} quest={quest} pending={action.isPending} claim={() => run({ claim: quest.id })} />)}
@@ -53,16 +59,19 @@ export function Missions() {
         if (!draft.current || draft.current.title !== title) draft.current = { id: crypto.randomUUID(), title }
         run({ action: 'create', ...draft.current })
       })}>
-        <TextField {...titleInput} inputRef={ref} label="Novo compromisso" size="small" error={!!form.formState.errors.title}
-          helperText={form.formState.errors.title?.message} slotProps={{ htmlInput: { maxLength: 120 } }} />
-        <Button variant="contained" type="submit" disabled={action.isPending}>Criar voto</Button>
+        <label className="profile-field" htmlFor="vow-title">Novo compromisso
+          <Input {...titleInput} ref={ref} id="vow-title" maxLength={120} aria-invalid={!!form.formState.errors.title}
+            aria-describedby={form.formState.errors.title ? 'vow-title-error' : undefined} />
+          {form.formState.errors.title && <small id="vow-title-error" className="field-error">{form.formState.errors.title.message}</small>}
+        </label>
+        <Button variant="default" type="submit" disabled={action.isPending}>Criar voto</Button>
       </form>
       {vows.data?.map(vow => <article key={vow.id} className={'surface inset rpg-row' + (vow.outcome === 'complete' ? ' fulfilled' : '')}>
         <div><h3>{vow.title}</h3><p>{vow.outcome === 'complete' ? 'Cumprido hoje' : vow.outcome === 'violate' ? 'Quebrado hoje' : 'Compromisso pessoal'}</p></div>
         <div className="row">
-          {!vow.outcome && <><Button color="success" variant="outlined" disabled={action.isPending} onClick={() => run({ action: 'complete', id: vow.id })}>Cumpri o voto</Button>
-            <Button color="error" variant="outlined" disabled={action.isPending} onClick={() => setConfirm(vow)}>Quebrei o voto</Button></>}
-          <Button variant="outlined" disabled={action.isPending || !!vow.outcome} onClick={() => run({ action: 'delete', id: vow.id })}>Remover voto</Button>{vow.outcome && <small>Remoção disponível amanhã.</small>}
+          {!vow.outcome && <><Button variant="success" disabled={action.isPending} onClick={() => run({ action: 'complete', id: vow.id })}>Cumpri o voto</Button>
+            <Button variant="destructive" disabled={action.isPending} onClick={event => { confirmOpener.current = event.currentTarget; setConfirm(vow) }}>Quebrei o voto</Button></>}
+          <Button variant="outline" disabled={action.isPending || !!vow.outcome} onClick={() => run({ action: 'delete', id: vow.id })}>Remover voto</Button>{vow.outcome && <small>Remoção disponível amanhã.</small>}
         </div>
       </article>)}
     </section>
@@ -72,16 +81,19 @@ export function Missions() {
         <div><strong className={raid.isDefeated ? 'green' : 'orange'}>{raid.isDefeated ? 'Raid concluída' : raid.currentHp + ' / ' + raid.maxHp + ' HP'}</strong>
           <p>{raid.workoutsThisWeek} treinos · {number.format(raid.weeklyVolumeKg)} kg · {raid.weeklyPrCount} PRs</p></div>
       </div>
-      <LinearProgress variant="determinate" value={raid.hpPercent} aria-label="HP da raid semanal" />
+      <Progress value={raid.hpPercent} aria-label="HP da raid semanal" />
       <h3>Missões da semana</h3>
       <div className="rpg-grid">{missions.data?.weekly.map(quest => <QuestCard key={quest.id} quest={quest} pending={action.isPending} claim={() => run({ claim: quest.id })} />)}</div>
     </section>}
-    <Dialog open={!!confirm} onClose={(_, reason) => { if (reason !== 'backdropClick' && !action.isPending) setConfirm(undefined) }} aria-labelledby="vow-confirm">
-      <DialogTitle id="vow-confirm">Registrar falha</DialogTitle>
-      <DialogContent>Registrar a falha aplica a penalidade de “{confirm?.title}” ao seu progresso.
-        {action.error && <Alert severity="error">{errorMessage(action.error)}</Alert>}</DialogContent>
-      <DialogActions><Button disabled={action.isPending} onClick={() => setConfirm(undefined)}>Cancelar</Button>
-        <Button variant="contained" color="error" disabled={action.isPending} onClick={() => { if (confirm) run({ action: 'violate', id: confirm.id }) }}>Confirmar falha</Button></DialogActions>
+    <Dialog open={!!confirm} onOpenChange={open => { if (!open && !action.isPending) setConfirm(undefined) }}>
+      <DialogContent onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => { if (action.isPending) event.preventDefault() }}
+        onCloseAutoFocus={event => { event.preventDefault(); const opener = confirmOpener.current; if (opener?.isConnected && !opener.disabled) opener.focus(); else missionsHeading.current?.focus() }}>
+        <DialogTitle>Registrar falha</DialogTitle>
+        <DialogDescription>Registrar a falha aplica a penalidade de “{confirm?.title}” ao seu progresso.</DialogDescription>
+        {action.error && <Alert severity="error">{errorMessage(action.error)}</Alert>}
+        <DialogActions><Button variant="ghost" disabled={action.isPending} onClick={() => setConfirm(undefined)}>Cancelar</Button>
+          <Button variant="destructive" disabled={action.isPending} onClick={() => { if (confirm) run({ action: 'violate', id: confirm.id }) }}>Confirmar falha</Button></DialogActions>
+      </DialogContent>
     </Dialog>
   </>
 }
@@ -89,9 +101,9 @@ export function Missions() {
 function QuestCard({ quest, pending, claim }: { quest: Quest; pending: boolean; claim: () => void }) {
   return <article className={'surface inset quest-card' + (quest.isFulfilled ? ' fulfilled' : '')}>
     <div><h3>{quest.title}</h3><p>{quest.subtitle}</p></div>
-    <LinearProgress variant="determinate" color={quest.isFulfilled ? 'success' : 'primary'} value={quest.progressPercent} aria-label={'Progresso: ' + quest.title} />
+    <Progress className={quest.isFulfilled ? 'carbon-progress-success' : undefined} value={quest.progressPercent} aria-label={'Progresso: ' + quest.title} />
     <div className="between mono"><p>{quest.progressText}</p><strong className="orange">+{quest.xpReward} XP · +{quest.coinsReward} moedas</strong></div>
-    {quest.claimed ? <strong className="green quest-state">Resgatada</strong> : quest.isFulfilled ? <Button variant="contained" disabled={pending} onClick={claim}>Resgatar {quest.title}</Button> : <span className="muted quest-state">Em andamento</span>}
+    {quest.claimed ? <strong className="green quest-state">Resgatada</strong> : quest.isFulfilled ? <Button variant="default" disabled={pending} onClick={claim}>Resgatar {quest.title}</Button> : <span className="muted quest-state">Em andamento</span>}
   </article>
 }
 

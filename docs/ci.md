@@ -23,7 +23,7 @@ O Android usa origem fictícia no APK e fixtures sintéticas. A rotina de backup
 
 ## Carga e concorrência
 
-`load-ci.yml` executa k6 1.0.0 com 10 e 20 usuários virtuais, em jobs separados, cada qual com PostgreSQL descartável e API FastAPI em loopback. Usa sessões emitidas pelo serviço de autenticação para contas sintéticas, sem acessar Google, Gemini ou Strava. Exercita perfil, painel, progresso, saúde e compras concorrentes V3, validando identidade e persistência. Verifica no banco um único débito por proprietário e uma conta observadora intacta. Limites iniciais: 30 segundos por cenário, nenhum erro HTTP ou check reprovado, p95 abaixo de 1 segundo, p99 abaixo de 2,5 segundos e ao menos um ciclo por usuário em média, além de compra confirmada de todos os usuários. Os limites são objetivos de homologação local, não SLA de produção. Não testa renderização, rede pública ou Neon real. Resumos k6 são artefatos; tokens sintéticos temporários nunca são publicados.
+`load-ci.yml` executa k6 1.0.0 com 10 e 20 usuários virtuais, em jobs separados, cada qual com PostgreSQL descartável e API FastAPI em loopback. Usa sessões emitidas pelo serviço de autenticação para contas sintéticas, sem acessar Google, Gemini ou Strava. A fixture pré-provisiona identidades vinculadas em banco descartável vazio, após verificar loopback, nome do banco, configuração de teste e CI; isso permite 10/20 usuários mais observador sem modificar o limite de novos cadastros Google da aplicação. Exercita perfil, painel, progresso, saúde e compras concorrentes V3, validando identidade e persistência. Verifica no banco um único débito por proprietário e uma conta observadora intacta. Limites iniciais: 30 segundos por cenário, nenhum erro HTTP ou check reprovado, p95 abaixo de 1 segundo, p99 abaixo de 2,5 segundos e ao menos um ciclo por usuário em média, além de compra confirmada de todos os usuários. Os limites são objetivos de homologação local, não SLA de produção. Não testa renderização, rede pública ou Neon real. Resumos k6 são artefatos; tokens sintéticos temporários nunca são publicados.
 
 ### Resultado histórico de referência
 
@@ -59,7 +59,7 @@ node scripts/check-equipment-art.mjs
 node scripts/check-arsenal-economy.mjs
 ```
 
-O primeiro script valida catálogo, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
+O primeiro script valida catálogo legado V2, 104 IDs, 26 peças por slot, modalidades, conjuntos e emite o oráculo TypeScript; a CI redireciona o JSON para `MURIM_EQUIPMENT_ORACLE` e o pytest confronta o resultado com FastAPI. Os demais verificam cobertura das 33 famílias/encaixes e cenários econômicos. A suíte PostgreSQL inclui compras e resgates repetidos/concorrentes; Playwright cobre paginação, prévia, resgate, equipar e mascote.
 
 Os sete workflows de homologação disparam em pushes para main e feature/**, PRs para main e execução manual. O workflow reutilizável `ci-changes.yml` avalia o diff completo de pushes em feature: documentação isolada não inicia as suítes pesadas; alterações exclusivamente em android/ iniciam apenas Android; demais caminhos executam todas as suítes por segurança, inclusive dependências compartilhadas. PRs, main e execução manual sempre executam todas as verificações do workflow acionado. Push inicial ou diff indisponível executa por segurança. Confira todos os sete workflows e jobs obrigatórios no SHA do PR em [Actions](https://github.com/DNL-8/Carbon/actions). CI não implica deploy nem homologação física.
 
@@ -69,8 +69,18 @@ Consulte o [procedimento de publicação segura e rollback](publicacao-segura.md
 
 ## Evidências visuais de homologação
 
-O fluxo Playwright registra capturas das telas principais usando somente fixtures sintéticas, e `tests/arsenal-visual.spec.ts` verifica a prévia e o encaixe das 104 peças, uma captura por família visual e a preservação de posse/equipamento. As imagens ficam no artefato `murim-web-homologacao` por sete dias; a inspeção humana das imagens continua necessária. Não execute a coleta com credenciais reais nem publique dados de saúde.
+O fluxo Playwright registra capturas das telas principais usando somente fixtures sintéticas, e `tests/arsenal-visual.spec.ts` verifica a prévia e o encaixe das 104 peças legadas V2, uma captura por família visual e a preservação de posse/equipamento. As imagens ficam no artefato `murim-web-homologacao` por sete dias; a inspeção humana das imagens continua necessária. Não execute a coleta com credenciais reais nem publique dados de saúde.
 
 ## Laboratório Avatar V2
 
 O workflow `.github/workflows/avatar-v2-lab.yml` testa a branch `feature/avatar-v2-glb` quando o frontend, `src/` ou o workflow muda, e aceita execução manual. Matriz rigid/skinned/blender: orçamento GLB, sockets, rig, materiais, lint, typecheck, build e Playwright desktop/mobile; em seguida, integração autenticada do Arsenal. `.github/workflows/avatar-v2-blender.yml` verifica a exportação pelo Blender. Artefatos incluem capturas, relatórios de trajetórias e pacote de integração. Último candidato integrado: `c36846f`, [46173361553](https://github.com/DNL-8/Carbon/actions/runs/46173361553), 4/4 jobs aprovados; transferência [46174356809](https://github.com/DNL-8/Carbon/actions/runs/46174356809) conferiu hashes. Não executar `prepare.mjs` na main. Testes usam dados sintéticos. FPS do Chromium com SwiftShader não mede o hardware móvel real. Não realizar deploy; os arquivos Vercel versionados desabilitam deploy automático das branches main, laboratório e transferência, com efetividade a confirmar.
+
+## Gates finais da migração
+
+CI completa concentrada no SHA final; manter workflows intermediários ativos e corrigir regressões sem reduzir cobertura. V3: validar 276 IDs (104 legados), cinco slots e capas, ambos os personagens, transações, rig/GLB, LOD, fallback e compatibilidade cruzada. Testes de software não certificam acabamento artístico ou FPS físico. Verificar backup/rollback descartável e k6 10/20; manter produção e flag V3 inalteradas até aprovação.
+
+## Gate CSP da migração UI
+
+O diagnóstico de 0964d8a detectou diretivas script-src e style-src-elem em desktop/mobile durante a suíte com axe. A nova verificação isolada sem axe percorre login, ficha, início e diálogo de personalização até salvar; registra somente categorias de violação, estágio, caminho de chunk estático e linha/coluna (sem conteúdo, parâmetros, nonces ou identificadores), publica JSON em murim-web-homologacao e reprova se houver violação CSP efetiva. Não desativar o teste nem flexibilizar CSP para obter verde. Se a suíte com axe continuar sinalizando violações após o teste dedicado passar, identificar a origem e documentar o resultado antes da publicação.
+
+Resultado do gate CSP: SHA `a0eb665`, [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46391081092), 44 aprovados e 8 pulados. Relatórios desktop/mobile isolados e com axe sem violações. Os demais sete workflows também passaram. Manter patch Sonner, Zod jitless e nonce Radix; validar novamente ao atualizar dependências. Registro documental não substitui checks do SHA posterior.

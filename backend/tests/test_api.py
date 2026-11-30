@@ -145,3 +145,29 @@ def test_health_summary_route_contract(client, monkeypatch):
     assert response.headers["cache-control"] == "private, no-store"
     assert response.json() == read.return_value
     read.assert_called_once_with(db, "owner", "7", "strava", date(2026, 11, 27))
+
+
+def test_auth_database_failure_is_sanitized(client, monkeypatch, caplog):
+    from sqlalchemy.exc import OperationalError
+
+    from app import python_auth
+
+    app.dependency_overrides[get_settings] = lambda: Settings(
+        app_origin="http://127.0.0.1:38200", google_client_id="fixture",
+        google_client_secret="fixture", python_auth_secret="x" * 32,
+        google_open_signup=True, _env_file=None,
+    )
+    failing_engine = MagicMock()
+    failing_engine.connect.side_effect = OperationalError(
+        "SELECT private_data", {"owner": "private-identifier"}, RuntimeError("private connection details")
+    )
+    monkeypatch.setattr(python_auth, "engine", lambda: failing_engine)
+    response = client.get("/api/auth/get-session", headers={"Cookie": "better-auth.session_token=m1.fixture"})
+    assert response.status_code == 503
+    assert response.json() == {"statusCode": 503, "statusMessage": "Banco de dados indisponivel"}
+    assert response.headers["cache-control"] == "private, no-store"
+    assert "private" not in response.text
+    assert "private-identifier" not in caplog.text
+    assert "private connection details" not in caplog.text
+    assert "SELECT private_data" not in caplog.text
+    assert client.get("/api/health").status_code == 200

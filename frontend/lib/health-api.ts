@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from './zod'
 import { healthSource, manualHealthSource } from '../shared/health'
 
 export type Period = '7' | '28' | '90'

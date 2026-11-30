@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from './zod'
 import { finishTrainingSchema } from '../shared/training'
 import type { FinishInput } from './api'
 

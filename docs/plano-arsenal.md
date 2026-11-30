@@ -1,4 +1,8 @@
-# Arsenal V2 — catálogo, progressão e implementação
+# Arsenal V2 — catálogo, progressão e implementação (legado)
+
+> **Diretriz vigente (29/11/2026):** Avatar/Arsenal V3: 250 equipamentos principais (50 por slot: elmo, peitoral, calça, botas e arma) + 26 capas cosméticas = 276 itens. Os 104 IDs legados são compatibilidade de dados, não limite de catálogo nem obrigação de preservar geometria. Remodelar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy; manter identidade artística, IDs, propriedade, economia, progresso, contratos, fallback e compatibilidade cruzada. Rig/sockets/LOD devem ser validados antes de ativar V3.
+
+O restante deste documento descreve exclusivamente V2; para V3, consulte [plano aprovado](../frontend/experiments/avatar-v3/ARSENAL-V3.md).
 
 A expansão dos itens do Arsenal do Carbon foi implementada na branch main com inspiração em *Logando no Murim*, usando a premissa de um caçador que entra num mundo de artes marciais como referência temática. [Edição oficial na Tapas](https://tapas.io/series/log-in-murim)
 

@@ -40,17 +40,26 @@ def main():
     item = next(x for x in load_catalog_v3()["equipment"] if x["origin"] == "new")
     path = Path(os.environ["LOAD_FIXTURE"])
     if sys.argv[1:] == ["seed"]:
+        # Provision synthetic identities directly in the guarded disposable database.
+        # The public Google signup path must retain its ten-user capacity limit.
+        # issue() still creates real hashed sessions for these prelinked identities.
+        with engine().begin() as conn:
+            if conn.execute(text("SELECT count(*) FROM auth_user")).scalar_one():
+                raise RuntimeError("Load fixture requires an empty auth_user table")
+            for i in range(count + 1):
+                name = f"load-fixture-{i}"
+                uid = f"synthetic-load-user-{i}"
+                conn.execute(text("""
+                    INSERT INTO auth_user(id,name,email,email_verified)
+                    VALUES (:uid,:name,:email,true)
+                """), {"uid": uid, "name": name, "email": name + "@example.test"})
+                conn.execute(text("""
+                    INSERT INTO auth_account(id,user_id,provider_id,account_id)
+                    VALUES (:id,:uid,'google',:sub)
+                """), {"id": f"synthetic-load-account-{i}", "uid": uid, "sub": name})
         users = []
         for i in range(count + 1):
             name = f"load-fixture-{i}"
-            # Pre-provision synthetic identities only in the guarded disposable CI database.
-            # Session issuance still uses the real authentication service.
-            with engine().begin() as conn:
-                conn.execute(text("INSERT INTO auth_user(id,name,email,email_verified) "
-                                  "VALUES (:id,:id,:email,true)"),
-                             {"id": name, "email": name + "@example.test"})
-                conn.execute(text("INSERT INTO auth_account(id,user_id,provider_id,account_id) "
-                                  "VALUES (:id,:id,'google',:id)"), {"id": name})
             response = Response()
             user = issue(
                 {"sub": name, "email": name + "@example.test", "name": name},

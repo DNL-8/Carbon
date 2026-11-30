@@ -1,5 +1,5 @@
 import createClient from 'openapi-fetch'
-import { z } from 'zod'
+import { z } from './zod'
 import type { paths, components } from './api.generated'
 import { profileSchema, workoutTypes, experienceLevels } from '../shared/training'
 

@@ -140,6 +140,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/calistenia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Calisthenics */
+        get: operations["get_calisthenics_api_calistenia_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/calistenia/tentativas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Attempt */
+        post: operations["post_attempt_api_calistenia_tentativas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/calistenia/recompensas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Milestones */
+        get: operations["get_milestones_api_calistenia_recompensas_get"];
+        put?: never;
+        /** Post Milestone */
+        post: operations["post_milestone_api_calistenia_recompensas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/treinos/historico": {
         parameters: {
             query?: never;
@@ -720,6 +772,49 @@ export interface components {
              */
             threshold: 2 | 4;
         };
+        /** AttemptInput */
+        AttemptInput: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Skillid */
+            skillId: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "reps" | "seconds";
+            /** Value */
+            value: number;
+        };
+        /** AttemptResult */
+        AttemptResult: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Skillid */
+            skillId: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "reps" | "seconds";
+            /** Value */
+            value: number;
+            /** Createdat */
+            createdAt: string;
+        };
+        /** CalisthenicsView */
+        CalisthenicsView: {
+            /** Skills */
+            skills: components["schemas"]["Skill"][];
+            /** Records */
+            records: components["schemas"]["SkillRecord"][];
+        };
         /** ChangeLoadout */
         ChangeLoadout: {
             /**
@@ -849,6 +944,32 @@ export interface components {
             /** Recoveryscore */
             recoveryScore: number;
         };
+        /** Milestone */
+        Milestone: {
+            /** Skillid */
+            skillId: string;
+            /** Xpreward */
+            xpReward: number;
+            /** Eligible */
+            eligible: boolean;
+            /** Claimed */
+            claimed: boolean;
+        };
+        /** MilestoneClaim */
+        MilestoneClaim: {
+            /** Skillid */
+            skillId: string;
+        };
+        /** MilestoneClaimResult */
+        MilestoneClaimResult: {
+            /**
+             * Claimed
+             * @constant
+             */
+            claimed: true;
+            /** Earnedxp */
+            earnedXp: number;
+        };
         /** PartialMetric */
         PartialMetric: {
             /** Datekey */
@@ -928,6 +1049,48 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** Skill */
+        Skill: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Rank
+             * @enum {string}
+             */
+            rank: "F" | "E" | "D" | "C" | "B" | "A" | "S";
+            /**
+             * Family
+             * @enum {string}
+             */
+            family: "push" | "pull" | "legs" | "core" | "balance";
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "reps" | "seconds";
+            /** Target */
+            target: number;
+            /** Prerequisites */
+            prerequisites: string[];
+            /** Tip */
+            tip: string;
+        };
+        /** SkillRecord */
+        SkillRecord: {
+            /** Skillid */
+            skillId: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "reps" | "seconds";
+            /** Bestvalue */
+            bestValue: number;
+            /** Attempts */
+            attempts: number;
         };
         /** SyncInput */
         SyncInput: {
@@ -1322,6 +1485,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_calisthenics_api_calistenia_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalisthenicsView"];
+                };
+            };
+        };
+    };
+    post_attempt_api_calistenia_tentativas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttemptInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_milestones_api_calistenia_recompensas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"][];
+                };
+            };
+        };
+    };
+    post_milestone_api_calistenia_recompensas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneClaim"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneClaimResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

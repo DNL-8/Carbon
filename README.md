@@ -26,7 +26,7 @@ Conheça o [app web](https://carbon-web-nine.vercel.app), o [Avatar 3D](docs/ava
 | --- | --- |
 | 🏋️ Treinos | Catálogo, séries, cargas, repetições, descanso e histórico. |
 | ⚔️ Progressão RPG | XP, Qi, níveis, missões, chefes, votos e conquistas. |
-| 🛡️ Arsenal e avatar | Equipamentos, conjuntos e prévia 3D; V2 disponível, V3 experimental. |
+| 🛡️ Arsenal e avatar | Equipamentos, conjuntos e prévia 3D; V2 disponível, V3 experimental com 250 equipamentos principais e 26 capas (276 itens). |
 | ❤️ Saúde e relatórios | Passos, sono, frequência cardíaca, calorias, peso, IMC e tendências. |
 | 📥 Importação | Apple Health, Samsung Health, GPX, CSV e integração Strava. |
 | 📱 Android | Sincronização dos dados autorizados do Health Connect. |
@@ -52,12 +52,14 @@ flowchart TD
 
 | Camada | Stack e diretório |
 | --- | --- |
-| Web | `frontend/` · Next.js, TypeScript, Material UI, Emotion, MUI X Charts, TanStack Query |
-| 3D | Three.js, React Three Fiber, Blender, GLB/glTF |
+| Web | `frontend/` · Next.js, React, TypeScript, TanStack Query; shadcn/ui, Tailwind 4, Radix, Recharts, Motion, Sonner e SVGs locais Iconify na branch de migração; MUI/Emotion removidos das dependências diretas |
+| 3D | Three.js, React Three Fiber, Blender/Python, GLB/glTF; Rigify e otimização de assets como destino |
 | API | `backend/` · Python, FastAPI, Pydantic, Authlib, SQLAlchemy, Alembic |
 | Android | `android/` · Kotlin, Jetpack Compose, Health Connect, WorkManager |
 | Regras e automação | `src/` · regras RPG compartilhadas; `scripts/` · testes, backup e publicação |
 | Infraestrutura | Vercel (web/API), Neon, GitHub Actions; Bun, uv e Gradle |
+
+**Stack-alvo aprovada:** Next.js/React, shadcn/ui, Tailwind CSS 4, Radix, Motion, Recharts e Sonner, mantendo FastAPI e Android. Modelagem 3D centrada em Blender e sem Meshy; Rust/WASM ou PyO3 apenas se houver necessidade medida. A tabela descreve a branch `feature/shadcn-migration`; a produção/main ainda não recebeu esta migração. A remoção das seis dependências legadas e o typecheck foram validados no runner Bun; CI 8/8 aprovada no SHA a0eb665, inclusive o gate CSP desktop/mobile sem violações nos cenários testados; homologação física e produção pendentes. Consulte [AGENTS.md](AGENTS.md) e o [roadmap](docs/ROADMAP-MIGRACAO.md) para distinguir destino de implementação.
 
 O FastAPI concentra autenticação, autorização, regras de negócio e persistência. O diagrama representa a arquitetura, não uma certificação de homologação funcional.
 
@@ -166,7 +168,8 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 - [x] Licença MIT e tradução, documentação de segurança e aviso de privacidade inicial.
 - [ ] Concluir revisão de direitos de terceiros, formalizar política de privacidade e primeira release estável.
 
-- V3 experimental, desativado por padrão; prioridade à homologação, não à expansão do catálogo.
+- V3 experimental, desativado por padrão; 276 IDs existentes, acabamento artístico e homologação física pendentes.
+- Migração UI: código e lockfile sem dependências diretas MUI/Emotion na branch de migração; [evidências e pendências](docs/ROADMAP-MIGRACAO.md).
 - Laboratório de alta fidelidade Blender/AccuRIG (30/11/2026): Caçador V7 com quatro GLBs locais checados; Murim V11 com rig, sockets e animações experimentais. Empunhadura, clipping, LODs do Murim, compatibilidade do novo rig (103 ossos), CI e hardware físico ainda são gates. [Relatório técnico e checkpoints](docs/CHECKLIST-AVATAR-V3-MESHY.md#laboratório-blender--accurig--30112026). Nenhum desses novos modelos foi integrado ao runtime.
 - Publicação automática desabilitada; seguir [publicação segura e rollback](docs/publicacao-segura.md).
 - [Web](https://carbon-web-nine.vercel.app) · [API](https://carbon-api-indol.vercel.app) · [Actions](https://github.com/DNL-8/Carbon/actions). O checklist registra a publicação validada, não monitoramento contínuo.

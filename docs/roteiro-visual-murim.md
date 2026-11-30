@@ -18,11 +18,11 @@ Os capítulos são orientação narrativa, não desbloqueios implementados. O gu
 - Armadura: proteção pesada ou tecido conforme família, ombreiras dimensionadas, abas à frente das pernas, detalhes do índice visual.
 - Capa: articulação atrás das ombreiras, inclinação que afasta o tecido do tronco, painéis separados conforme a família.
 - Arma: origem no centro da mão, orientação para fora do corpo, empunhadura, diferenciação de lança, acabamento e efeitos por trilha e marco. Armas duplas conservam uma peça em cada mão.
-- Os 104 IDs, 33 famílias, 10 conjuntos e 4 slots atuais continuam iguais. Não são modelos exclusivos com rigging de Blender; são variantes de geometria procedural.
+- No V2 legado, os 104 IDs, 33 famílias, 10 conjuntos e 4 slots permanecem. Não são modelos exclusivos com rigging de Blender; são variantes de geometria procedural.
 
 ## Homologação
 
-O teste de geometria verifica os 104 itens individualmente em quatro orientações e duas poses. O teste visual também verifica o ID efetivamente desenhado no canvas quando WebGL está disponível. Ainda é necessário executar os testes, capturar as famílias, revisar combinações de equipamentos e conferir interseções em movimento. Limites de enquadramento não comprovam ausência de colisões entre malhas. Não aprovar a publicação na main sem a homologação.
+O teste histórico V2 de geometria verifica os 104 itens individualmente em quatro orientações e duas poses. O teste visual também verifica o ID efetivamente desenhado no canvas quando WebGL está disponível. Ainda é necessário executar os testes, capturar as famílias, revisar combinações de equipamentos e conferir interseções em movimento. Limites de enquadramento não comprovam ausência de colisões entre malhas. Não aprovar a publicação na main sem a homologação.
 
 ## Nomenclatura dos slots e identidade das trilhas
 
@@ -34,3 +34,7 @@ O teste de geometria verifica os 104 itens individualmente em quatro orientaçõ
 | arma | Arma | Lanças, sabres, espadas, bastões e leques | Armas de mana e lâminas táticas |
 
 O avatar de Murim com adornos abertos recebe rosto visível e cabelo preso; vestes de tecido têm mangas, punhos e botas coerentes. Peças táticas mantêm sua geometria de proteção. Combinações entre trilhas são permitidas sem mudar requisitos. Os nomes individuais dos itens e contratos de API são preservados. A validação visual continua pendente.
+
+## Escopo artístico atual V3
+
+> Diretriz vigente de 29/11/2026: V3 tem 250 equipamentos principais em cinco slots (50 por slot), 26 capas cosméticas, 276 itens ao todo, sete raridades, 30 conjuntos e 60 famílias visuais planejadas. Os 104 IDs são legados; preservar dados, propriedade, economia, progresso e compatibilidade, não obrigatoriamente os modelos antigos. Refinar ou substituir protótipos dos dois personagens e equipamentos em Blender, sem Meshy. Manter fallback V2 e V3 desativado até homologação física/artística, CI final e autorização. Consulte [checklist Blender](CHECKLIST-AVATAR-V3-BLENDER.md).

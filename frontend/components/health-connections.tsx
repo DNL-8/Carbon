@@ -1,9 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { Alert, Button, MenuItem, TextField } from '@mui/material'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { NativeSelect } from './ui/native-select'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { z } from 'zod'
+import { z } from '../lib/zod'
 import { api, read } from '../lib/api'
 import { errorMessage } from '../lib/auth'
 import { connectResult, formatDay, formatMetric, stravaStatusResult, stravaSyncResult } from '../lib/health-api'
@@ -22,7 +24,7 @@ export function HealthConnect() {
   return <section className="surface overview" aria-labelledby="connect-title">
     <header className="between">
       <div><h2 id="connect-title">Health Connect</h2><p>Métricas enviadas pelo app Android para sua conta Murim.</p></div>
-      <Button variant="outlined" onClick={update} disabled={query.isFetching}>{query.isFetching ? 'Atualizando…' : 'Atualizar dados'}</Button>
+      <Button variant="outline" onClick={update} disabled={query.isFetching}>{query.isFetching ? 'Atualizando…' : 'Atualizar dados'}</Button>
     </header>
     {query.isError && <Alert severity="error">{errorMessage(query.error)}</Alert>}
     {data && <><p>{data.daysCount} dias com métricas · {data.activitiesCount} atividades importadas</p>
@@ -83,12 +85,12 @@ export function Strava({ callback }: { callback?: 'connected' | 'error' }) {
     {!message && callback === 'error' && <Alert severity="error">O Strava não autorizou a conexão.</Alert>}
     {!message && callback === 'connected' && data?.connected && <Alert severity="success">Strava conectado.</Alert>}
     {data?.configured && (data.connected ? <div className="row">
-      <TextField label="Período Strava" size="small" select value={days} onChange={event => setDays(z.union([z.literal(7), z.literal(28), z.literal(90)]).parse(Number(event.target.value)))}>
-        {[7, 28, 90].map(option => <MenuItem value={option} key={option}>{option} dias</MenuItem>)}
-      </TextField>
-      <Button variant="contained" onClick={() => run('sync')} disabled={mutation.isPending}>Sincronizar Strava</Button>
-      <Button variant="outlined" onClick={() => run('disconnect')} disabled={mutation.isPending}>Desconectar Strava</Button>
-    </div> : <div><Button variant="contained" onClick={() => run('connect')} disabled={mutation.isPending}>Conectar Strava</Button></div>)}
+      <label className="profile-field">Período Strava<NativeSelect value={days} onChange={event => setDays(z.union([z.literal(7), z.literal(28), z.literal(90)]).parse(Number(event.target.value)))}>
+        {[7, 28, 90].map(option => <option value={option} key={option}>{option} dias</option>)}
+      </NativeSelect></label>
+      <Button variant="default" onClick={() => run('sync')} disabled={mutation.isPending}>Sincronizar Strava</Button>
+      <Button variant="outline" onClick={() => run('disconnect')} disabled={mutation.isPending}>Desconectar Strava</Button>
+    </div> : <div><Button variant="default" onClick={() => run('connect')} disabled={mutation.isPending}>Conectar Strava</Button></div>)}
     {message && <p className="green" role="status">{message}</p>}
   </section>
 }

@@ -1,5 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query'
-import { z } from 'zod'
+import { z } from './zod'
 import type { components } from './api.generated'
 
 const quest = z.object({

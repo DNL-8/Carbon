@@ -58,18 +58,22 @@ def add_body(style):
     e('UpperChest',(0,.005,1.43),(.205*width,.11*mass,.112))
     e('Neck',(0,.008,1.555),(.073*mass,.073*mass,.119))
     e('Cranium',(0,.007,1.733),(.100*width,.106,.125))
-    e('Jaw',(0,-.025,1.663),(.081*width if hunter else .075*width,.079,.086))
-    e('Chin',(0,-.060,1.625),(.049 if hunter else .043,.054,.042))
-    e('MuzzlePlane',(0,-.071,1.653),(.047,.040,.035))
-    e('NasalBridge',(0,-.090,1.716),(.022,.034,.051 if hunter else .047))
-    e('NasalTip',(0,-.116,1.686),(.023,.024,.022))
+    # Broad continuous mask rather than disconnected secondary facial spheres.
+    e('FacePlane',(0,-.019,1.695),(.087*width,.091,.105))
+    e('Jaw',(0,-.018,1.662),(.084*width if hunter else .076*width,.084,.078))
+    e('Chin',(0,-.043,1.628),(.047 if hunter else .040,.058,.038))
+    e('MuzzlePlane',(0,-.058,1.653),(.045,.047,.032))
+    e('NasalBridge',(0,-.085,1.717),(.0185,.030,.043 if hunter else .040))
+    e('NasalTip',(0,-.109,1.690),(.018,.020,.016))
+    e('NasalWing_L',(-.014,-.101,1.686),(.010,.017,.011))
+    e('NasalWing_R',(.014,-.101,1.686),(.010,.017,.011))
     for s in (-1,1):
         def q(x,y,z): return (s*x,y,z)
-        e('Ear',q(.100*width,.004,1.716),(.020,.027,.045))
-        e('BrowPlane',q(.046,-.083,1.753),(.048,.031,.020))
-        e('CheekPlane',q(.056,-.064,1.691),(.037,.047,.038))
+        e('Ear',q(.096*width,.004,1.716),(.016,.025,.038))
+        e('BrowPlane',q(.046*width,-.064,1.752),(.041,.032,.017))
+        e('CheekPlane',q(.056*width,-.043,1.696),(.034,.039,.047))
         if hunter:
-            e('JawAngle',q(.059,-.018,1.642),(.037,.057,.049))
+            e('JawAngle',q(.055*width,-.014,1.651),(.034,.060,.044))
         # Chest, obliques and back, defined through broad continuous forms.
         e('Pectoral',q(.101*width,-.064,1.383),(.122*width,.085*mass,.092))
         m('Trapezius',q(.045,.04,1.53),q(.219*width,.025,1.428),.069*mass,.081)
@@ -121,6 +125,23 @@ def add_body(style):
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     body.data.remesh_voxel_size=.00165
     bpy.ops.object.voxel_remesh()
+    # Blend facial planes locally, leaving the body and socket landmarks intact.
+    head_group=body.vertex_groups.new(name='FacialBlend')
+    for v in body.data.vertices:
+        weight=max(0.0,min(1.0,(v.co.z-1.60)/.045))
+        if weight>0:
+            head_group.add([v.index],weight,'REPLACE')
+    blend=body.modifiers.new('Blend facial planes','SMOOTH')
+    blend.vertex_group=head_group.name
+    blend.factor=.75
+    blend.iterations=24
+    bpy.ops.object.modifier_apply(modifier=blend.name)
+    # Applying a modifier can invalidate the original RNA group handle or
+    # discard the group. Resolve it again from the current object by name.
+    applied_group=body.vertex_groups.get('FacialBlend')
+    if applied_group is not None:
+        body.vertex_groups.remove(applied_group)
+    assert body.vertex_groups.get('FacialBlend') is None
     # Sculpt shallow orbital recesses on the fused surface, without opening holes.
     for v in body.data.vertices:
         x,y,z=v.co
@@ -144,7 +165,7 @@ def add_body(style):
     body.data.materials.append(material)
     return body
 
-def face_details(style, skin):
+def face_details(style, skin, surface):
     """Closed facial parts, simple blendshapes; no facial rig or baked detail yet."""
     hunter=style=='cacador'
     width=1.10 if hunter else .97
@@ -160,8 +181,8 @@ def face_details(style, skin):
     white=material('Eye ivory',(.78,.75,.67),.34)
     iris=material('Iris blue' if hunter else 'Iris amber',(.055,.22,.37) if hunter else (.32,.12,.035),.32)
     dark=material('Pupil and brows',(.026,.017,.014),.47)
-    lips=material('Lip clay',(.185,.075,.058) if hunter else (.26,.125,.105),.65)
-    beard=material('Mercenary beard',(.023,.014,.012),.83) if hunter else None
+    lips=material('Lip clay',(.193,.090,.071) if hunter else (.30,.185,.153),.72)
+    beard=material('Mercenary beard',(.041,.025,.019),.88) if hunter else None
     def attach(obj,mat):
         obj.data.materials.append(mat)
         for f in obj.data.polygons: f.use_smooth=True
@@ -173,6 +194,25 @@ def face_details(style, skin):
         for vertex in key.data: vertex.co=transform(vertex.co.copy())
     def part(name,center,radii,mat):
         return attach(ellipsoid(name,center,radii,segments=32,rings=20),mat)
+    def front_depth(x,z):
+        # The decimated body is the runtime surface; its transforms were applied.
+        hit,location,_,_=surface.ray_cast(Vector((x,-.35,z)),Vector((0,1,0)))
+        if not hit:
+            raise RuntimeError(f'No facial surface at {x:.4f}, {z:.4f}')
+        return location.y
+    def relief(obj, offset=.001):
+        # Bend a closed thin detail along the surface while retaining thickness.
+        cx,_,cz=obj.location
+        center=front_depth(cx,cz)
+        obj.location.y=center-offset
+        for vertex in obj.data.vertices:
+            x,y,z=vertex.co
+            hit,location,_,_=surface.ray_cast(
+                Vector((cx+x,-.35,cz+z)),Vector((0,1,0)))
+            if hit:
+                vertex.co.y=y+max(-.018,min(.018,location.y-center))
+        obj.data.update()
+        return obj
     def ring(name,center,rx,rz,r,mat,tilt):
         # Closed almond-shaped eyelid rim with a rounded cross-section.
         verts=[]; faces=[]; n=64; sides=10
@@ -203,33 +243,32 @@ def face_details(style, skin):
     for sign,side in [(-1,'L'),(1,'R')]:
         x=sign*.046*width
         z=1.733
-        y=-.096
-        # Shallower sclera and a narrower aperture reduce the spherical, protruding look.
-        eye=part('Eye_'+side,(x,y,z),(.023,.018,.0115),white)
-        color=part('Iris_'+side,(x,-.113,z),(.008,.0035,.008),iris)
-        pupil=part('Pupil_'+side,(x,-.116,z),(.0035,.002,.0042),dark)
-        lid=ring('Eyelid_'+side,(x,-.110,z),.023,.0115,.0018,skin,sign*.0018)
+        orbit=front_depth(x,z)
+        eye=part('Eye_'+side,(x,orbit+.002,z),(.022,.013,.0105),white)
+        color=part('Iris_'+side,(x,orbit-.010,z),(.0075,.0025,.0075),iris)
+        pupil=part('Pupil_'+side,(x,orbit-.012,z),(.0034,.0015,.0038),dark)
+        lid=ring('Eyelid_'+side,(x,orbit-.009,z),.022,.0105,.0015,skin,sign*.0014)
         for obj in (eye,color,pupil,lid):
             shape(obj,'Blink',lambda v:(v.x,v.y,v.z*.09))
             shape(obj,'Focus',lambda v:(v.x,v.y,v.z*.63))
-        brow=attach(ellipsoid('Brow_'+side,(x,-.113,1.756),(.024,.004,.0052 if hunter else .0038),
-                    Vector((0,1,0)).rotation_difference(Vector((0,1,0))),segments=32,rings=20),dark)
+        brow=relief(attach(ellipsoid('Brow_'+side,(x,0,1.755),(.024,.0022,.0036 if hunter else .0027),
+                    segments=32,rings=20),dark),.0008)
         shape(brow,'Focus',lambda v:(v.x,v.y,v.z+sign*v.x*.22-.003))
     # Lower relief keeps the lips closer to the fused facial surface.
-    mouth=part('LowerLip',(0,-.110,1.647),(.025,.0045,.0036),lips)
-    upper=part('UpperLip',(0,-.111,1.653),(.024,.004,.0032),lips)
+    mouth=relief(part('LowerLip',(0,0,1.648),(.023,.0025,.0028),lips),.001)
+    upper=relief(part('UpperLip',(0,0,1.653),(.023,.002,.0024),lips),.001)
     for obj in (mouth,upper):
         shape(obj,'Smile',lambda v:(v.x*1.08,v.y,v.z+.006*(abs(v.x)/.026)**2))
     if hunter:
-        # Close-cropped beard: separate low-relief volumes along jaw and chin.
-        # Preserve mouth clearance and retain the existing Smile morph.
+        # Thin overlapping modules, still seven named pieces for compatibility.
+        # Keep the upper edge below the lips and preserve Smile.
         def beard_piece(name,center,radii):
-            return attach(ellipsoid(name,center,radii,segments=20,rings=12),beard)
-        beard_piece('Beard_Chin',(0,-.102,1.621),(.043,.017,.021))
+            return relief(attach(ellipsoid(name,center,radii,segments=20,rings=12),beard),.0012)
+        beard_piece('Beard_Chin',(0,0,1.624),(.042,.0018,.014))
         for s,side in [(-1,'L'),(1,'R')]:
-            beard_piece('Beard_Jaw_'+side,(s*.047,-.079,1.629),(.030,.018,.022))
-            beard_piece('Beard_Side_'+side,(s*.072,-.052,1.658),(.016,.026,.037))
-            beard_piece('Beard_Moustache_'+side,(s*.016,-.113,1.664),(.014,.006,.004))
+            beard_piece('Beard_Jaw_'+side,(s*.039,0,1.635),(.030,.0018,.016))
+            beard_piece('Beard_Side_'+side,(s*.060,0,1.654),(.016,.0016,.022))
+            beard_piece('Beard_Moustache_'+side,(s*.012,0,1.664),(.014,.0014,.0028))
     return parts
 
 def hair_details(style):
@@ -246,14 +285,17 @@ def hair_details(style):
         shader.inputs['Roughness'].default_value=.48
         return mat
     base=material('Hair base',(.022,.019,.028) if hunter else (.035,.024,.025))
-    sheen=material('Hair lock',(.043,.044,.064) if hunter else (.066,.037,.028))
+    sheen=material('Hair lock',(.030,.026,.037) if hunter else (.047,.031,.030))
     def attach(obj,mat):
         obj.data.materials.append(mat)
         for f in obj.data.polygons:f.use_smooth=True
         parts.append(obj)
         return obj
     # Cap follows the upper cranium. A closed, flattened lower surface avoids open hair cards.
-    attach(ellipsoid('Hair_Crown',(0,.017,1.801),(.105*width,.107,.058 if hunter else .065),segments=40,rings=24),base)
+    attach(ellipsoid('Hair_Crown',(0,.014,1.804),(.104*width,.108,.060 if hunter else .066),segments=40,rings=24),base)
+    # Continuous rear layer joins crown and side locks.
+    attach(ellipsoid('Hair_Nape',(0,.059,1.763 if hunter else 1.750),
+                    (.093*width,.064,.075 if hunter else .099),segments=32,rings=20),base)
     def lock(name,points,radii,mat):
         # Catmull-Rom centreline, elliptical cross sections and closed end caps.
         # Build in metres with the local frame transported against the prior tangent.
@@ -276,7 +318,8 @@ def hair_details(style):
             other=tangent.cross(axis).normalized()
             for j in range(sides):
                 t=2*math.pi*j/sides
-                verts.append(tuple(point+axis*(r*.70*math.cos(t))+other*(r*math.sin(t))))
+                flute=1+.045*math.cos(3*t)
+                verts.append(tuple(point+axis*(r*.65*flute*math.cos(t))+other*(r*flute*math.sin(t))))
         for i in range(len(samples)-1):
             for j in range(sides):
                 n=(j+1)%sides
@@ -292,25 +335,36 @@ def hair_details(style):
         bpy.context.collection.objects.link(obj)
         return attach(obj,mat)
     for i in range(9):
-        t=2*math.pi*i/9
-        x=.065*width*math.cos(t);y=.060*math.sin(t)
+        # Shallow overlapping parallel ridges instead of radial tufts.
+        x=(i-4)*.020*width
+        falloff=abs(i-4)/4
         if hunter:
-            # Close cropped textured crown swept back, no tall fantasy spikes.
-            lock(f'Hair_Sweep_{i:02}',[(x,y-.021,1.829),(x+.005,y+.012,1.863),(x+.010,y+.049,1.843)], [.022,.015,.002],sheen if i%3==0 else base)
+            points=[(x,-.073,1.810-.010*falloff),
+                    (x*.96,-.038,1.848-.020*falloff),
+                    (x*.91,.012,1.859-.025*falloff),
+                    (x*.85,.061,1.840-.018*falloff),
+                    (x*.75,.089,1.800-.009*falloff)]
+            radii=[.008,.014,.015,.012,.0025]
         else:
-            lock(f'Hair_Sweep_{i:02}',[(x,y,1.819),(x*.70,.047,1.872),(x*.20,.100,1.830)], [.023,.021,.002],sheen if i%3==0 else base)
+            points=[(x,-.064,1.820-.013*falloff),
+                    (x*.98,-.025,1.856-.020*falloff),
+                    (x*.85,.031,1.864-.022*falloff),
+                    (x*.62,.085,1.837-.016*falloff),
+                    (x*.35,.119,1.803)]
+            radii=[.009,.017,.018,.014,.0025]
+        lock(f'Hair_Sweep_{i:02}',points,radii,sheen if i%3==0 else base)
     for sign,side in [(-1,'L'),(1,'R')]:
         for i in range(4):
-            x=sign*(.079+.006*i)*width
+            x=sign*(.078+.005*i)*width
             if hunter:
-                points=[(x,.006+i*.011,1.816),(x*1.04,.015+i*.010,1.779),(x*.94,.035+i*.010,1.754+i*.004)]
+                points=[(x,.006+i*.011,1.816),(x*1.01,.022+i*.010,1.783),(x*.91,.049+i*.010,1.756+i*.004)]
             else:
                 points=[(x,.020+i*.014,1.820),(x*1.10,.040+i*.012,1.725),(x*.90,.081+i*.014,1.615-i*.013),(x*.65,.115+i*.010,1.510-i*.012)]
-            lock(f'Hair_Side_{side}_{i:02}',points,[.019,.018,.002] if hunter else [.021,.020,.015,.002],sheen if i%2==0 else base)
+            lock(f'Hair_Side_{side}_{i:02}',points,[.013,.011,.002] if hunter else [.017,.017,.012,.002],sheen if i%2==0 else base)
         for i in range(3):
             # Forehead locks stop above the eye line.
             points=[(sign*.025*width,-.065,1.819),(sign*(.039+.010*i)*width,-.064,1.842),(sign*(.073+.004*i)*width,-.023,1.835)] if hunter else [(sign*.025*width,-.047,1.847),(sign*(.039+.010*i)*width,-.088,1.809),(sign*(.073+.004*i)*width,-.093,1.772+i*.004)]
-            lock(f'Hair_Fringe_{side}_{i:02}',points,[.018,.014,.0017] if hunter else [.021,.016,.0017],sheen if i==0 else base)
+            lock(f'Hair_Fringe_{side}_{i:02}',points,[.011,.009,.0017] if hunter else [.017,.013,.0017],sheen if i==0 else base)
     if not hunter:
         attach(ellipsoid('Hair_Tie',(0,.108,1.802),(.038,.033,.031),segments=24,rings=16),sheen)
         for i in range(6):
@@ -369,8 +423,19 @@ def clothing_details(style):
         (.83,0,0,.205*w,.155*m),(.93,0,0,.206*w,.163*m),
         (1.02,0,0,.184*w,.151*m),(1.12,0,0,.182*w,.148*m),
         (1.23,0,-.005,.230*w,.182*m),(1.34,0,-.006,.263*w,.200*m),
-        (1.43,0,-.005,.265*w,.190*m),(1.49,0,.002,.215*w,.155*m),
-        (1.56,0,.006,.095*m,.096*m)],cloth,folds=14 if hunter else 8,amp=.032 if hunter else .021)
+        (1.43,0,-.005,.275*w,.190*m),(1.48,0,.002,.259*w,.160*m),
+        (1.51,0,.012,.235*w,.145*m),(1.535,0,.014,.190*w,.129*m),
+        (1.56,0,.010,.137*w,.112*m),(1.585,0,.008,.092*m,.099*m)],
+        cloth,folds=14 if hunter else 8,amp=.018 if hunter else .016)
+    # Layered stand collar extends above the trapezius transition. The neck
+    # remains exposed above the collar, while the shoulder yoke is covered.
+    shell('Cloth_Collar',[
+        (1.55,0,.010,.148*w,.123*m),(1.575,0,.008,.114*w,.109*m),
+        (1.599,0,.008,.090*m,.097*m),(1.607,0,.008,.087*m,.095*m)],
+        inner if not hunter else cloth,n=64)
+    shell('Cloth_CollarBinding',[
+        (1.595,0,.008,.092*m,.099*m),(1.607,0,.008,.089*m,.097*m)],
+        trim,n=64)
     shell('Cloth_Belt',[(.99,0,0,.193*w,.164*m),(1.035,0,0,.193*w,.163*m)],trim,folds=0,n=48)
     solid('Cloth_BeltClasp',(0,-.17*m,1.012),(.033,.013,.025),metal)
     for s,side in [(-1,'L'),(1,'R')]:
@@ -379,7 +444,10 @@ def clothing_details(style):
             (.96,s*.465*w,-.012,.044*m,.045*m),(1.00,s*.445*w,-.010,.055*m,.055*m),
             (1.10,s*.397*w,-.003,.074*m,.081*m),(1.17,s*.365*w,-.003,.079*m,.086*m),
             (1.29,s*.30*w,-.003,.094*m,.104*m),(1.39,s*.245*w,-.003,.113*m,.123*m),
-            (1.46,s*.222*w,-.003,.113*m,.121*m),(1.50,s*.193*w,.002,.095*m,.101*m)],cloth,folds=9,amp=.025,n=48)
+            (1.46,s*.222*w,-.003,.116*m,.124*m),
+            (1.50,s*.193*w,.002,.105*m,.108*m),
+            (1.525,s*.174*w,.010,.081*m,.086*m)],
+            cloth,folds=9,amp=.019,n=48)
         shell('Cloth_Cuff_'+side,[(.96,s*.465*w,-.012,.049*m,.050*m),(1.005,s*.443*w,-.009,.059*m,.060*m)],trim,n=40)
         shell('Cloth_Trouser_'+side,[
             (.20,s*.105*w,.01,.063*m,.065*m),(.32,s*.105*w,.013,.093*m,.094*m),
@@ -401,8 +469,17 @@ def clothing_details(style):
             solid('Cloth_PouchStud_'+side,(s*.16*w,-.154*m,.983),(.011,.006,.009),metal)
         else:
             # Crossed robe lapels and flowing split outer skirts.
-            seam('Cloth_Lapel_'+side,(s*.083,-.153*m,1.51),(-s*.120,-.169*m,1.05),.025,.017,inner)
-            seam('Cloth_LapelTrim_'+side,(s*.075,-.172*m,1.50),(-s*.112,-.188*m,1.052),.008,.009,trim)
+            # Segmented lapels follow the expanded yoke and chest instead of
+            # a straight strip that can sink into the garment between endpoints.
+            lapel=[(s*.076,-.126*m,1.57),(s*.108,-.164*m,1.48),
+                   (s*.055,-.199*m,1.36),(-s*.033,-.188*m,1.23),
+                   (-s*.120,-.169*m,1.05)]
+            for i,(a,b) in enumerate(zip(lapel,lapel[1:])):
+                suffix=side if i==0 else f'{side}_{i}'
+                seam('Cloth_Lapel_'+suffix,a,b,.021,.012,inner)
+                edge_a=(a[0],a[1]-.013*m,a[2])
+                edge_b=(b[0],b[1]-.013*m,b[2])
+                seam('Cloth_LapelTrim_'+suffix,edge_a,edge_b,.006,.006,trim)
             shell('Cloth_RobeSkirt_'+side,[
                 (.49,s*.145*w,.02,.148*w,.138*m),(.62,s*.139*w,.01,.135*w,.145*m),
                 (.78,s*.126*w,.006,.116*w,.151*m),(.98,s*.103*w,0,.102*w,.157*m)],cloth,folds=10,amp=.055,n=48)
@@ -627,6 +704,10 @@ def render(body, style, folder):
     camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
     scene.render.filepath=str(folder/(style+'-face.png'))
     bpy.ops.render.render(write_still=True)
+    camera.location=(.85,-1.5,1.72)
+    camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
+    scene.render.filepath=str(folder/(style+'-face-three-quarter.png'))
+    bpy.ops.render.render(write_still=True)
     # Additional hand close-up for reviewing articulation and the silhouette.
     camera.data.ortho_scale=.29
     hand_x=.482*(1.10 if style=='cacador' else .97)
@@ -673,7 +754,7 @@ for style in STYLES:
     reduced=stats(desktop)
     assert 199000<=reduced['triangles']<=200000, reduced
     assert reduced['non_manifold_edges']==0, reduced
-    facial=face_details(style,desktop.data.materials[0])
+    facial=face_details(style,desktop.data.materials[0],desktop)
     hair=hair_details(style)
     clothing=clothing_details(style)
     armor=armor_details(style)

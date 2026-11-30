@@ -1,0 +1,287 @@
+[
+  {
+    "id": "cal-pushup-incline",
+    "name": "Flexão inclinada",
+    "rank": "F",
+    "family": "push",
+    "unit": "reps",
+    "target": 8,
+    "prerequisites": [],
+    "tip": "Apoio elevado firme; reduza a inclinação somente com controle."
+  },
+  {
+    "id": "cal-squat-supported",
+    "name": "Agachamento com apoio",
+    "rank": "F",
+    "family": "legs",
+    "unit": "reps",
+    "target": 8,
+    "prerequisites": [],
+    "tip": "Use apoio estável, amplitude confortável e controle na descida."
+  },
+  {
+    "id": "cal-plank-knees",
+    "name": "Prancha com joelhos",
+    "rank": "F",
+    "family": "core",
+    "unit": "seconds",
+    "target": 10,
+    "prerequisites": [],
+    "tip": "Respire normalmente e mantenha o tronco estável."
+  },
+  {
+    "id": "cal-pushup",
+    "name": "Flexão de braços",
+    "rank": "E",
+    "family": "push",
+    "unit": "reps",
+    "target": 8,
+    "prerequisites": [
+      "cal-pushup-incline"
+    ],
+    "tip": "Mantenha o corpo alinhado; volte à inclinação se perder controle."
+  },
+  {
+    "id": "cal-squat",
+    "name": "Agachamento livre",
+    "rank": "E",
+    "family": "legs",
+    "unit": "reps",
+    "target": 10,
+    "prerequisites": [
+      "cal-squat-supported"
+    ],
+    "tip": "Mantenha os pés apoiados e controle a amplitude."
+  },
+  {
+    "id": "cal-plank",
+    "name": "Prancha frontal",
+    "rank": "E",
+    "family": "core",
+    "unit": "seconds",
+    "target": 20,
+    "prerequisites": [
+      "cal-plank-knees"
+    ],
+    "tip": "Não prenda a respiração; interrompa antes de perder a postura."
+  },
+  {
+    "id": "cal-row-assisted",
+    "name": "Remada corporal assistida",
+    "rank": "E",
+    "family": "pull",
+    "unit": "reps",
+    "target": 6,
+    "prerequisites": [],
+    "tip": "Use uma barra baixa ou estrutura própria e estável."
+  },
+  {
+    "id": "cal-pullup-assisted",
+    "name": "Barra fixa assistida",
+    "rank": "D",
+    "family": "pull",
+    "unit": "reps",
+    "target": 5,
+    "prerequisites": [
+      "cal-row-assisted"
+    ],
+    "tip": "Use assistência adequada e evite balanço."
+  },
+  {
+    "id": "cal-dip-assisted",
+    "name": "Paralelas assistidas",
+    "rank": "D",
+    "family": "push",
+    "unit": "reps",
+    "target": 5,
+    "prerequisites": [
+      "cal-pushup"
+    ],
+    "tip": "Use equipamento estável e amplitude sem desconforto no ombro."
+  },
+  {
+    "id": "cal-tuck-lsit",
+    "name": "L-sit agrupado",
+    "rank": "D",
+    "family": "core",
+    "unit": "seconds",
+    "target": 8,
+    "prerequisites": [
+      "cal-plank"
+    ],
+    "tip": "Apoio seguro; mantenha os pés próximos ao corpo."
+  },
+  {
+    "id": "cal-pullup",
+    "name": "Barra fixa",
+    "rank": "C",
+    "family": "pull",
+    "unit": "reps",
+    "target": 5,
+    "prerequisites": [
+      "cal-pullup-assisted"
+    ],
+    "tip": "Suba e desça com controle, sem impulso."
+  },
+  {
+    "id": "cal-dip",
+    "name": "Paralelas",
+    "rank": "C",
+    "family": "push",
+    "unit": "reps",
+    "target": 5,
+    "prerequisites": [
+      "cal-dip-assisted"
+    ],
+    "tip": "Mantenha controle da amplitude; não force o ombro."
+  },
+  {
+    "id": "cal-lsit",
+    "name": "L-sit",
+    "rank": "C",
+    "family": "core",
+    "unit": "seconds",
+    "target": 10,
+    "prerequisites": [
+      "cal-tuck-lsit"
+    ],
+    "tip": "Estenda as pernas progressivamente, mantendo respiração livre."
+  },
+  {
+    "id": "cal-pistol-assisted",
+    "name": "Pistol squat assistido",
+    "rank": "C",
+    "family": "legs",
+    "unit": "reps",
+    "target": 5,
+    "prerequisites": [
+      "cal-squat"
+    ],
+    "tip": "Use apoio e registre repetições por lado."
+  },
+  {
+    "id": "cal-muscleup-assisted",
+    "name": "Muscle-up assistido",
+    "rank": "B",
+    "family": "pull",
+    "unit": "reps",
+    "target": 3,
+    "prerequisites": [
+      "cal-pullup",
+      "cal-dip"
+    ],
+    "tip": "Pratique transição assistida com supervisão e equipamento próprio."
+  },
+  {
+    "id": "cal-handstand-wall",
+    "name": "Parada de mãos na parede",
+    "rank": "B",
+    "family": "balance",
+    "unit": "seconds",
+    "target": 10,
+    "prerequisites": [
+      "cal-pushup",
+      "cal-plank"
+    ],
+    "tip": "Use parede e espaço livres; pratique com supervisão e saída segura."
+  },
+  {
+    "id": "cal-pistol",
+    "name": "Pistol squat",
+    "rank": "B",
+    "family": "legs",
+    "unit": "reps",
+    "target": 5,
+    "prerequisites": [
+      "cal-pistol-assisted"
+    ],
+    "tip": "Use amplitude controlada; registre repetições por lado."
+  },
+  {
+    "id": "cal-front-lever-tuck",
+    "name": "Front lever agrupado",
+    "rank": "B",
+    "family": "pull",
+    "unit": "seconds",
+    "target": 8,
+    "prerequisites": [
+      "cal-pullup",
+      "cal-lsit"
+    ],
+    "tip": "Comece agrupado, em barra adequada, com supervisão."
+  },
+  {
+    "id": "cal-muscleup",
+    "name": "Muscle-up",
+    "rank": "A",
+    "family": "pull",
+    "unit": "reps",
+    "target": 3,
+    "prerequisites": [
+      "cal-muscleup-assisted"
+    ],
+    "tip": "Evite tentativas sem controle da transição; pratique com supervisão."
+  },
+  {
+    "id": "cal-handstand",
+    "name": "Parada de mãos livre",
+    "rank": "A",
+    "family": "balance",
+    "unit": "seconds",
+    "target": 10,
+    "prerequisites": [
+      "cal-handstand-wall"
+    ],
+    "tip": "Treine saída segura e use supervisão em área livre."
+  },
+  {
+    "id": "cal-planche-tuck",
+    "name": "Planche agrupada",
+    "rank": "A",
+    "family": "push",
+    "unit": "seconds",
+    "target": 8,
+    "prerequisites": [
+      "cal-dip",
+      "cal-lsit"
+    ],
+    "tip": "Progressão supervisionada; respeite punhos e ombros."
+  },
+  {
+    "id": "cal-front-lever",
+    "name": "Front lever",
+    "rank": "S",
+    "family": "pull",
+    "unit": "seconds",
+    "target": 5,
+    "prerequisites": [
+      "cal-front-lever-tuck"
+    ],
+    "tip": "Progressão gradual com supervisão, sem forçar a posição."
+  },
+  {
+    "id": "cal-planche",
+    "name": "Planche",
+    "rank": "S",
+    "family": "push",
+    "unit": "seconds",
+    "target": 5,
+    "prerequisites": [
+      "cal-planche-tuck"
+    ],
+    "tip": "Habilidade avançada; progrida com supervisão especializada."
+  },
+  {
+    "id": "cal-human-flag",
+    "name": "Bandeira humana",
+    "rank": "S",
+    "family": "core",
+    "unit": "seconds",
+    "target": 5,
+    "prerequisites": [
+      "cal-front-lever-tuck",
+      "cal-handstand"
+    ],
+    "tip": "Use estrutura própria e supervisão; não improvise suportes."
+  }
+]

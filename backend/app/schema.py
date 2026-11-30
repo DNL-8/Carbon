@@ -271,3 +271,28 @@ fitness_weight_check_in = Table(
     Column("kg", DOUBLE_PRECISION, nullable=False),
     PrimaryKeyConstraint("user_id", "day", name="fitness_weight_check_in_user_id_day_pk"),
 )
+
+
+fitness_calisthenics_attempt = Table(
+    "fitness_calisthenics_attempt", metadata,
+    Column(
+        "user_id", Text,
+        ForeignKey("auth_user.id", name="fitness_calisthenics_attempt_user_fk", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("id", Text, nullable=False),
+    Column("skill_id", Text, nullable=False),
+    Column("unit", Text, nullable=False),
+    Column("value", Integer, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=text("now()")),
+    PrimaryKeyConstraint("user_id", "id", name="fitness_calisthenics_attempt_pk"),
+    CheckConstraint("unit IN ('reps', 'seconds')", name="fitness_calisthenics_attempt_unit_check"),
+    CheckConstraint("value BETWEEN 1 AND 300", name="fitness_calisthenics_attempt_value_check"),
+)
+Index(
+    "fitness_calisthenics_attempt_record_idx",
+    fitness_calisthenics_attempt.c.user_id,
+    fitness_calisthenics_attempt.c.skill_id,
+    fitness_calisthenics_attempt.c.unit,
+    fitness_calisthenics_attempt.c.value,
+)

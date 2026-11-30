@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, FormLabel, IconButton, LinearProgress, MenuItem, Radio, RadioGroup, Switch, TextField } from '@mui/material'
+import { m } from 'motion/react'
+import { toast } from 'sonner'
+import { Dialog, DialogActions, DialogContent, DialogTitle, DialogDescription } from './ui/dialog'
+import { NativeSelect } from './ui/native-select'
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { WorkoutTemplate } from '../../src/types/fitness'
 import { calculateLevel, getLevelProgress } from '../../src/utils/rpgLogic'
@@ -12,7 +15,11 @@ import {
 } from '../lib/api'
 import { authRequest, errorMessage, notifySessionChange } from '../lib/auth'
 import { Catalog } from './catalog'
+import { Alert } from './ui/alert'
+import { Button } from './ui/button'
+import { Progress } from './ui/progress'
 import { Glyph } from './glyph'
+import { AppIcon } from './ui/app-icon'
 import { CustomWorkouts } from './custom-workouts'
 import { Achievements, Missions } from './missions'
 import { itemsResult, refreshRpg } from '../lib/rpg-api'
@@ -29,10 +36,11 @@ const EMPTY_AVATAR_GEAR: never[] = []
 const Health = dynamic(() => import('./health').then(module => module.Health), { loading: loadingModule })
 const Arsenal = dynamic(() => import('./arsenal').then(module => module.Arsenal), { loading: loadingModule })
 const Oracle = dynamic(() => import('./oracle').then(module => module.Oracle), { loading: loadingModule })
+const Calisthenics = dynamic(() => import('./calisthenics').then(module => module.Calisthenics), { loading: loadingModule })
 
 const navigation = [
-  ['inicio', 'Início', '⌂'], ['painel', 'Painel', '▤'], ['treinar', 'Treinar', '⚔'],
-  ['arsenal', 'Arsenal', '♜'], ['progresso', 'Saúde', '♡'], ['coach', 'Oráculo', '✦'], ['extrato', 'Extrato', '▤'], ['perfil', 'Perfil', '♙'],
+  ['inicio', 'Início', 'home'], ['painel', 'Painel', 'dashboard'], ['treinar', 'Treinar', 'training'],
+  ['arsenal', 'Arsenal', 'arsenal'], ['progresso', 'Saúde', 'health'], ['coach', 'Oráculo', 'oracle'], ['extrato', 'Extrato', 'ledger'], ['perfil', 'Perfil', 'profile'],
 ] as const
 type View = (typeof navigation)[number][0]
 
@@ -58,10 +66,12 @@ export function Murim({ owner }: { owner: string }) {
   const main = useRef<HTMLElement>(null)
   const receiptHeading = useRef<HTMLHeadingElement>(null)
   const trigger = useRef<HTMLElement>(null)
+  const avatarOpener = useRef<HTMLElement>(null)
   const profile = useQuery({ queryKey: ['hero'], queryFn: async () => read(await api.GET('/api/heroi'), profileResult) })
   const avatarPreferences = decodeAvatarPreferences(profile.data?.profile?.avatar) ?? localAppearance
   const ready = Boolean(profile.data?.profile)
   function openAvatarSettings() {
+    avatarOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     setAvatarDraft(avatarPreferences); setAvatarError(''); setPreviewWithoutHelmet(false); setAvatarSettings(true)
   }
   async function saveAvatarSettings() {
@@ -73,6 +83,7 @@ export function Murim({ owner }: { owner: string }) {
       if (!saved.profile) throw new Error('Não foi possível salvar a aparência.')
       client.setQueryData(['hero'], saved)
       setAvatarSettings(false)
+      toast.success('Aparência salva.', { id: 'avatar-appearance-saved' })
     } catch (cause) { setAvatarError(errorMessage(cause)) }
     finally { setAvatarSaving(false) }
   }
@@ -159,11 +170,11 @@ export function Murim({ owner }: { owner: string }) {
       else main.current?.focus()
     })
   }} />
-  const signOutButton = <Button disabled={signingOut} onClick={signOut}>{signingOut ? 'Saindo…' : 'Sair da conta'}</Button>
+  const signOutButton = <Button variant="ghost" disabled={signingOut} onClick={signOut}>{signingOut ? 'Saindo…' : 'Sair da conta'}</Button>
   if (sessionError) return <main className="profile-page"><section className="surface profile-card">
     <h1>Sessão encerrada</h1><p>Entre novamente para continuar.</p>
     {error && <Alert severity="error">{error}</Alert>}
-    <Button variant="contained" onClick={() => {client.clear(); window.location.replace('/')}}>Voltar ao login</Button>
+    <Button variant="default" onClick={() => {client.clear(); window.location.replace('/')}}>Voltar ao login</Button>
   </section></main>
 
   if (!ready) return <main className="profile-page">
@@ -175,12 +186,12 @@ export function Murim({ owner }: { owner: string }) {
   </main>
 
   const choices = [...(custom.data ?? []), ...(catalog.data ?? [])]
-  const menus = navigation.map(([id, label, icon]) => <Button href={id === 'inicio' ? '/' : '/?tab=' + id}
-    key={id} className="menu-item" aria-current={view === id ? 'page' : undefined}
+  const menus = navigation.map(([id, label, icon]) => <Button asChild variant="ghost" key={id} className="menu-item"><a href={id === 'inicio' ? '/' : '/?tab=' + id}
+    aria-current={view === id ? 'page' : undefined}
     onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault(); navigate(id)
-    }}><span aria-hidden="true">{icon}</span>{label}</Button>)
+    }}><AppIcon name={icon} />{label}</a></Button>)
 
   return <div className="shell">
     <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -192,23 +203,23 @@ export function Murim({ owner }: { owner: string }) {
           <div><strong>{profile.data?.profile?.name}</strong><p className="orange">Rank {metrics?.rank ?? '—'} · Nv. {metrics?.level ?? '—'}</p></div>
         </div>
         {metrics && <><p className="mono">{totals(metrics.xp, metrics.coins)}</p>
-          <LinearProgress variant="determinate" value={level?.progressPercent ?? 0} aria-label="Progresso de experiência" />
+          <Progress value={level?.progressPercent ?? 0} aria-label="Progresso de experiência" />
           <p className="muted">{metrics.currentStreak} {metrics.currentStreak === 1 ? 'dia' : 'dias'} de sequência</p>
         </>}
       </div>
       <nav aria-label="Menu principal">{menus}</nav>
     </aside>
     <div className="shell-content">
-      <header className="topbar"><strong>Carbon · Fitness RPG &amp; Saúde</strong><div className="row" style={{ flexWrap: 'nowrap' }}><IconButton aria-label="Personalizar personagem" title="Personalizar personagem" onClick={openAvatarSettings} sx={{ minWidth: 44, minHeight: 44 }}><span aria-hidden="true" style={{ fontSize: 23, lineHeight: 1 }}>⚙</span></IconButton>{signOutButton}</div></header>
+      <header className="topbar"><strong>Carbon · Fitness RPG &amp; Saúde</strong><div className="row" style={{ flexWrap: 'nowrap' }}><Button size="icon" variant="ghost" aria-label="Personalizar personagem" title="Personalizar personagem" onClick={openAvatarSettings}><AppIcon name="settings" size={23} /></Button>{signOutButton}</div></header>
       <main id="main-content" ref={main} tabIndex={-1} className="content">
         {error && <Alert severity="error">{error}</Alert>}
         {draft && <section className="surface overview" aria-label="Treino em andamento">
           <h2>Treino em andamento</h2><p>{draft.workout.name} · {draft.sets.filter(set => set.completed).length} séries concluídas</p>
-          <div className="row"><Button variant="contained" onClick={() => {
+          <div className="row"><Button variant="default" onClick={() => {
             const current = loadDraft(owner)
             if (!current) { setDraft(null); return }
             setResume(current); setReceipt(undefined); setError(''); setActive(current.workout)
-          }}>Retomar treino</Button><Button color="error" onClick={() => {
+          }}>Retomar treino</Button><Button variant="destructive" onClick={() => {
             if (window.confirm('Descartar o treino em andamento? As séries não enviadas serão perdidas.')) {
               removeDraft(owner, draft.id); setDraft(loadDraft(owner)); setError('')
             }
@@ -218,16 +229,17 @@ export function Murim({ owner }: { owner: string }) {
           setReceipt({ name, reward })
           void refreshRpg(client, 'history', 'missions', 'achievements', 'arsenal')
         }} />
-        {receipt && <section className="surface receipt" aria-labelledby="receipt-title">
+        {receipt && <m.section className="surface receipt" aria-labelledby="receipt-title" initial={{ y: 6 }} animate={{ y: 0 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
           <div className="between"><div><h2 id="receipt-title" ref={receiptHeading} tabIndex={-1}>Treino salvo</h2><p>{receipt.name}</p></div>
             <Button onClick={() => {setReceipt(undefined); main.current?.focus()}}>Fechar resumo</Button></div>
           <p>{receipt.reward.bossDefeated ? 'Chefe derrotado' : 'Chefe permaneceu ativo'}</p>
             <div className="stats-grid"><div className="surface inset"><p>Experiência</p><strong className="orange">+{number.format(receipt.reward.earnedXp)} XP</strong></div>
             <div className="surface inset"><p>Moedas</p><strong className="orange">+{number.format(receipt.reward.earnedCoins)}</strong></div></div>
-        </section>}
+        </m.section>}
         {view === 'treinar' && <>
           {(catalog.isError || custom.isError) && <Alert severity="error" action={<Button onClick={() => {void catalog.refetch(); if (ready) void custom.refetch()}}>Tentar novamente</Button>}>Não foi possível carregar todos os treinos.</Alert>}
           {catalog.isPending && <p role="status">Carregando treinos…</p>}
+          <Calisthenics owner={owner} />
           {custom.data && <CustomWorkouts workouts={custom.data} />}
           {!catalog.isPending && <Catalog workouts={choices} onStart={start} />}
         </>}
@@ -236,14 +248,14 @@ export function Murim({ owner }: { owner: string }) {
             <p>{profile.data?.profile?.name} <span aria-hidden="true">·</span> {profile.data?.profile?.heroClass} {metrics && <>· <span className="green">{metrics.realm}</span></>}</p>
           </header>
           <section className="surface overview" aria-label="Visualização 3D do herói">
-            <div className="between"><h2>Personagem</h2><Button variant="outlined" aria-expanded={showHeroGlb} onClick={() => setShowHeroGlb(value => !value)}>{showHeroGlb ? 'Ocultar Avatar V2' : 'Exibir Avatar V2'}</Button></div>
+            <div className="between"><h2>Personagem</h2><Button variant="outline" aria-expanded={showHeroGlb} onClick={() => setShowHeroGlb(value => !value)}>{showHeroGlb ? 'Ocultar Avatar V2' : 'Exibir Avatar V2'}</Button></div>
             {showHeroGlb && <AvatarGlbPreview compact preferences={avatarPreferences} gear={gear.data ?? EMPTY_AVATAR_GEAR} rank={metrics?.rank} realm={metrics?.realm} />}
           </section>
           {(progress.isError || dashboard.isError) && <Alert severity="error" action={<Button onClick={() => {void progress.refetch(); void dashboard.refetch()}}>Tentar novamente</Button>}>Não foi possível carregar todo o progresso.</Alert>}
           {progress.isPending && <p role="status">Carregando progresso…</p>}
           {!draft && <section className="surface recommended">
             <div><h2>Treino em destaque</h2><p>{catalog.data?.[0]?.name ?? 'Abra o catálogo para escolher um treino.'}</p></div>
-            <Button variant="contained" onClick={() => catalog.data?.[0] ? start(catalog.data[0]) : navigate('treinar')}>{catalog.data?.[0] ? 'Iniciar treino' : 'Abrir catálogo'}</Button>
+            <Button variant="default" onClick={() => catalog.data?.[0] ? start(catalog.data[0]) : navigate('treinar')}>{catalog.data?.[0] ? 'Iniciar treino' : 'Abrir catálogo'}</Button>
           </section>}
           {metrics && <div className="stats-grid status-totals">
             {[[number.format(metrics.xp) + ' XP', 'Experiência'], [number.format(metrics.coins), 'Moedas'], [String(metrics.hp), 'Pontos de vida']].map(([value, label]) =>
@@ -283,41 +295,46 @@ export function Murim({ owner }: { owner: string }) {
         {view === 'perfil' && profile.data?.profile && <Profile profile={profile.data.profile} onSave={value => {
           client.setQueryData(['hero'], { profile: value }); void client.invalidateQueries({ queryKey: ['dashboard'] }); navigate('inicio')
         }} onSignOut={signOut} />}
+        {view === 'perfil' && <details className="surface overview"><summary>Créditos dos ícones</summary>
+          <p>Solar por 480 Design — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Health Icons — <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; Battle gear e Crystal ball por Lorc — <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. SVGs via Iconify, adaptados para atributos SVG locais e cor do tema.</p>
+          <p><a href="https://icon-sets.iconify.design/solar/">Solar</a> · <a href="https://healthicons.org/">Health Icons</a> · <a href="https://game-icons.net/1x1/lorc/battle-gear.html">Battle gear</a> · <a href="https://game-icons.net/1x1/lorc/crystal-ball.html">Crystal ball</a></p>
+        </details>}
       </main>
     </div>
     <nav className="bottom-menu" aria-label="Menu principal móvel">{menus}</nav>
-    <Dialog open={avatarSettings} onClose={() => { if (!avatarSaving) setAvatarSettings(false) }} fullWidth maxWidth="xs" aria-labelledby="avatar-settings-title">
-      <DialogTitle id="avatar-settings-title">Personalizar personagem</DialogTitle>
-      <DialogContent dividers>
-        <FormControl component="fieldset" fullWidth>
-          <FormLabel component="legend">Estilo do personagem</FormLabel>
-          <RadioGroup value={avatarDraft.style} onChange={(_, style) => {
-            if (style === 'auto' || style === 'murim' || style === 'cacador') setAvatarDraft(value => ({ ...value, style }))
-          }}>
-            <FormControlLabel value="murim" control={<Radio />} label="Murim · artista marcial" />
-            <FormControlLabel value="cacador" control={<Radio />} label="Caçador · guerreiro tático" />
-            <FormControlLabel value="auto" control={<Radio />} label="Automático · pelo equipamento" />
-          </RadioGroup>
-        </FormControl>
-        <FormControlLabel control={<Switch slotProps={{ input: { role: 'switch', 'aria-label': 'Equipamentos dos dois mundos' } }} checked={avatarDraft.mixed} onChange={(_, mixed) => setAvatarDraft(value => ({ ...value, mixed }))} />} label="Equipamentos dos dois mundos" />
+    <Dialog open={avatarSettings} onOpenChange={open => { if (!open && !avatarSaving) setAvatarSettings(false) }}>
+      <DialogContent onEscapeKeyDown={event => { if (avatarSaving) event.preventDefault() }}
+        onInteractOutside={event => { if (avatarSaving) event.preventDefault() }}
+        onCloseAutoFocus={event => { event.preventDefault(); const opener = avatarOpener.current; if (opener?.isConnected) opener.focus(); else main.current?.focus() }}>
+        <DialogTitle>Personalizar personagem</DialogTitle>
+        <DialogDescription>Escolha a aparência e os equipamentos dos dois personagens.</DialogDescription>
+        <fieldset className="avatar-style-options" disabled={avatarSaving}>
+          <legend>Estilo do personagem</legend>
+          {([['murim','Murim · artista marcial'],['cacador','Caçador · guerreiro tático'],['auto','Automático · pelo equipamento']] as const).map(([style,label]) =>
+            <label className="carbon-check-label" key={style}>
+              <input type="radio" name="avatar-style" value={style} checked={avatarDraft.style===style} onChange={() => setAvatarDraft(value => ({ ...value, style }))} />
+              <span>{label}</span>
+            </label>)}
+        </fieldset>
+        <label className="carbon-check-label"><input type="checkbox" role="switch" checked={avatarDraft.mixed} disabled={avatarSaving} onChange={event => { const mixed = event.target.checked; setAvatarDraft(value => ({ ...value, mixed })) }} /><span>Equipamentos dos dois mundos</span></label>
         <p className="muted">Ative para escolher peças de Murim e Caçador no mesmo catálogo. Desative para mostrar a trilha do personagem e os itens iniciais. As peças já equipadas e os bônus permanecem.</p>
-        <div style={{ display: 'grid', justifyItems: 'center', marginBlock: 12 }}>
+        <div className="avatar-appearance-preview">
           <WarriorAvatar cameraControls size={180} avatarStyle={editingStyle} appearances={avatarDraft} gear={previewWithoutHelmet ? (gear.data??[]).filter(item => item.slot !== 'elmo') : gear.data} />
-          <FormControlLabel control={<Switch checked={previewWithoutHelmet} onChange={(_, value) => setPreviewWithoutHelmet(value)} slotProps={{ input: { 'aria-label': 'Visualizar sem elmo', role: 'switch' } }} />} label="Visualizar sem elmo" />
-          <Button size="small" disabled={avatarSaving} onClick={() => setAvatarDraft(value => ({ ...value, [editingStyle]: { ...defaultAvatarPreferences[editingStyle] } }))}>Restaurar aparência deste personagem</Button>
+          <label className="carbon-check-label"><input type="checkbox" role="switch" checked={previewWithoutHelmet} disabled={avatarSaving} onChange={event => setPreviewWithoutHelmet(event.target.checked)} /><span>Visualizar sem elmo</span></label>
+          <Button variant="outline" disabled={avatarSaving} onClick={() => setAvatarDraft(value => ({ ...value, [editingStyle]: { ...defaultAvatarPreferences[editingStyle] } }))}>Restaurar aparência deste personagem</Button>
         </div>
         <h3>Aparência de {editingStyle === 'murim' ? 'Murim' : 'Caçador'}</h3>
         <div className="profile-form">
           {([['hair','Cabelo'],['face','Rosto'],['skin','Tom de pele'],['hairColor','Cor do cabelo'],['energy','Cor da energia']] as const).map(([key,label]) =>
-            <TextField key={key} select size="small" label={label} value={avatarDraft[editingStyle][key]} disabled={avatarSaving}
-              onChange={event => setAvatarDraft(value => ({ ...value, [editingStyle]: { ...value[editingStyle], [key]: Number(event.target.value) } }))}>
-              {appearanceOptions[key].map((name,index) => <MenuItem key={name} value={index}>{name}</MenuItem>)}
-            </TextField>)}
+            <label className="profile-field" key={key}>{label}<NativeSelect value={avatarDraft[editingStyle][key]} disabled={avatarSaving}
+              onChange={event => { const next = Number(event.target.value); setAvatarDraft(value => ({ ...value, [editingStyle]: { ...value[editingStyle], [key]: next } })) }}>
+              {appearanceOptions[key].map((name,index) => <option key={name} value={index}>{name}</option>)}
+            </NativeSelect></label>)}
         </div>
         <p className="muted">Cabelos e rosto podem ficar encobertos por elmos fechados. As duas aparências são independentes e salvas na sua conta.</p>
         {avatarError && <Alert severity="error">{avatarError}</Alert>}
+        <DialogActions><Button variant="ghost" disabled={avatarSaving} onClick={() => setAvatarSettings(false)}>Cancelar</Button><Button disabled={avatarSaving} onClick={() => void saveAvatarSettings()}>{avatarSaving ? 'Salvando…' : 'Concluir'}</Button></DialogActions>
       </DialogContent>
-      <DialogActions><Button disabled={avatarSaving} onClick={() => setAvatarSettings(false)}>Cancelar</Button><Button variant="contained" disabled={avatarSaving} onClick={() => void saveAvatarSettings()}>{avatarSaving ? 'Salvando…' : 'Concluir'}</Button></DialogActions>
     </Dialog>
   </div>
 }

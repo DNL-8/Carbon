@@ -371,3 +371,11 @@ Fonte: `frontend/lib/api.generated.ts`.
 - `src/utils/rpgLogic.ts`
 - `src/utils/workoutCatalog.ts`
 
+
+## Documentação da migração vigente
+
+- [Roadmap Carbon](../ROADMAP-MIGRACAO.md)
+- [Checklist Avatar V3 — Blender](../CHECKLIST-AVATAR-V3-BLENDER.md)
+- [Histórico de geração Meshy (arquivado)](../CHECKLIST-AVATAR-V3-MESHY.md)
+
+As entradas acima complementam o índice gerado anteriormente; não constituem uma nova geração integral do índice.

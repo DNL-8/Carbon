@@ -2,6 +2,8 @@
 
 Data: 28/11/2026. Código homologado: `b1404d6060a7fdc8bcd286b050cac43c31c4ae39`. [CI 46169985364](https://github.com/DNL-8/Carbon/actions/runs/46169985364): quatro jobs aprovados (rigid, skinned, Blender e integração autenticada do Arsenal).
 
+> Evidência histórica exclusiva de V2. A homologação V3 (276 itens, 104 IDs legados, fluxo Blender sem Meshy) segue [checklist próprio](CHECKLIST-AVATAR-V3-BLENDER.md), com gates artísticos e físicos ainda abertos.
+
 ## Resultados confirmados
 
 Foram lidos 12 relatórios JSON de trajetórias dos artefatos 15273048827 (Blender), 15273607026 (rigid), 15272583686 (skinned). Em cada variante: dois personagens × dois perfis de navegador × sete clips × dez intervalos.

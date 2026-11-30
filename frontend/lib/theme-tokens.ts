@@ -1,4 +1,4 @@
-/** Shared web design tokens; consumed by MUI and CSS custom properties. */
+/** Shared web design tokens; mirrored in app/globals.css; keep values synchronized. */
 export const tokens = {
   "base": "#09090b",
   "inset": "#111113",

@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Alert, Button } from '@mui/material'
+import styles from './login.module.css'
+import { Button } from './ui/button'
 import { authRequest, errorMessage } from '../lib/auth'
 import { Glyph } from './glyph'
 import { VisitorDemo } from './visitor-demo'
@@ -36,9 +37,9 @@ export function Login() {
     </section>
     <section aria-labelledby="auth-access" className="auth-panel">
       <div><h2 id="auth-access">Acessar o Murim</h2><p>Entre para continuar sua jornada.</p></div>
-      <Button className="google-button" onClick={google} disabled={social} fullWidth><b aria-hidden="true">G</b>{social ? 'Conectando…' : 'Entrar com Google'}</Button>
-      <Button variant="outlined" disabled={social} onClick={()=>setVisitor(true)} fullWidth>Entrar como visitante</Button>
-      {error && <Alert severity="error" onClose={() => setError('')}>{error}</Alert>}
+      <Button variant="google" fullWidth className={styles.googleMark} onClick={google} disabled={social}><b aria-hidden="true">G</b>{social ? 'Conectando…' : 'Entrar com Google'}</Button>
+      <Button variant="outline" fullWidth disabled={social} onClick={()=>setVisitor(true)}>Entrar como visitante</Button>
+      {error && <div className={styles.error} role="alert"><span>{error}</span><button type="button" className={styles.dismiss} aria-label="Fechar aviso" onClick={() => setError('')}>×</button></div>}
       <p>Acesso completo limitado a 10 usuários autorizados pelo Google.</p>
       <p>Visitantes podem explorar o aplicativo com dados de demonstração.</p>
     </section>

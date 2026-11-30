@@ -1,0 +1,32 @@
+.googleMark b {
+  font-size: 12px;
+  background: #fff;
+  color: #1d4ed8;
+  border-radius: 4px;
+  width: 20px;
+}
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #f87171;
+  border-radius: var(--ui-radius);
+  background: #321818;
+  color: #fecaca;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.error span { flex: 1; min-width: 0; }
+.dismiss {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--ui-radius);
+  cursor: pointer;
+  font-size: 20px;
+}

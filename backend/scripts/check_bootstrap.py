@@ -37,6 +37,16 @@ def main():
                           "('bootstrap-fixture','Fixture','fixture@example.test')"))
         conn.execute(text("INSERT INTO fitness_progress(user_id,xp) VALUES "
                           "('bootstrap-fixture',42)"))
+    with engine.begin() as conn:
+        conn.execute(text("INSERT INTO fitness_calisthenics_attempt "
+                          "(user_id,id,skill_id,unit,value) VALUES "
+                          "('bootstrap-fixture','fixture-attempt','cal-plank','seconds',20)"))
+    migrate("downgrade", "0003_arsenal_v3_mode", success=False)
+    with engine.begin() as conn:
+        assert conn.execute(text("SELECT value FROM fitness_calisthenics_attempt "
+                                 "WHERE id='fixture-attempt'")).scalar_one() == 20
+        # Only this synthetic bootstrap fixture is removed to exercise empty rollback.
+        conn.execute(text("DELETE FROM fitness_calisthenics_attempt WHERE id='fixture-attempt'"))
     migrate("downgrade", "base")
     migrate("upgrade", "head")
     migrate("check")
