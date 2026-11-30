@@ -1,4 +1,4 @@
-name: Carbon · diagnóstico CSP e lockfile nonce
+name: Carbon · preparar correção CSP
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -6,10 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  diagnose:
+  prepare:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/shadcn-migration'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,36 +21,29 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.5'
-      - name: Identify bundled CSP call sites
+      - name: Generate lockfile and versioned Sonner patch
         working-directory: frontend
         run: |
-          bun install --frozen-lockfile
-          bun run build
+          bun install --frozen-lockfile --ignore-scripts
+          bun add --exact --ignore-scripts get-nonce@1.0.1
+          bun patch sonner@2.0.8
           node --input-type=module <<'NODE'
-          import { readFileSync, existsSync } from 'node:fs'
-          const sites = [['2i0nab7gpdw2n.js',84208],['2i0nab7gpdw2n.js',84261],['11dica487d_z4.js',66866],['18b1paorgm0v5.js',14447]]
-          for (const [name, column] of sites) {
-            const path = '.next/static/chunks/' + name
-            if (!existsSync(path)) { console.log('CHUNK_MISSING',name); continue }
-            const line = readFileSync(path,'utf8').split('\n')[0]
-            console.log('CSP_SITE',name,column,line.slice(Math.max(0,column-500),column+400))
-          }
-          for (const path of ['node_modules/sonner/dist/index.mjs','node_modules/sonner/dist/index.js','node_modules/zod/v4/core/core.d.ts','node_modules/get-nonce/dist/es2015/index.d.ts']) {
-            if (!existsSync(path)) continue
-            const text = readFileSync(path,'utf8')
-            for (const match of text.matchAll(/createElement\(['"]style['"]\)|jitless|setNonce/g)) {
-              console.log('PACKAGE_SITE',path,text.slice(Math.max(0,match.index-250),match.index+350).replaceAll('\n',' '))
-            }
+          import { readFileSync, writeFileSync } from 'node:fs'
+          for (const file of ['node_modules/sonner/dist/index.mjs', 'node_modules/sonner/dist/index.js']) {
+            const source = readFileSync(file, 'utf8')
+            const before = "function __insertCSS(code) {\n  if (!code || typeof document == 'undefined') return\n  let head = document.head || document.getElementsByTagName('head')[0]\n  let style = document.createElement('style')\n  style.type = 'text/css'\n  head.appendChild(style)\n  ;style.styleSheet ? (style.styleSheet.cssText = code) : style.appendChild(document.createTextNode(code))\n}"
+            if (!source.includes(before)) throw Error('Sonner injection source changed: ' + file)
+            writeFileSync(file, source.replace(before, 'function __insertCSS(_code) { /* Carbon imports sonner/dist/styles.css in RootLayout. */ }'))
           }
           NODE
-      - name: Generate real lockfile for direct nonce dependency
-        working-directory: frontend
-        run: |
-          bun add --exact --ignore-scripts get-nonce@1.0.1
+          bun patch --commit node_modules/sonner
           bun install --frozen-lockfile --ignore-scripts
           git diff --check
-          sha256sum package.json bun.lock
-          for file in package.json bun.lock; do
+          test -f patches/sonner@2.0.8.patch
+          grep -F 'Carbon imports sonner/dist/styles.css' node_modules/sonner/dist/index.mjs
+          grep -F 'Carbon imports sonner/dist/styles.css' node_modules/sonner/dist/index.js
+          sha256sum package.json bun.lock patches/sonner@2.0.8.patch
+          for file in package.json bun.lock patches/sonner@2.0.8.patch; do
             echo "CARBON_FILE_BEGIN $file"
             base64 -w 512 "$file" | sed 's/^/CARBON_DATA /'
             echo "CARBON_FILE_END $file"
