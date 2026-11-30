@@ -1,6 +1,6 @@
 # Avatar V3 — evolução artística com Meshy 3D
 
-Atualização: 29/11/2026. Base auditada: [036fcacf](https://github.com/DNL-8/Carbon/commit/036fcacf7346c0c30e174cffa002d5d60d27a08b). Este checklist acompanha a nova missão, não substitui a homologação anterior em `frontend/experiments/avatar-v3/ARSENAL-V3.md`.
+Atualização: 30/11/2026. Base auditada: [036fcacf](https://github.com/DNL-8/Carbon/commit/036fcacf7346c0c30e174cffa002d5d60d27a08b). Este checklist acompanha a nova missão, não substitui a homologação anterior em `frontend/experiments/avatar-v3/ARSENAL-V3.md`.
 
 ## Evidências da auditoria inicial
 
@@ -245,3 +245,62 @@ Teste sobre GLBs Alto reparados: grafo de arestas após soldagem exata, difusão
 ## Estação de revisão anatômica Blender — 29/11/2026
 
 Reanálise dos dois GLBs Alto pré-retarget e candidatos refinados: Murim 255 novos conflitos face/normal, 194 associados predominantemente às coxas, 1 à mão e 60 aos demais ossos; Caçador 433, 226 coxas, 117 mãos e 90 demais. Centros de faces na pose fonte registrados em hotspots.json. Medida heurística, não certifica colisões. Entrega privada carbon_blender_review.zip (23.926.158 bytes, SHA256 82dea7084f36051b29e07de444c2d15ce95f64fb2a92a87f88186955f249d47e), ZIP verificado. Inclui fontes Alto reparadas, análise executada, script Blender e launcher PowerShell para instalação Steam. Script prepara dois .blend com referência canônica não deformante, marcadores de conflito, poses sintéticas de inspeção e relatório das matrizes Blender. Sintaxe Python e especificação de 21 ossos verificadas; execução Blender não realizada por indisponibilidade de Blender/bpy. Não afirmar geração de .blend ou correção anatômica. Rig final, modularização, morphs, animações, licença e CI continuam pendentes. Nenhuma alteração de runtime ou publicação de binários.
+
+
+## Laboratório Blender + AccuRIG — 30/11/2026
+
+**Estado atual:** candidatos de alta fidelidade trabalhados localmente no Blender 5.3.0 via MCP, com AccuRIG 2.1.1. Esta linha experimental sucede os ensaios anteriores (que permanecem como histórico); não substitui o pacote procedural de 21 ossos na main. Os resultados abaixo provêm dos relatórios e testes locais do laboratório, não de uma nova CI. Não se presume que os modelos locais sejam os GLBs pagos do Meshy: a proveniência exata e as licenças dos assets devem ser verificadas antes de distribuição.
+
+### Rig, pesos e expressões
+
+- Ambos os FBXs foram importados após rigging corporal e dos dedos no AccuRIG, com 101 ossos de origem, 61 grupos de pesos iniciais, UV preservado e restauração dos materiais PBR a partir das fontes Blender. Normalização para até quatro influências por vértice, zero vértices sem pesos. Cada personagem tem aproximadamente 1,85 m; LOD Alto de cada um tem 179.800 triângulos. Caçador: 89.896 vértices; Murim: 89.812.
+- Três morphs experimentais Blink, Focus e Smile transferidos por correspondência topológica; falta homologação visual. Grip_R/L do contrato anterior não fazem parte dos novos GLBs do Caçador; a flexão usa ossos. Dois ossos não deformantes de capa restaurados em cada candidato, totalizando 103 ossos, com 11 sockets legados. A convenção lateral física CC é invertida em relação aos nomes L/R do rig antigo; documentar e testar o mapeamento.
+- Caçador V7: refinamento de cotovelos/joelhos eliminou 786 ocorrências de estiramento de arestas acima de 2× nas quatro poses sintéticas daquele ensaio. Suavização de dedos V2 reduziu 1.638 para 111 ocorrências em ensaio independente, mas aumentou influência cruzada (1.110→2.781 vértices com mais de 0,1 em dois grupos de dedos). V4 escolheu flexão parcial coordenada sem ocorrências acima de 2× em 11 amostras; não é fechamento completo nem independência dos dedos.
+- Murim V8: oito rotações sintéticas de ±65° nos cotovelos/joelhos, 629→142→0 ocorrências de estiramento acima de 2×, após dois ajustes locais. Murim V9: 4.703 vértices ajustados, 40 testes independentes dos dedos, 1.131→187 ocorrências (83,5% de redução); 25/40 testes ainda apresentam estiramento acima de 2×. Influência cruzada aumentou moderadamente; máximo de quatro pesos, zero vértices sem pesos, oito testes corporais continuam com zero ocorrências.
+- Murim V10: flexão parcial coordenada das duas mãos em 11 amostras, zero ocorrências acima de 2×, razão máxima 1,907. Não comprova fechamento total, isolamento perfeito ou ausência de auto-interseções.
+
+### Arsenal e animações
+
+| Ensaio local | Caçador V7 | Murim V11 |
+| --- | --- | --- |
+| Sockets | 11 | 11 |
+| Equipamentos avaliados em repouso | 74/74 sem interseções | 65/74 sem interseções |
+| Empunhadura experimental | Zero interseções nas poses amostradas; contato insuficiente | Zero interseções nas três poses amostradas; zero vértices do cabo a menos de 6 mm na configuração selecionada |
+| Clipes retargeted | idle, cultivate, attack | idle, cultivate, attack |
+| Aprovação artística / runtime | Pendente | Pendente |
+
+Murim: peitorais 12/12, calças 24/24, botas 24/24, elmos 4/12, partes da capa 1/2 sem interseções em repouso. Oito elmos e uma parte da capa ainda colidem; cintura não foi auditada. A ausência de interseções não garante ajuste: distâncias medianas à superfície podem ser grandes nos dois personagens. Sabres permanecem experimentais/ocultos; não promover o encaixe sem contato e revisão visual. A auditoria não cobre todo o catálogo, combinações cruzadas, colisão em movimento ou física do tecido/cabelo.
+
+Murim V11: retarget direto das curvas quaternion de 21 ossos do rig legado para o AccuRIG, amostradas de três em três quadros, sem translação da raiz. Teste com Action vinculada explicitamente, 13 amostras por clipe: idle e cultivate sem ocorrências acima de 2×; attack com até uma ocorrência por amostra, máximo 2,157×. Deslocamento máximo medido de 0,0198 m (idle), 0,3898 m (cultivate) e 0,5582 m (attack). Primeiro ensaio via NLA mostrou idle/cultivate estáticos, portanto a exportação e reprodução efetiva ainda precisam de validação. Caçador V7: ensaio anterior com nove amostras por clipe; attack com até oito arestas acima de 2×, máximo 2,148×; movimento dos demais clipes e exportação precisam de verificação independente.
+
+### LODs e GLBs — Caçador V7 (local)
+
+| Perfil | Triângulos de corpo | Bytes do GLB |
+| --- | ---: | ---: |
+| Econômico | 36.000 | 3.602.324 |
+| Médio | 81.000 | 10.742.300 |
+| Alto | 179.800 | 11.701.596 |
+| Ultra | 300.000 | 12.788.220 |
+
+Quatro GLBs locais com Meshopt, 103 joints, 11 sockets, uma malha de avatar, três morphs e três clipes; todos menores que 20 MB e comando glTF Transform validate com código de saída 0. Advertências: extensão EXT_meshopt_compression não integralmente suportada pelo validador, tangentes geradas em runtime e nó skinned não raiz. Texturas reduzidas a 1024 no Econômico e 2048 nos demais. Limites totais com acessórios/aura e carregamento no Three.js não foram homologados. Murim: quatro LODs da nova linha AccuRIG ainda não exportados/validados; não confundir com GLBs de ensaios de 21 ossos anteriores.
+
+### Evidências e checkpoints locais
+
+Diretório do laboratório: `accurig_v3/` (fora do Git). Arquivos não publicados; não são artefatos da CI:
+
+- Caçador: `cacador-accurig-v7-lods.blend`, `runtime_v7_validated/cacador-{economy,medium,high,ultra}-accurig-v7.glb`, `cacador-v7-final-validation.json`, `cacador-v7-animation-stress.json`, `cacador-v7-equipment-audit.json`.
+- Murim: `murim-accurig-jointblend-v8.blend`, `murim-accurig-fingers-v9.blend`, `murim-accurig-sockets-grip-v10.blend`, `murim-accurig-arsenal-animated-v11.blend`; relatórios `murim-v8-jointblend-validation-pass2.json`, `murim-v9-finger-validation.json`, `murim-v10-sockets-grip.json`, `murim-v11-equipment-audit.json`, `murim-v11-animation-direct-validation.json`, `murim-v11-weapon-orientation.json`.
+- Prévia giratória dos dois modelos em pose neutra: `previa_gif/carbon-avatar-v3-cacador-murim.gif`, 720×530, 24 quadros, loop. Não é inspeção de animação ou homologação.
+
+### Gates específicos da linha AccuRIG
+
+- [x] Importação, normalização dos pesos, transferência inicial de morphs, restauração de sockets e ossos de capa nos dois estilos.
+- [x] Ensaios sintéticos de articulações e flexão parcial coordenada dos dois estilos.
+- [x] Quatro GLBs Caçador V7 exportados e checagem local inicial.
+- [ ] Finalizar empunhadura real, independência dos dedos, elmos e capa do Murim, colisões em movimento, anatomia/expressões e aparência de todos os LODs.
+- [ ] Gerar os quatro GLBs Murim, otimizar e validar; corrigir advertências e confirmar clipes em loader real para ambos.
+- [ ] Versionar/adaptar o contrato do rig de 21 para 103 ossos e modularização antes de empacotar; preservar fallback V2, IDs, inventário e regras econômicas. Não relaxar os gates existentes sem testes equivalentes.
+- [ ] Verificar direitos de uso/distribuição; integrar em ambiente isolado, executar CI/Playwright dos novos assets, validar limites de triângulos totais e desempenho físico PC/mobile, obter aprovação visual.
+- [ ] Publicação somente após autorização e gates; manter `ENABLE_ARSENAL_V3=false` e fallback V2.
+
+Nenhum novo gasto nas etapas Blender/AccuRIG. Nenhuma mudança de código, ativos runtime, banco, flag ou deploy decorrente deste registro. Os resultados das CIs anteriores da main não certificam estes candidatos locais.
