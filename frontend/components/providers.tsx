@@ -1,15 +1,18 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig, LazyMotion, domAnimation } from 'motion/react'
 import { Toaster } from 'sonner'
+import { setNonce } from 'get-nonce'
 import { sessionChangeKey } from '../lib/auth'
 
 export function Providers({ children, nonce }: { children: ReactNode; nonce?: string }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: { queries: { staleTime: 30_000, retry: false }, mutations: { retry: false } },
   }))
+  // Set the document nonce before Radix scroll-lock style effects.
+  useLayoutEffect(() => { if (nonce) setNonce(nonce) }, [nonce])
   useEffect(() => {
     const syncSession = (event: StorageEvent) => {
       if (event.key === sessionChangeKey) {

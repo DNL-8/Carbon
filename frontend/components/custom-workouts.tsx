@@ -10,7 +10,7 @@ import { Dialog, DialogActions, DialogContent, DialogTitle, DialogDescription } 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { z } from '../lib/zod'
 import type { WorkoutTemplate } from '../../src/types/fitness'
 import { customWorkoutSchema, workoutTypes, type CustomWorkoutInput } from '../shared/training'
 import { api, read, workoutResult } from '../lib/api'

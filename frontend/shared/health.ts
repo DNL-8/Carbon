@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '../lib/zod'
 
 export const manualHealthSource = z.enum(['apple_health', 'samsung_health', 'gpx', 'csv'])
 export const healthSource = z.enum(['apple_health', 'samsung_health', 'gpx', 'csv', 'strava', 'health_connect'])

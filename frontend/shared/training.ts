@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '../lib/zod'
 
 export const workoutTypes = ['forca', 'cardio', 'hiit', 'core', 'mobilidade', 'corpo_inteiro'] as const
 export const experienceLevels = ['Iniciante', 'Intermediário', 'Avançado'] as const

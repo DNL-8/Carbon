@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from './zod'
 import { workoutResult } from './api'
 import { listPendingWorkouts } from './pending-workouts'
 
