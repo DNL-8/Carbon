@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { m } from 'motion/react'
+import { toast } from 'sonner'
 import { Dialog, DialogActions, DialogContent, DialogTitle, DialogDescription } from './ui/dialog'
 import { NativeSelect } from './ui/native-select'
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -79,6 +81,7 @@ export function Murim({ owner }: { owner: string }) {
       if (!saved.profile) throw new Error('Não foi possível salvar a aparência.')
       client.setQueryData(['hero'], saved)
       setAvatarSettings(false)
+      toast.success('Aparência salva.', { id: 'avatar-appearance-saved' })
     } catch (cause) { setAvatarError(errorMessage(cause)) }
     finally { setAvatarSaving(false) }
   }
@@ -224,13 +227,13 @@ export function Murim({ owner }: { owner: string }) {
           setReceipt({ name, reward })
           void refreshRpg(client, 'history', 'missions', 'achievements', 'arsenal')
         }} />
-        {receipt && <section className="surface receipt" aria-labelledby="receipt-title">
+        {receipt && <m.section className="surface receipt" aria-labelledby="receipt-title" initial={{ y: 6 }} animate={{ y: 0 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
           <div className="between"><div><h2 id="receipt-title" ref={receiptHeading} tabIndex={-1}>Treino salvo</h2><p>{receipt.name}</p></div>
             <Button onClick={() => {setReceipt(undefined); main.current?.focus()}}>Fechar resumo</Button></div>
           <p>{receipt.reward.bossDefeated ? 'Chefe derrotado' : 'Chefe permaneceu ativo'}</p>
             <div className="stats-grid"><div className="surface inset"><p>Experiência</p><strong className="orange">+{number.format(receipt.reward.earnedXp)} XP</strong></div>
             <div className="surface inset"><p>Moedas</p><strong className="orange">+{number.format(receipt.reward.earnedCoins)}</strong></div></div>
-        </section>}
+        </m.section>}
         {view === 'treinar' && <>
           {(catalog.isError || custom.isError) && <Alert severity="error" action={<Button onClick={() => {void catalog.refetch(); if (ready) void custom.refetch()}}>Tentar novamente</Button>}>Não foi possível carregar todos os treinos.</Alert>}
           {catalog.isPending && <p role="status">Carregando treinos…</p>}

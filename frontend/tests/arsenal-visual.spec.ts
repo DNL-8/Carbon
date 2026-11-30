@@ -67,6 +67,7 @@ test('homologação visual: as 104 peças possuem prévia no encaixe correto', a
   }
   await dialog.getByRole('switch', { name: 'Equipamentos dos dois mundos' }).uncheck()
   await dialog.getByRole('button', { name: 'Concluir' }).click()
+  await expect(page.locator('[data-sonner-toast]').getByText('Aparência salva.', { exact: true })).toBeVisible()
   await expect(avatar).toHaveAttribute('data-character', 'murim')
   await expect(page.getByText('53 de 104 equipamentos', { exact: true })).toBeVisible()
   await expect(avatar).toHaveAttribute('data-equipment', original.join(','))

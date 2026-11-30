@@ -392,3 +392,9 @@ summary { cursor: pointer; color: #d4d4d8; }
 .avatar-style-options { min-width: 0; margin: 0; padding: 8px 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
 .avatar-style-options legend { padding-inline: 4px; }
 .avatar-appearance-preview { display: grid; justify-items: center; gap: 8px; margin-block: 12px; }
+
+/* Notifications are supplemental; the original inline errors and receipt remain. */
+[data-sonner-toaster][data-sonner-theme='dark'] { --normal-bg: var(--ui-card); --normal-border: var(--ui-border); --normal-text: var(--ui-foreground); }
+[data-sonner-toast].carbon-toast { font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; }
+[data-sonner-toast] [data-close-button] { min-width: 44px; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { [data-sonner-toast], [data-sonner-toast] * { animation: none !important; transition: none !important; } }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/jetbrains-mono'
+import 'sonner/dist/styles.css'
 import './globals.css'
 import { Providers } from '../components/providers'
 
