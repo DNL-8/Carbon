@@ -1,0 +1,57 @@
+name: Carbon · diagnóstico CSP e lockfile nonce
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/shadcn-migration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Identify bundled CSP call sites
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs'
+          const sites = [['2i0nab7gpdw2n.js',84208],['2i0nab7gpdw2n.js',84261],['11dica487d_z4.js',66866],['18b1paorgm0v5.js',14447]]
+          for (const [name, column] of sites) {
+            const path = '.next/static/chunks/' + name
+            if (!existsSync(path)) { console.log('CHUNK_MISSING',name); continue }
+            const line = readFileSync(path,'utf8').split('\n')[0]
+            console.log('CSP_SITE',name,column,line.slice(Math.max(0,column-500),column+400))
+          }
+          for (const path of ['node_modules/sonner/dist/index.mjs','node_modules/sonner/dist/index.js','node_modules/zod/v4/core/core.d.ts','node_modules/get-nonce/dist/es2015/index.d.ts']) {
+            if (!existsSync(path)) continue
+            const text = readFileSync(path,'utf8')
+            for (const match of text.matchAll(/createElement\(['"]style['"]\)|jitless|setNonce/g)) {
+              console.log('PACKAGE_SITE',path,text.slice(Math.max(0,match.index-250),match.index+350).replaceAll('\n',' '))
+            }
+          }
+          NODE
+      - name: Generate real lockfile for direct nonce dependency
+        working-directory: frontend
+        run: |
+          bun add --exact --ignore-scripts get-nonce@1.0.1
+          bun install --frozen-lockfile --ignore-scripts
+          git diff --check
+          sha256sum package.json bun.lock
+          for file in package.json bun.lock; do
+            echo "CARBON_FILE_BEGIN $file"
+            base64 -w 512 "$file" | sed 's/^/CARBON_DATA /'
+            echo "CARBON_FILE_END $file"
+          done
