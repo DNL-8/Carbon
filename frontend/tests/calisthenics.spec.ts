@@ -26,7 +26,10 @@ test('calistenia registra recorde em segundos e mantém isolamento', async ({ pa
     await section.screenshot({ path: info.outputPath('homologacao-calistenia-' + width + '.png'), animations: 'disabled' })
   }
   await page.getByRole('button', { name: 'Sair da conta', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Acessar o Murim' })).toBeVisible()
+  expect((await page.request.get('/api/calistenia')).status()).toBe(401)
   await login(page, 'b')
+  await expect(page.getByRole('heading', { name: 'Seu herói' })).toBeVisible()
   const other = await page.request.get('/api/calistenia')
   expect(other.ok()).toBeTruthy()
   expect((await other.json()).records).toEqual([])
