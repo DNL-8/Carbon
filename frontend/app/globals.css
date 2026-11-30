@@ -35,7 +35,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.2; }
 p { line-height: 1.55; }
 a { color: inherit; }
-button:not(.MuiButtonBase-root):not([data-slot="button"]):not([data-slot="tabs-trigger"]), input:not(.MuiInputBase-input):not([data-slot="input"]), select:not([data-slot="native-select"]), textarea { font: inherit; }
+button:not(.MuiButtonBase-root):not([data-slot="button"]):not([data-slot="tabs-trigger"]), input:not(.MuiInputBase-input):not([data-slot="input"]), select:not([data-slot="native-select"]), textarea:not([data-slot="textarea"]) { font: inherit; }
 button:focus-visible, a:focus-visible, summary:focus-visible, [role="tab"]:focus-visible,
 .MuiButtonBase-root.Mui-focusVisible { outline: 2px solid var(--focus); outline-offset: 3px; }
 input { min-width: 0; }

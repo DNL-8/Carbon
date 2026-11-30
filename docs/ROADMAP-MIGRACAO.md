@@ -93,3 +93,7 @@ Migrados os catálogos clássico e V3 para controles compartilhados, Tabs Radix,
 ## Painel principal e personalização
 
 Migrados murim.tsx e warrior-avatar.tsx para Button/Dialog Radix, select e controles nativos, preservando radios/switches acessíveis, foco, gravação de aparência por conta, câmera, fallback e equipamentos cruzados. No SHA 15570af, sete de oito workflows passaram (Arsenal, Avatar, Android, backend, segurança, carga e release); [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46324779971) registrou 38 aprovados, 8 pulados e 2 falhas no teste de importação de saúde por click em option de select nativo. Ajustado para selectOption sem remover asserts de GPX inválido, deduplicação, importação e consentimento. Build/testes do novo SHA pendentes. React Best Practices consultada; cinco skills externas solicitadas não encontradas. CI final concentrada no término.
+
+## Editor de treinos personalizados
+
+Migrado custom-workouts.tsx para Button, Input, NativeSelect, Textarea, Alert e Dialog Radix. Mantidos RHF/Zod, useFieldArray, valores opcionais, checkbox unilateral, IDs de rascunho, API PUT/DELETE, confirmação e histórico. Labels e erros associados; foco de retorno após diálogo. Revisão estática; validação do SHA pendente. React Best Practices consultada. CI completa no final.
