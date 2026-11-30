@@ -34,7 +34,7 @@ jobs:
           path: |
             ~/.cache/carbon-godot/4.6.3
             ~/.local/share/godot/export_templates/4.6.3.stable
-          key: carbon-godot-web-4.6.3-v1-${{ runner.os }}-${{ runner.arch }}
+          key: carbon-godot-web-4.6.3-v2-${{ runner.os }}-${{ runner.arch }}
       - name: Instalar editor e template Web oficiais
         shell: bash
         run: |
@@ -50,11 +50,13 @@ jobs:
             chmod +x "$editor/godot"
             rm "$RUNNER_TEMP/editor.zip"
           fi
-          if [[ ! -s "$templates/web_nothreads_release.zip" ]]; then
+          if [[ ! -s "$templates/web_nothreads_release.zip" || ! -s "$templates/web_nothreads_debug.zip" ]]; then
             curl --fail --location --retry 3 --output "$RUNNER_TEMP/templates.tpz" "$url/Godot_v${GODOT_TAG}_export_templates.tpz"
             echo "$GODOT_TEMPLATES_SHA256  $RUNNER_TEMP/templates.tpz" | sha256sum --check
-            unzip -p "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip > "$templates/web_nothreads_release.zip"
-            unzip -t "$templates/web_nothreads_release.zip"
+            for variant in release debug; do
+              unzip -p "$RUNNER_TEMP/templates.tpz" "templates/web_nothreads_${variant}.zip" > "$templates/web_nothreads_${variant}.zip"
+              unzip -t "$templates/web_nothreads_${variant}.zip"
+            done
             rm "$RUNNER_TEMP/templates.tpz"
           fi
           "$editor/godot" --version | grep -F "$GODOT_VERSION.stable"
