@@ -204,3 +204,7 @@ SHA dd63e90: 8/8 workflows aprovados, Blender gerou os dois personagens, LOD e i
 ## Avatar V3 — candidato C cabelo e barba
 
 Refinamento procedural: mechas penteadas em paralelo, camada de nuca, menor contraste, laterais/franjas menos volumosas, barba fina em sete módulos preservados. Mantidos estilos e contratos. Requer CI do candidato e comparação visual; não afirmar qualidade final ou encaixe físico antes dos testes. Sem mudanças de produção.
+
+## Avatar V3 — PBR D
+
+SHA 9bb0afb: oito workflows aprovados. Reaproveitada biblioteca de mapas PBR runtime, aprimorando padrões e classificação de material por superfície, sem duplicar mapas nos GLBs. Mantidos 128x128, cache de seis tipos e fatores autorais; 1.179.648 bytes base, sem mipmaps/overhead. Testes de classificação, metalness, roughness e memória adicionados. UVs ainda fallback planar, baking e revisão artística/física pendentes. Sem alteração de produção. CI do novo incremento pendente.

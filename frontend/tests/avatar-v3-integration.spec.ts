@@ -121,6 +121,41 @@ test('mapas PBR determinísticos, UV sem alteração da geometria e liberação 
   expect(library.bytes).toBe(0)
 })
 
+test('PBR respeita materiais autorais e protege detalhes faciais',()=>{
+  const cases=[
+    ['Cloth_BootCuff_L','Aged steel hardware',.75,'metal'],
+    ['Cape_Clasp_R','Weapon fittings',.78,'metal'],
+    ['Cloth_CollarBinding','Murim bronze embroidery',0,'metal'],
+    ['Cloth_BootToe_L','Worn boot leather',0,'leather'],
+    ['Cloth_RobeTorso','Murim ink silk',0,'fabric'],
+    ['Hair_Nape','Hair base',0,'hair'],
+    ['Beard_Jaw_L','Mercenary beard',0,'hair'],
+    ['LowerLip','Lip clay',0,null],
+    ['Eyelid_L','Mercenary dark skin',0,null],
+    ['Weapon_Grip','Madeira',0,'wood'],
+  ] as const
+  for(const [name,materialName,metalness,expected] of cases){
+    const material=new THREE.MeshStandardMaterial({name:materialName,metalness,roughness:.57})
+    expect(surfaceKind(name,material)).toBe(expected)
+    material.dispose()
+  }
+  const library=createSurfaceLibrary()
+  for(const kind of SURFACE_KINDS){
+    const material=new THREE.MeshStandardMaterial({metalness:.75,roughness:.42,color:'#947050'})
+    const base=material.color.clone()
+    library.apply(material,kind)
+    expect(material.metalness).toBe(.75)
+    expect(material.roughness).toBe(.42)
+    expect(material.color.equals(base)).toBe(true)
+    expect(material.map?.wrapS).toBe(THREE.RepeatWrapping)
+    expect(material.normalMap?.generateMipmaps).toBe(true)
+    material.dispose()
+  }
+  expect(library.bytes).toBe(6*3*128*128*4)
+  library.dispose()
+  expect(library.bytes).toBe(0)
+})
+
 test('câmera preserva enquadramento em telas estreitas e permite inspeção facial',()=>{
   const wide=avatarFraming('full',680,480)
   const narrow=avatarFraming('full',280,360)
