@@ -174,6 +174,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/calistenia/recompensas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Milestones */
+        get: operations["get_milestones_api_calistenia_recompensas_get"];
+        put?: never;
+        /** Post Milestone */
+        post: operations["post_milestone_api_calistenia_recompensas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/treinos/historico": {
         parameters: {
             query?: never;
@@ -926,6 +944,32 @@ export interface components {
             /** Recoveryscore */
             recoveryScore: number;
         };
+        /** Milestone */
+        Milestone: {
+            /** Skillid */
+            skillId: string;
+            /** Xpreward */
+            xpReward: number;
+            /** Eligible */
+            eligible: boolean;
+            /** Claimed */
+            claimed: boolean;
+        };
+        /** MilestoneClaim */
+        MilestoneClaim: {
+            /** Skillid */
+            skillId: string;
+        };
+        /** MilestoneClaimResult */
+        MilestoneClaimResult: {
+            /**
+             * Claimed
+             * @constant
+             */
+            claimed: true;
+            /** Earnedxp */
+            earnedXp: number;
+        };
         /** PartialMetric */
         PartialMetric: {
             /** Datekey */
@@ -1485,6 +1529,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AttemptResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_milestones_api_calistenia_recompensas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"][];
+                };
+            };
+        };
+    };
+    post_milestone_api_calistenia_recompensas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneClaim"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneClaimResult"];
                 };
             };
             /** @description Validation Error */

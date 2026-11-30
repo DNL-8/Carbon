@@ -29,3 +29,19 @@ export async function saveAttempt(owner: string, body: Attempt) {
     body, headers: { 'X-Murim-Owner': owner },
   }), result)
 }
+
+const milestones = z.array(z.object({
+  skillId: z.string(), xpReward: z.number().int().min(10).max(40),
+  eligible: z.boolean(), claimed: z.boolean(),
+}))
+const claimResult = z.object({ claimed: z.literal(true), earnedXp: z.number().int().min(0).max(40) })
+
+export async function loadMilestones() {
+  return read(await api.GET('/api/calistenia/recompensas'), milestones)
+}
+
+export async function claimMilestone(owner: string, skillId: string) {
+  return read(await api.POST('/api/calistenia/recompensas', {
+    body: { skillId }, headers: { 'X-Murim-Owner': owner },
+  }), claimResult)
+}

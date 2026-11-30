@@ -3,7 +3,8 @@
 import { useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from '../lib/auth'
-import { loadCalisthenics, ranks, saveAttempt, type Attempt } from '../lib/calisthenics-api'
+import { claimMilestone, loadCalisthenics, loadMilestones, ranks, saveAttempt, type Attempt } from '../lib/calisthenics-api'
+import { refreshRpg } from '../lib/rpg-api'
 import { Alert } from './ui/alert'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
@@ -23,6 +24,15 @@ export function Calisthenics({ owner }: { owner: string }) {
   const sending = useRef(false)
   const queryKey = ['calisthenics', owner] as const
   const query = useQuery({ queryKey, queryFn: loadCalisthenics, enabled: open })
+  const rewardKey = ['calisthenics-rewards', owner] as const
+  const rewards = useQuery({ queryKey: rewardKey, queryFn: loadMilestones, enabled: open })
+  const claim = useMutation({
+    mutationFn: (skillId: string) => claimMilestone(owner, skillId),
+    onSuccess: async result => {
+      setMessage(result.earnedXp > 0 ? 'Recompensa resgatada: +' + result.earnedXp + ' XP.' : 'Recompensa já resgatada.')
+      await Promise.all([client.invalidateQueries({ queryKey: rewardKey }), refreshRpg(client, 'arsenal')])
+    },
+  })
   const mutation = useMutation({
     mutationFn: (body: Attempt) => saveAttempt(owner, body),
     onSuccess: async result => {
@@ -37,7 +47,7 @@ export function Calisthenics({ owner }: { owner: string }) {
           ? { ...row, bestValue: Math.max(row.bestValue, result.value) } : row)
           : [...previous.records, { skillId: result.skillId, unit: result.unit, bestValue: result.value, attempts: 1 }] }
       })
-      await client.invalidateQueries({ queryKey })
+      await Promise.all([client.invalidateQueries({ queryKey }), client.invalidateQueries({ queryKey: rewardKey })])
     },
     onSettled: () => { sending.current = false },
   })
@@ -48,7 +58,7 @@ export function Calisthenics({ owner }: { owner: string }) {
     const skill = skills.find(item => item.id === id)
     return !!skill && records.some(record => record.skillId === id && record.unit === skill.unit && record.bestValue >= skill.target)
   }
-  const busy = mutation.isPending
+  const busy = mutation.isPending || claim.isPending
   const amount = Number(value)
   const valid = value.trim() !== '' && Number.isInteger(amount) && amount >= 1 && amount <= 300
 
@@ -72,6 +82,8 @@ export function Calisthenics({ owner }: { owner: string }) {
         <p className="muted">Metas pessoais por série. Os ranks são níveis do jogo, não avaliações de capacidade física. Progrida com controle e respeite seus limites.</p>
         {query.isPending && <p role="status">Carregando habilidades…</p>}
         {query.isError && <Alert severity="error" action={<Button onClick={() => void query.refetch()}>Tentar novamente</Button>}>{errorMessage(query.error)}</Alert>}
+        {rewards.isError && <Alert severity="error" action={<Button onClick={() => void rewards.refetch()}>Atualizar recompensas</Button>}>{errorMessage(rewards.error)}</Alert>}
+        {claim.error && <Alert severity="error">{errorMessage(claim.error)}</Alert>}
         {query.data && <>
           <p><strong className="orange">{skills.filter(skill => achieved(skill.id)).length}/{skills.length}</strong> metas atingidas</p>
           <div className="filter-row" role="group" aria-label="Rank da calistenia">
@@ -83,6 +95,7 @@ export function Calisthenics({ owner }: { owner: string }) {
           <div className="workout-grid">
             {skills.filter(skill => skill.rank === rank).map(skill => {
               const best = records.find(record => record.skillId === skill.id && record.unit === skill.unit)
+              const reward = rewards.data?.find(item => item.skillId === skill.id)
               const prerequisites = skill.prerequisites.map(id => skills.find(item => item.id === id)?.name ?? id)
               return <article key={skill.id} className="surface inset workout-card">
                 <Badge>{labels[skill.family]}</Badge><h3>{skill.name}</h3>
@@ -91,6 +104,12 @@ export function Calisthenics({ owner }: { owner: string }) {
                 <p className={achieved(skill.id) ? 'green' : 'muted'}>{achieved(skill.id) ? 'Meta atingida' : 'Meta em progresso'}</p>
                 {prerequisites.length > 0 && <p className="muted">Preparação sugerida: {prerequisites.join(', ')}.</p>}
                 <p>{skill.tip}</p>
+                {reward && <><p className="orange">Recompensa única: {reward.xpReward} XP</p>
+                  {reward.claimed ? <p className="green">Recompensa resgatada</p> : reward.eligible ?
+                    <Button variant="success" disabled={busy || !!pending} onClick={() => { setMessage(''); claim.mutate(skill.id) }}
+                      aria-label={'Resgatar XP: ' + skill.name}>Resgatar XP</Button> :
+                    <p className="muted">Atinja a meta e os pré-requisitos para resgatar.</p>}
+                </>}
                 <Button variant={selectedId === skill.id ? 'default' : 'outline'} disabled={busy || !!pending}
                   aria-pressed={selectedId === skill.id} onClick={() => {
                     setSelectedId(skill.id); setValue(''); setMessage(''); mutation.reset()
@@ -109,7 +128,7 @@ export function Calisthenics({ owner }: { owner: string }) {
             {pending && !busy && <Button variant="outline" onClick={() => {setPending(null); mutation.reset(); setMessage('Confira o recorde antes de registrar outra série.'); void query.refetch()}}>Consultar antes de novo registro</Button>}
           </form>}
           {message && <p role="status" className="green">{message}</p>}
-          <p className="muted">Nesta etapa, os registros não concedem XP ou moedas.</p>
+          <p className="muted">Registre séries sem recompensa automática. Resgate o XP uma vez por habilidade após atingir a meta e os pré-requisitos. O Qi segue a progressão do personagem.</p>
         </>}
       </div>}
     </div>
