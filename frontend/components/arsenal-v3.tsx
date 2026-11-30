@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { Alert } from './ui/alert'
+import { AppIcon } from './ui/app-icon'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Badge } from './ui/badge'
@@ -79,7 +80,7 @@ export function ArsenalV3({owner,data,preferences}: {owner:string;data:ArsenalV3
   const visible=filtered.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE)
   const change=(setter:(v:string)=>void,value:string)=>{setter(value);setPage(1)}
   return <section className="view arsenal-v3-view" aria-label="Arsenal V3">
-    <header className="between"><h1 ref={heading} tabIndex={-1}>Arsenal V3</h1><Button size="icon" variant="ghost" aria-label="Configurações do Arsenal" aria-expanded={settingsOpen} aria-controls="arsenal-v3-settings" onClick={()=>setSettingsOpen(v=>!v)}><span aria-hidden="true">⚙</span></Button></header>
+    <header className="between"><h1 ref={heading} tabIndex={-1}>Arsenal V3</h1><Button size="icon" variant="ghost" aria-label="Configurações do Arsenal" aria-expanded={settingsOpen} aria-controls="arsenal-v3-settings" onClick={()=>setSettingsOpen(v=>!v)}><AppIcon name="settings" size={22} /></Button></header>
     <Alert severity="info">{data.rewardMode==='v3'?'Bônus V3 ativos nos próximos treinos.':'Modo clássico ativo; bônus V3 são prévias.'} Capas são apenas cosméticas no V3.</Alert>
     <Button variant="outline" disabled={modeMutation.isPending||mutation.isPending} onClick={event=>{modeOpener.current=event.currentTarget;setModeDialog(true)}}>{data.rewardMode==='v3'?'Retornar bônus clássico':'Ativar bônus V3'}</Button>
     <Dialog open={modeDialog} onOpenChange={open=>{if(!open&&!modeMutation.isPending)setModeDialog(false)}}>

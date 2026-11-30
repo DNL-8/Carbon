@@ -398,3 +398,5 @@ summary { cursor: pointer; color: #d4d4d8; }
 [data-sonner-toast].carbon-toast { font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; }
 [data-sonner-toast] [data-close-button] { min-width: 44px; min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { [data-sonner-toast], [data-sonner-toast] * { animation: none !important; transition: none !important; } }
+
+.carbon-app-icon { display: inline-block; flex: none; vertical-align: middle; }

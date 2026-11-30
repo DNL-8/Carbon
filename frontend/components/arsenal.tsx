@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { ArsenalV3, useArsenalV3 } from './arsenal-v3'
 import { Alert } from './ui/alert'
+import { AppIcon } from './ui/app-icon'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Badge } from './ui/badge'
@@ -203,7 +204,7 @@ function ArsenalClassic({ coins, heroName, rank, realm, preferences, onSettings,
       <div className="active-gear">
         <div className="arsenal-stage">
           <Button size="icon" variant="ghost" ref={avatarControlsTrigger} className="arsenal-avatar-settings" aria-label="Configurações do avatar" title="Configurações do avatar" aria-expanded={showAvatarControls} aria-controls={showAvatarControls ? 'arsenal-avatar-controls' : undefined} onClick={() => setShowAvatarControls(value => !value)}>
-            <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>⚙</span>
+            <AppIcon name="settings" size={22} />
           </Button>
           <WarriorAvatar cameraControls={showAvatarControls} cameraPanelId="arsenal-avatar-controls" size={224} gear={shownGear} attack={attack} avatarStyle={preferences.style} appearances={preferences}
             cameraActions={<div className="arsenal-avatar-options">

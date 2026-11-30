@@ -21,3 +21,5 @@ O frontend distribui somente nove SVGs utilizados, extraídos dos componentes pu
 - oracle: [game-icons:crystal-ball](https://github.com/iconify/icons-solid/blob/808744b4c221185965887ab309a89d25ff14ec78/components/c/crystal-ball.jsx) ([geometria CSS](https://github.com/iconify/icons-solid/blob/808744b4c221185965887ab309a89d25ff14ec78/css/a/aq8chwoze.css)).
 
 Conversão para JSX local em frontend/components/ui/app-icon.tsx. Não substituir atribuições nem redistribuir coleções completas sem revisar suas licenças.
+
+A licença upstream de Health Icons distingue os SVGs (CC0 1.0) do código do site (MIT): https://github.com/resolvetosavelives/healthicons/blob/main/LICENSE. A atribuição inclui também Resolve to Save Lives. O ícone de configurações é reutilizado nos painéis Arsenal clássico e V3.
