@@ -12,3 +12,11 @@ Carregador dedicado com limite de tamanho, GLB autocontido, contrato 103/11, mor
 
 ## Gates
 Preservar pacote procedural de 21 ossos, fallback V2, CSP, regras econômicas, APIs, banco e flags. Validar página com os oito arquivos, movimento/expressões, encaixes modulares, clipping e orçamento total com aura/equipamentos; testar PC e celular físicos, licenças e política de publicação. Nenhum deploy ou merge autorizado nesta etapa. 
+
+## Homologação local da página Next.js — 30/11/2026
+
+- Primeira CI [46502158531](https://github.com/DNL-8/Carbon/actions/runs/46502158531) interrompida por Biome (dependências redundantes de useEffect na invalidação de cena). Correção no SHA [31f44b6](https://github.com/DNL-8/Carbon/commit/31f44b605d54c5b8c57b15e32bac9f3900fdb022): invalidação por reconciliação R3F e chave do marcador por socket; nenhuma regra desativada.
+- Checkout isolado desse SHA no laboratório Windows: Bun 1.4.5, instalação congelada, lint (82 arquivos), typecheck e build de produção Next.js 16.4.6 aprovados. Servidor de produção local retornou HTTP 404 em /lab/accurig; ambos os servidores de ensaio foram encerrados.
+- Edge/Playwright em desenvolvimento, viewport 390×844, canvas 388×360: os oito arquivos finais carregados pelo seletor local, cada qual com triângulos esperados, 103 ossos e 11 sockets. Exercitados rotação e retorno de câmera, respiração, ataque, seleção de marcador de arma e remoção/recarregamento. Todos sem overflow horizontal, erros de console, erros WebGL, requisições externas ou upload observado. Movimento reduzido desabilitou o botão Ataque; GLB de cabeçalho inválido recusado. Teste de renderização não comprova encaixe artístico nem deslocamento preciso do marcador; o ensaio anterior de AnimationMixer mede o movimento dos sockets. Capturas Alto dos dois estilos e relatório carbon-next-smoke-report.json armazenados no laboratório local. GPU física, revisão de capturas, equipamento modular e CI do SHA final continuam pendentes.
+
+Nenhum asset privado, credencial ou binário entrou no Git. Main, runtime de 21 ossos, flags e produção preservados.
