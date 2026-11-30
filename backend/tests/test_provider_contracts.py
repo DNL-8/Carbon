@@ -130,9 +130,8 @@ def test_strava_sync_reuses_import_and_refreshes_cookie(client, monkeypatch):
 
 
 def test_oracle_http_respects_health_opt_in(client, monkeypatch):
-    from unittest.mock import MagicMock
-
     from contextlib import contextmanager
+    from unittest.mock import MagicMock
 
     from app.dashboard import dashboard_context
     from app.db import get_db_factory
