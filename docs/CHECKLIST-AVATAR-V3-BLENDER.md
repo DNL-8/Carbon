@@ -21,3 +21,18 @@
 - [ ] CI final, pacote runtime, backup/rollback e autorização antes de ativar V3.
 
 Os protótipos e testes anteriores são evidências, não arte final aprovada. Veja [plano Arsenal V3](../frontend/experiments/avatar-v3/ARSENAL-V3.md) e [histórico de tentativas](CHECKLIST-AVATAR-V3-MESHY.md).
+
+## Baseline auditado — 30/11/2026
+
+[Avatar CI 46402430829](https://github.com/DNL-8/Carbon/actions/runs/46402430829), HEAD e95c2d5; artefato web integration 15371931265 (32 capturas disponíveis, seis desktop inspecionadas) e runtime 15371122175 (oito GLBs). O manifest declara a revisão de checkout de merge c848c9689082ddcfb68ab59dac7b95840c376e45, distinta do HEAD de branch. Conferidos localmente todos os SHA256 e tamanhos contra manifest e índices TRIANGLES dos GLBs. Unidades: bytes, triângulos totais das malhas exportadas, não FPS nem orçamento de cena com todos os equipamentos externos.
+
+| Perfil | Murim (triângulos / bytes) | Caçador (triângulos / bytes) |
+| --- | ---: | ---: |
+| Ultra | 279924 / 2844424 | 286528 / 2908600 |
+| Alto | 178928 / 2040092 | 178836 / 2053392 |
+| Médio | 80810 / 1190864 | 80882 / 1185824 |
+| Econômico | 35906 / 753704 | 35852 / 755620 |
+
+Todos sob os limites previstos. Ultra: 139/145 meshes e skins respectivamente, cada conjunto de joints referencia os mesmos 21 nós de esqueleto no respectivo GLB. EXT_meshopt_compression e KHR_mesh_quantization presentes. Nenhuma imagem de textura embutida ou clipe glTF de animação; isso não nega animação procedural no visualizador. Materiais 19/20. Não presumir draw calls iguais à quantidade de skins; medir no runtime. Rosto ainda estilizado com volumes exagerados (bochechas, nariz, mandíbula, sobrancelhas, barba); roupa com artefatos aparentes junto à gola e ombros; espada e capa precisam revisão de posicionamento/contato em movimento. Capturas mistas não representam integralmente os estilos base. Sem certificação visual ou física.
+
+Ordem de trabalho: (1) refinar volumes do rosto fundido e detalhes palpebrais/barba, preservando nomes e morphs; (2) ajustar folga/encaixe gola, mangas, capas e armas; (3) validar rig e deformações com poses e clips próprios, perfil de draw calls; (4) enriquecer materiais e famílias modulares preservando IDs e budgets; (5) comparar capturas antes/depois e testes em PC/celular físico. Aumentar polígonos não é a prioridade. Checklist geral de auditoria permanece aberto até revisão de fontes, sockets, pesos e poses. Sem edição de modelos nesta revisão documental.

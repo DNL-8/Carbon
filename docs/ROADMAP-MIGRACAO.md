@@ -12,7 +12,7 @@ Base: `00060a434a4425289dbab67f80eca9c5d9edd1f7`. Branch: `feature/shadcn-migrat
 - [ ] Confirmar homologação de acessibilidade, CSP, build, Playwright e regressões no SHA final; inspeção visual humana e hardware físico pendentes.
 - [x] Ícones locais Solar Bold Duotone, Health Icons e Game Icons via Iconify; licenças e atribuições (nove SVGs, créditos no Perfil).
 - [ ] Wger, Free Exercise DB, Open Food Facts, Open-Meteo, OpenAQ; reaproveitar Strava, Gemini e Health Connect; validar limites e privacidade.
-- [ ] Calistenia: árvore, ranks F–S, séries, isometria, recordes, missões, XP/Qi idempotentes.
+- [x] Calistenia: árvore, ranks F–S, séries, isometria, recordes, missões, XP/Qi idempotentes (CI aprovada; produção e hardware físico pendentes).
 - [ ] Avatar/Arsenal V3: desenvolver/refinar dois personagens e 276 itens (250 principais + 26 capas) em Blender, sem Meshy; preservar IDs, economia e fallback; validar rig, encaixes, GLB, LOD e hardware; flag de produção desligada até homologação.
 - [ ] Saúde e nutrição: sem humor, ciclo menstrual ou pontuação do sono.
 - [ ] CI por SHA: frontend/backend/Android, Arsenal/Avatar, CodeQL, auditorias, k6 10/20, backup e rollback em ambiente descartável.
@@ -184,3 +184,7 @@ SHA 29cf30e: oito workflows aprovados; [Frontend CI 46399268778](https://github.
 ## Interface de resgate de calistenia
 
 [Runner OpenAPI 46402150304](https://github.com/DNL-8/Carbon/actions/runs/46402150304) aprovou geração e typecheck no SHA 4221d90; SHA256 f4258b9ad717c2e49fa2ed8c51d30ddd3ae5683741f4536b92a0430840220945. Contrato incorporado sem edição manual, workflow temporário removido. Na aba Treinar, os estados de resgate vêm do servidor via GET autenticado; POST com X-Murim-Owner; invalidação do cache de XP, extrato, painel e Arsenal; sem recompensa otimista. Playwright estendido para meta sem pré-requisito, resgate único, replay sem XP extra e isolamento entre contas. Novo SHA precisa validar lint, contrato, build, E2E e demais workflows. O backend do SHA 4221d90 ainda estava em execução na consulta inicial; não presumir aprovação dos endpoints. Nenhuma migração ou publicação em produção.
+
+## Calistenia aprovada e início da auditoria artística V3
+
+SHA e95c2d5: oito workflows concluídos com sucesso; [Frontend CI 46402430785](https://github.com/DNL-8/Carbon/actions/runs/46402430785) 46 aprovados, 8 skips; [Backend CI 46402430887](https://github.com/DNL-8/Carbon/actions/runs/46402430887) 248 aprovados, 2 warnings. Resgate de XP, pré-requisito, replay e isolamento validados em ambiente sintético. [Avatar CI 46402430829](https://github.com/DNL-8/Carbon/actions/runs/46402430829) fornece baseline técnico e visual. Inspecionadas seis capturas desktop (frente/perfil misto e rosto dos dois personagens) e oito GLBs runtime com hashes/tamanhos e contagem de triângulos conferidos. Auditoria inicial documentada no checklist Blender; próxima etapa corrigir rosto e encaixes de roupa, depois rig/animacões, materiais e famílias modulares. Blender Cloud indisponível na tentativa anterior (Session terminated); usar runner Blender existente. Nenhum modelo novo nesta revisão, nem aprovação artística/física ou alteração de produção.
