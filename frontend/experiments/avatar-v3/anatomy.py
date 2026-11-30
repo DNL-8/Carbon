@@ -58,18 +58,22 @@ def add_body(style):
     e('UpperChest',(0,.005,1.43),(.205*width,.11*mass,.112))
     e('Neck',(0,.008,1.555),(.073*mass,.073*mass,.119))
     e('Cranium',(0,.007,1.733),(.100*width,.106,.125))
-    e('Jaw',(0,-.025,1.663),(.081*width if hunter else .075*width,.079,.086))
-    e('Chin',(0,-.060,1.625),(.049 if hunter else .043,.054,.042))
-    e('MuzzlePlane',(0,-.071,1.653),(.047,.040,.035))
-    e('NasalBridge',(0,-.090,1.716),(.022,.034,.051 if hunter else .047))
-    e('NasalTip',(0,-.116,1.686),(.023,.024,.022))
+    # Broad continuous mask rather than disconnected secondary facial spheres.
+    e('FacePlane',(0,-.019,1.695),(.087*width,.091,.105))
+    e('Jaw',(0,-.018,1.662),(.084*width if hunter else .076*width,.084,.078))
+    e('Chin',(0,-.043,1.628),(.047 if hunter else .040,.058,.038))
+    e('MuzzlePlane',(0,-.058,1.653),(.045,.047,.032))
+    e('NasalBridge',(0,-.085,1.717),(.0185,.030,.043 if hunter else .040))
+    e('NasalTip',(0,-.109,1.690),(.018,.020,.016))
+    e('NasalWing_L',(-.014,-.101,1.686),(.010,.017,.011))
+    e('NasalWing_R',(.014,-.101,1.686),(.010,.017,.011))
     for s in (-1,1):
         def q(x,y,z): return (s*x,y,z)
-        e('Ear',q(.100*width,.004,1.716),(.020,.027,.045))
-        e('BrowPlane',q(.046,-.083,1.753),(.048,.031,.020))
-        e('CheekPlane',q(.056,-.064,1.691),(.037,.047,.038))
+        e('Ear',q(.096*width,.004,1.716),(.016,.025,.038))
+        e('BrowPlane',q(.046*width,-.064,1.752),(.041,.032,.017))
+        e('CheekPlane',q(.056*width,-.043,1.696),(.034,.039,.047))
         if hunter:
-            e('JawAngle',q(.059,-.018,1.642),(.037,.057,.049))
+            e('JawAngle',q(.055*width,-.014,1.651),(.034,.060,.044))
         # Chest, obliques and back, defined through broad continuous forms.
         e('Pectoral',q(.101*width,-.064,1.383),(.122*width,.085*mass,.092))
         m('Trapezius',q(.045,.04,1.53),q(.219*width,.025,1.428),.069*mass,.081)
@@ -121,6 +125,18 @@ def add_body(style):
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     body.data.remesh_voxel_size=.00165
     bpy.ops.object.voxel_remesh()
+    # Blend facial planes locally, leaving the body and socket landmarks intact.
+    head_group=body.vertex_groups.new(name='FacialBlend')
+    for v in body.data.vertices:
+        weight=max(0.0,min(1.0,(v.co.z-1.60)/.045))
+        if weight>0:
+            head_group.add([v.index],weight,'REPLACE')
+    blend=body.modifiers.new('Blend facial planes','SMOOTH')
+    blend.vertex_group=head_group.name
+    blend.factor=.75
+    blend.iterations=24
+    bpy.ops.object.modifier_apply(modifier=blend.name)
+    body.vertex_groups.remove(head_group)
     # Sculpt shallow orbital recesses on the fused surface, without opening holes.
     for v in body.data.vertices:
         x,y,z=v.co
@@ -144,7 +160,7 @@ def add_body(style):
     body.data.materials.append(material)
     return body
 
-def face_details(style, skin):
+def face_details(style, skin, surface):
     """Closed facial parts, simple blendshapes; no facial rig or baked detail yet."""
     hunter=style=='cacador'
     width=1.10 if hunter else .97
@@ -160,7 +176,7 @@ def face_details(style, skin):
     white=material('Eye ivory',(.78,.75,.67),.34)
     iris=material('Iris blue' if hunter else 'Iris amber',(.055,.22,.37) if hunter else (.32,.12,.035),.32)
     dark=material('Pupil and brows',(.026,.017,.014),.47)
-    lips=material('Lip clay',(.185,.075,.058) if hunter else (.26,.125,.105),.65)
+    lips=material('Lip clay',(.193,.090,.071) if hunter else (.30,.185,.153),.72)
     beard=material('Mercenary beard',(.023,.014,.012),.83) if hunter else None
     def attach(obj,mat):
         obj.data.materials.append(mat)
@@ -173,6 +189,25 @@ def face_details(style, skin):
         for vertex in key.data: vertex.co=transform(vertex.co.copy())
     def part(name,center,radii,mat):
         return attach(ellipsoid(name,center,radii,segments=32,rings=20),mat)
+    def front_depth(x,z):
+        # The decimated body is the runtime surface; its transforms were applied.
+        hit,location,_,_=surface.ray_cast(Vector((x,-.35,z)),Vector((0,1,0)))
+        if not hit:
+            raise RuntimeError(f'No facial surface at {x:.4f}, {z:.4f}')
+        return location.y
+    def relief(obj, offset=.001):
+        # Bend a closed thin detail along the surface while retaining thickness.
+        cx,_,cz=obj.location
+        center=front_depth(cx,cz)
+        obj.location.y=center-offset
+        for vertex in obj.data.vertices:
+            x,y,z=vertex.co
+            hit,location,_,_=surface.ray_cast(
+                Vector((cx+x,-.35,cz+z)),Vector((0,1,0)))
+            if hit:
+                vertex.co.y=y+max(-.018,min(.018,location.y-center))
+        obj.data.update()
+        return obj
     def ring(name,center,rx,rz,r,mat,tilt):
         # Closed almond-shaped eyelid rim with a rounded cross-section.
         verts=[]; faces=[]; n=64; sides=10
@@ -203,33 +238,32 @@ def face_details(style, skin):
     for sign,side in [(-1,'L'),(1,'R')]:
         x=sign*.046*width
         z=1.733
-        y=-.096
-        # Shallower sclera and a narrower aperture reduce the spherical, protruding look.
-        eye=part('Eye_'+side,(x,y,z),(.023,.018,.0115),white)
-        color=part('Iris_'+side,(x,-.113,z),(.008,.0035,.008),iris)
-        pupil=part('Pupil_'+side,(x,-.116,z),(.0035,.002,.0042),dark)
-        lid=ring('Eyelid_'+side,(x,-.110,z),.023,.0115,.0018,skin,sign*.0018)
+        orbit=front_depth(x,z)
+        eye=part('Eye_'+side,(x,orbit+.002,z),(.022,.013,.0105),white)
+        color=part('Iris_'+side,(x,orbit-.010,z),(.0075,.0025,.0075),iris)
+        pupil=part('Pupil_'+side,(x,orbit-.012,z),(.0034,.0015,.0038),dark)
+        lid=ring('Eyelid_'+side,(x,orbit-.009,z),.022,.0105,.0015,skin,sign*.0014)
         for obj in (eye,color,pupil,lid):
             shape(obj,'Blink',lambda v:(v.x,v.y,v.z*.09))
             shape(obj,'Focus',lambda v:(v.x,v.y,v.z*.63))
-        brow=attach(ellipsoid('Brow_'+side,(x,-.113,1.756),(.024,.004,.0052 if hunter else .0038),
-                    Vector((0,1,0)).rotation_difference(Vector((0,1,0))),segments=32,rings=20),dark)
+        brow=relief(attach(ellipsoid('Brow_'+side,(x,0,1.755),(.024,.0022,.0036 if hunter else .0027),
+                    segments=32,rings=20),dark),.0008)
         shape(brow,'Focus',lambda v:(v.x,v.y,v.z+sign*v.x*.22-.003))
     # Lower relief keeps the lips closer to the fused facial surface.
-    mouth=part('LowerLip',(0,-.110,1.647),(.025,.0045,.0036),lips)
-    upper=part('UpperLip',(0,-.111,1.653),(.024,.004,.0032),lips)
+    mouth=relief(part('LowerLip',(0,0,1.648),(.023,.0025,.0028),lips),.001)
+    upper=relief(part('UpperLip',(0,0,1.653),(.023,.002,.0024),lips),.001)
     for obj in (mouth,upper):
         shape(obj,'Smile',lambda v:(v.x*1.08,v.y,v.z+.006*(abs(v.x)/.026)**2))
     if hunter:
         # Close-cropped beard: separate low-relief volumes along jaw and chin.
         # Preserve mouth clearance and retain the existing Smile morph.
         def beard_piece(name,center,radii):
-            return attach(ellipsoid(name,center,radii,segments=20,rings=12),beard)
-        beard_piece('Beard_Chin',(0,-.102,1.621),(.043,.017,.021))
+            return relief(attach(ellipsoid(name,center,radii,segments=20,rings=12),beard),.0012)
+        beard_piece('Beard_Chin',(0,0,1.623),(.039,.0025,.018))
         for s,side in [(-1,'L'),(1,'R')]:
-            beard_piece('Beard_Jaw_'+side,(s*.047,-.079,1.629),(.030,.018,.022))
-            beard_piece('Beard_Side_'+side,(s*.072,-.052,1.658),(.016,.026,.037))
-            beard_piece('Beard_Moustache_'+side,(s*.016,-.113,1.664),(.014,.006,.004))
+            beard_piece('Beard_Jaw_'+side,(s*.043,0,1.636),(.027,.0025,.017))
+            beard_piece('Beard_Side_'+side,(s*.064,0,1.661),(.012,.002,.025))
+            beard_piece('Beard_Moustache_'+side,(s*.015,0,1.663),(.013,.0018,.003))
     return parts
 
 def hair_details(style):
@@ -627,6 +661,10 @@ def render(body, style, folder):
     camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
     scene.render.filepath=str(folder/(style+'-face.png'))
     bpy.ops.render.render(write_still=True)
+    camera.location=(.85,-1.5,1.72)
+    camera.rotation_euler=(Vector((0,0,1.72))-camera.location).to_track_quat('-Z','Y').to_euler()
+    scene.render.filepath=str(folder/(style+'-face-three-quarter.png'))
+    bpy.ops.render.render(write_still=True)
     # Additional hand close-up for reviewing articulation and the silhouette.
     camera.data.ortho_scale=.29
     hand_x=.482*(1.10 if style=='cacador' else .97)
@@ -673,7 +711,7 @@ for style in STYLES:
     reduced=stats(desktop)
     assert 199000<=reduced['triangles']<=200000, reduced
     assert reduced['non_manifold_edges']==0, reduced
-    facial=face_details(style,desktop.data.materials[0])
+    facial=face_details(style,desktop.data.materials[0],desktop)
     hair=hair_details(style)
     clothing=clothing_details(style)
     armor=armor_details(style)
