@@ -50,7 +50,7 @@ function LabScene({ loaded, motion, angle, socket }: { loaded: Loaded; motion: A
     invalidate()
     return () => { playing.current = false; m.removeEventListener('finished',finish); m.stopAllAction(); m.uncacheRoot(loaded.gltf.scene); mixer.current = null; invalidate() }
   },[loaded,motion,invalidate])
-  useEffect(() => { invalidate() },[angle,socket,invalidate])
+  // R3F demand mode invalidates on group rotation and marker reconciliation.
   const point = useRef(new THREE.Vector3())
   useFrame((_,dt) => {
     if (playing.current) mixer.current?.update(Math.min(dt,.1))
@@ -65,7 +65,7 @@ function LabScene({ loaded, motion, angle, socket }: { loaded: Loaded; motion: A
   })
   return <group rotation={[0,angle,0]}>
     <primitive object={loaded.gltf.scene} dispose={null}/>
-    {socket && <mesh ref={marker}><sphereGeometry args={[.018,12,8]}/><meshBasicMaterial color="#ffbc55" depthTest={false}/></mesh>}
+    {socket && <mesh key={socket} ref={marker}><sphereGeometry args={[.018,12,8]}/><meshBasicMaterial color="#ffbc55" depthTest={false}/></mesh>}
   </group>
 }
 
