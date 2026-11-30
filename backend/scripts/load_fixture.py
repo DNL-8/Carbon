@@ -43,6 +43,14 @@ def main():
         users = []
         for i in range(count + 1):
             name = f"load-fixture-{i}"
+            # Pre-provision synthetic identities only in the guarded disposable CI database.
+            # Session issuance still uses the real authentication service.
+            with engine().begin() as conn:
+                conn.execute(text("INSERT INTO auth_user(id,name,email,email_verified) "
+                                  "VALUES (:id,:id,:email,true)"),
+                             {"id": name, "email": name + "@example.test"})
+                conn.execute(text("INSERT INTO auth_account(id,user_id,provider_id,account_id) "
+                                  "VALUES (:id,:id,'google',:id)"), {"id": name})
             response = Response()
             user = issue(
                 {"sub": name, "email": name + "@example.test", "name": name},

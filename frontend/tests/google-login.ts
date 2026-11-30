@@ -13,6 +13,6 @@ export async function login(page: Page, person: 'a' | 'b' | 'outside') {
   await page.goto('/')
   await expect(page.getByRole('button', { name: /Entrar com Google/ })).toBeVisible()
   await expect(page.getByRole('textbox', { name: 'E-mail' })).toHaveCount(0)
-  await expect(page.getByText('Entrar como visitante')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Entrar como visitante' })).toBeVisible()
   await page.getByRole('button', { name: /Entrar com Google/ }).click()
 }
