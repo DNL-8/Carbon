@@ -124,6 +124,19 @@ def save_session(response: Response, session: StravaSession, settings: Settings)
     response.set_cookie(SESSION, seal(session, settings), max_age=SESSION_LIFETIME, **COOKIE)
 
 
+def provider_error(exc: httpx.HTTPError, fallback: str) -> HTTPException:
+    # Do not disclose provider payloads, URLs, credentials or transport details.
+    if isinstance(exc, httpx.TimeoutException):
+        return HTTPException(504, "Strava demorou para responder")
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        if status == 429:
+            return HTTPException(429, "Limite de consultas do Strava atingido; tente mais tarde")
+        if status >= 500:
+            return HTTPException(503, "Strava temporariamente indisponivel")
+    return HTTPException(502, fallback)
+
+
 def exchange(settings: Settings, **data) -> ProviderToken:
     try:
         with httpx.Client(timeout=8, trust_env=False) as client:
@@ -133,7 +146,9 @@ def exchange(settings: Settings, **data) -> ProviderToken:
             })
         result.raise_for_status()
         token = ProviderToken.model_validate(result.json())
-    except (httpx.HTTPError, ValueError):
+    except httpx.HTTPError as exc:
+        raise provider_error(exc, "Autorizacao Strava recusada") from None
+    except ValueError:
         raise HTTPException(502, "Autorizacao Strava recusada") from None
     if token.expires_at <= time.time():
         raise HTTPException(502, "Sessao Strava invalida")
@@ -170,7 +185,7 @@ def fetch_activities(session: StravaSession, days: int) -> tuple[list[Activity],
             for page in range(1, 4):
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    raise ValueError("Tempo excedido")
+                    raise HTTPException(504, "Strava demorou para responder")
                 result = client.get(
                     "https://www.strava.com/api/v3/athlete/activities",
                     headers={"Authorization": "Bearer " + session.access},
@@ -184,7 +199,9 @@ def fetch_activities(session: StravaSession, days: int) -> tuple[list[Activity],
                 records.extend(mapped for row in rows if (mapped := map_activity(row)) is not None)
                 if len(rows) < 50:
                     return records, False
-    except (httpx.HTTPError, ValueError):
+    except httpx.HTTPError as exc:
+        raise provider_error(exc, "Falha ao consultar atividades Strava") from None
+    except ValueError:
         raise HTTPException(502, "Falha ao consultar atividades Strava") from None
     return records, True
 
@@ -251,8 +268,8 @@ def disconnect(request: Request, response: Response, user: Writer, settings: Con
                                      auth=(settings.strava_client_id.strip(), settings.strava_client_secret.strip()),
                                      data={"token": session.refresh, "token_type_hint": "refresh_token"})
                 result.raise_for_status()
-        except httpx.HTTPError:
-            raise HTTPException(502, "Nao foi possivel revogar o Strava; tente novamente") from None
+        except httpx.HTTPError as exc:
+            raise provider_error(exc, "Nao foi possivel revogar o Strava; tente novamente") from None
     response.delete_cookie(SESSION, **COOKIE)
     response.delete_cookie(STATE, **COOKIE)
     return {"disconnected": True}

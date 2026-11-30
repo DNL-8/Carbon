@@ -243,3 +243,39 @@ def test_oracle_missing_configuration_does_not_acquire_context_db(client, monkey
     response = client.post("/api/oracle/ask", json={"question": "Como estou?"}, headers={"Origin": ORIGIN})
     assert response.status_code == 503
     assert response.json()["statusCode"] == 503
+
+
+@pytest.mark.parametrize("operation", ["exchange", "activities", "disconnect"])
+@pytest.mark.parametrize(("upstream", "expected"), [(429, 429), (503, 503), (401, 502), ("timeout", 504)])
+def test_strava_provider_errors_are_classified(client, monkeypatch, operation, upstream, expected):
+    import httpx
+    from fastapi import HTTPException
+
+    settings = app.dependency_overrides[get_settings]()
+    session = strava.StravaSession(
+        userId="owner", access="fixture-access", refresh="fixture-refresh",
+        expires=int(time.time()) + 3600, athleteId=51,
+    )
+
+    def provider(request):
+        if upstream == "timeout":
+            raise httpx.ReadTimeout("private provider detail", request=request)
+        return httpx.Response(upstream, text="private provider detail")
+
+    real = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs: real(transport=httpx.MockTransport(provider), **kwargs))
+    if operation == "disconnect":
+        client.cookies.set(strava.SESSION, strava.seal(session, settings))
+        response = client.post("/api/strava/disconnect", headers={"Origin": ORIGIN})
+        assert response.status_code == expected
+        assert response.json()["statusCode"] == expected
+        assert "private provider detail" not in response.text
+        assert client.get("/api/strava/status").json()["connected"] is True
+        return
+    with pytest.raises(HTTPException) as exc:
+        if operation == "exchange":
+            strava.exchange(settings, refresh_token=session.refresh, grant_type="refresh_token")
+        else:
+            strava.fetch_activities(session, 28)
+    assert exc.value.status_code == expected
+    assert "private provider detail" not in exc.value.detail
