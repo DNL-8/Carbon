@@ -170,6 +170,7 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 
 - V3 experimental, desativado por padrão; 276 IDs existentes, acabamento artístico e homologação física pendentes.
 - Migração UI: código e lockfile sem dependências diretas MUI/Emotion na branch de migração; [evidências e pendências](docs/ROADMAP-MIGRACAO.md).
+- Laboratório de alta fidelidade Blender/AccuRIG (30/11/2026): Caçador V7 com quatro GLBs locais checados; Murim V11 com rig, sockets e animações experimentais. Empunhadura, clipping, LODs do Murim, compatibilidade do novo rig (103 ossos), CI e hardware físico ainda são gates. [Relatório técnico e checkpoints](docs/CHECKLIST-AVATAR-V3-MESHY.md#laboratório-blender--accurig--30112026). Nenhum desses novos modelos foi integrado ao runtime.
 - Publicação automática desabilitada; seguir [publicação segura e rollback](docs/publicacao-segura.md).
 - [Web](https://carbon-web-nine.vercel.app) · [API](https://carbon-api-indol.vercel.app) · [Actions](https://github.com/DNL-8/Carbon/actions). O checklist registra a publicação validada, não monitoramento contínuo.
 
@@ -179,7 +180,7 @@ Integrações exigem PostgreSQL descartável em loopback (`murim_fastapi_test`, 
 | --- | --- |
 | Aplicações | [Frontend](frontend/README.md) · [Backend](backend/README.md) · [Android](android/README.md) |
 | Dados e autenticação | [Neon](docs/neon-postgresql.md) · [Google OAuth](docs/python-auth-cutover.md) · [Migração legada](docs/migracao-legado.md) |
-| Avatar e Arsenal | [V2](docs/plano-arsenal.md) · [Avatar 3D](docs/avatar-3d.md) · [Homologação V2](docs/HOMOLOGACAO-AVATAR-V2.md) · [V3](frontend/experiments/avatar-v3/ARSENAL-V3.md) |
+| Avatar e Arsenal | [V2](docs/plano-arsenal.md) · [Avatar 3D](docs/avatar-3d.md) · [Homologação V2](docs/HOMOLOGACAO-AVATAR-V2.md) · [V3](frontend/experiments/avatar-v3/ARSENAL-V3.md) · [Laboratório 3D](docs/CHECKLIST-AVATAR-V3-MESHY.md) |
 | Qualidade e operação | [CI](docs/ci.md) · [Homologação](docs/homologacao.md) · [Auditoria](docs/auditoria.md) · [Publicação e rollback](docs/publicacao-segura.md) |
 | Design e projeto | [Design system](DESIGN.md) · [Mapa mental](docs/mapa-mental/README.md) · [Agentes](AGENTS.md) |
 
