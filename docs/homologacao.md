@@ -100,3 +100,7 @@ A revisão `c36846f` passou nos quatro jobs da [CI 46173361553](https://github.c
 - [ ] Inspecionar arte, clipping, rig e encaixes em movimento, inclusive equipamento cruzado.
 - [ ] Testar PC e celular físicos, Android/Health Connect, perfis 350/200/100/50 mil e pacote runtime.
 - [ ] CI completa no SHA final: frontend, backend, Android, Arsenal, Avatar, segurança, k6 10/20, backup/restore. Não desativar testes nem ativar produção por aprovação parcial.
+
+## Homologação da migração UI sem MUI
+
+Suíte `frontend/tests/ui-migration.spec.ts`: larguras 360, 390 e 1280 px, navegação por ícones locais, alvos de 44 px, ausência de overflow, axe WCAG 2.1 A/AA, diálogo aberto por teclado, Escape e retorno de foco, preferência de movimento reduzido e captura de tela. Diagnóstico JSON registra navegação e bytes de recursos estáticos de mesma origem, sem nomes de recursos, URLs ou dados de saúde, e diretivas CSP observadas; estes números de Chromium/loopback não são métricas de aparelho físico ou produção. Evidências no artefato murim-web-homologacao; inspeção humana e validação física continuam pendentes. Não declarar aprovação antes da execução correspondente ao SHA.
