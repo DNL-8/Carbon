@@ -388,3 +388,7 @@ summary { cursor: pointer; color: #d4d4d8; }
 @media (min-width: 600px) { .arsenal-v3-filters, .arsenal-v3-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (min-width: 900px) { .arsenal-v3-layout { grid-template-columns: minmax(0,2fr) minmax(0,1fr); } }
 @media (min-width: 1200px) { .arsenal-v3-cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+.avatar-style-options { min-width: 0; margin: 0; padding: 8px 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
+.avatar-style-options legend { padding-inline: 4px; }
+.avatar-appearance-preview { display: grid; justify-items: center; gap: 8px; margin-block: 12px; }

@@ -89,3 +89,7 @@ Controles dos dois visualizadores migrados para Button/Alert/NativeSelect e HTML
 ## Painéis Arsenal clássico e V3
 
 Migrados os catálogos clássico e V3 para controles compartilhados, Tabs Radix, filtros nativos, Badge, paginação acessível e diálogo de mudança de modo. Preservadas regras de aquisição, filtros, preview, loadouts, transações, IDs, 276 itens V3 e fallback. Testes de seleção de personagem/qualidade atualizados para selectOption, sem eliminar asserts. Revisão estática; build e Playwright pendentes. React Best Practices consultada; cinco skills externas solicitadas não localizadas. CI completa no final.
+
+## Painel principal e personalização
+
+Migrados murim.tsx e warrior-avatar.tsx para Button/Dialog Radix, select e controles nativos, preservando radios/switches acessíveis, foco, gravação de aparência por conta, câmera, fallback e equipamentos cruzados. No SHA 15570af, sete de oito workflows passaram (Arsenal, Avatar, Android, backend, segurança, carga e release); [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46324779971) registrou 38 aprovados, 8 pulados e 2 falhas no teste de importação de saúde por click em option de select nativo. Ajustado para selectOption sem remover asserts de GPX inválido, deduplicação, importação e consentimento. Build/testes do novo SHA pendentes. React Best Practices consultada; cinco skills externas solicitadas não encontradas. CI final concentrada no término.

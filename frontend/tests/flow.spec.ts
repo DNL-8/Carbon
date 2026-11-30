@@ -277,8 +277,7 @@ test('peso, importações, Android, Strava e consentimento no Oráculo', async (
   await importButton.click()
   await expect(page.getByText(/0 atividades novas, 1 duplicadas/)).toBeVisible()
   const undated = { name: 'sem-data.gpx', mimeType: 'application/gpx+xml', buffer: Buffer.from('<gpx><trk><trkseg><trkpt lat="-23.5" lon="-46.6"/><trkpt lat="-23.51" lon="-46.61"/></trkseg></trk></gpx>') }
-  await page.getByRole('combobox', { name: 'Formato do arquivo' }).click()
-  await page.getByRole('option', { name: 'GPX', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Formato do arquivo' }).selectOption('gpx')
   await page.getByLabel('Arquivos de saúde').setInputFiles(undated)
   await importButton.click()
   await expect(page.getByRole('alert').filter({ hasText: 'GPX sem horários válidos' })).toBeVisible()
@@ -290,8 +289,7 @@ test('peso, importações, Android, Strava e consentimento no Oráculo', async (
     ['GPX', 'atividade.gpx', `<gpx><trk><name>Corrida GPX</name><trkseg><trkpt lat="-23.5" lon="-46.6"><time>${today}T10:00:00Z</time></trkpt><trkpt lat="-23.51" lon="-46.61"><time>${today}T10:15:00Z</time></trkpt></trkseg></trk></gpx>`],
   ]
   for (const [source, name, content] of archives) {
-    await page.getByRole('combobox', { name: 'Formato do arquivo' }).click()
-    await page.getByRole('option', { name: source, exact: true }).click()
+    await page.getByRole('combobox', { name: 'Formato do arquivo' }).selectOption({ label: source })
     await page.getByLabel('Arquivos de saúde').setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(content) })
     await importButton.click()
     await expect(page.getByText(/^[1-9]\d* atividades novas, 0 duplicadas/)).toBeVisible()
