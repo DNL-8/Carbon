@@ -105,3 +105,7 @@ Integrados MotionConfig com reducedMotion=user e nonce existente, LazyMotion/dom
 ## Correção Sonner
 
 Os jobs Frontend e Arsenal do SHA 7c0431c falharam no TypeScript (TS2322): ToasterProps não declara closeButtonAriaLabel. Removida somente a prop incompatível, preservando botão de fechar com rótulo padrão da biblioteca e o container em português. Nova validação pendente; nenhuma flexibilização de CSP ou redução de testes. [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46382835598).
+
+## Ícones locais
+
+Nove SVGs reais das coleções Solar Bold Duotone (CC BY 4.0), Health Icons (CC0) e Game Icons (Lorc, CC BY 3.0), obtidos de revisões fixadas do Iconify e convertidos para atributos SVG JSX; navegação principal e engrenagem sem emoji, sem requisição externa, com nomes acessíveis existentes. Créditos em Perfil e docs/ICON-LICENSES.md. Preservado o commit concorrente f965f67 de correção Sonner. Build/Playwright do novo SHA pendentes. Próxima etapa provider MUI/lockfile.

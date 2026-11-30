@@ -19,6 +19,7 @@ import { Alert } from './ui/alert'
 import { Button } from './ui/button'
 import { Progress } from './ui/progress'
 import { Glyph } from './glyph'
+import { AppIcon } from './ui/app-icon'
 import { CustomWorkouts } from './custom-workouts'
 import { Achievements, Missions } from './missions'
 import { itemsResult, refreshRpg } from '../lib/rpg-api'
@@ -37,8 +38,8 @@ const Arsenal = dynamic(() => import('./arsenal').then(module => module.Arsenal)
 const Oracle = dynamic(() => import('./oracle').then(module => module.Oracle), { loading: loadingModule })
 
 const navigation = [
-  ['inicio', 'Início', '⌂'], ['painel', 'Painel', '▤'], ['treinar', 'Treinar', '⚔'],
-  ['arsenal', 'Arsenal', '♜'], ['progresso', 'Saúde', '♡'], ['coach', 'Oráculo', '✦'], ['extrato', 'Extrato', '▤'], ['perfil', 'Perfil', '♙'],
+  ['inicio', 'Início', 'home'], ['painel', 'Painel', 'dashboard'], ['treinar', 'Treinar', 'training'],
+  ['arsenal', 'Arsenal', 'arsenal'], ['progresso', 'Saúde', 'health'], ['coach', 'Oráculo', 'oracle'], ['extrato', 'Extrato', 'ledger'], ['perfil', 'Perfil', 'profile'],
 ] as const
 type View = (typeof navigation)[number][0]
 
@@ -189,7 +190,7 @@ export function Murim({ owner }: { owner: string }) {
     onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault(); navigate(id)
-    }}><span aria-hidden="true">{icon}</span>{label}</a></Button>)
+    }}><AppIcon name={icon} />{label}</a></Button>)
 
   return <div className="shell">
     <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -208,7 +209,7 @@ export function Murim({ owner }: { owner: string }) {
       <nav aria-label="Menu principal">{menus}</nav>
     </aside>
     <div className="shell-content">
-      <header className="topbar"><strong>Carbon · Fitness RPG &amp; Saúde</strong><div className="row" style={{ flexWrap: 'nowrap' }}><Button size="icon" variant="ghost" aria-label="Personalizar personagem" title="Personalizar personagem" onClick={openAvatarSettings}><span aria-hidden="true" style={{ fontSize: 23, lineHeight: 1 }}>⚙</span></Button>{signOutButton}</div></header>
+      <header className="topbar"><strong>Carbon · Fitness RPG &amp; Saúde</strong><div className="row" style={{ flexWrap: 'nowrap' }}><Button size="icon" variant="ghost" aria-label="Personalizar personagem" title="Personalizar personagem" onClick={openAvatarSettings}><AppIcon name="settings" size={23} /></Button>{signOutButton}</div></header>
       <main id="main-content" ref={main} tabIndex={-1} className="content">
         {error && <Alert severity="error">{error}</Alert>}
         {draft && <section className="surface overview" aria-label="Treino em andamento">
@@ -292,6 +293,10 @@ export function Murim({ owner }: { owner: string }) {
         {view === 'perfil' && profile.data?.profile && <Profile profile={profile.data.profile} onSave={value => {
           client.setQueryData(['hero'], { profile: value }); void client.invalidateQueries({ queryKey: ['dashboard'] }); navigate('inicio')
         }} onSignOut={signOut} />}
+        {view === 'perfil' && <details className="surface overview"><summary>Créditos dos ícones</summary>
+          <p>Solar por 480 Design — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Health Icons — <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; Battle gear e Crystal ball por Lorc — <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. SVGs via Iconify, adaptados para atributos SVG locais e cor do tema.</p>
+          <p><a href="https://icon-sets.iconify.design/solar/">Solar</a> · <a href="https://healthicons.org/">Health Icons</a> · <a href="https://game-icons.net/1x1/lorc/battle-gear.html">Battle gear</a> · <a href="https://game-icons.net/1x1/lorc/crystal-ball.html">Crystal ball</a></p>
+        </details>}
       </main>
     </div>
     <nav className="bottom-menu" aria-label="Menu principal móvel">{menus}</nav>
