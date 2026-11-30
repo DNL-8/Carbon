@@ -1,6 +1,6 @@
 # Carbon Game — Godot
 
-Laboratório isolado do RPG 3D de navegador, inspirado na experiência do Hordes.io, com identidade própria Murim/Caçador. Fase atual: fundação da stack, não desenvolvimento de gameplay.
+Laboratório isolado do RPG 3D pessoal, single-player, de navegador, inspirado na experiência do Hordes.io, com identidade própria Murim/Caçador. Somente um jogador humano; multiplayer fora do escopo. Fase atual: fundação da stack, não desenvolvimento de gameplay.
 
 [Stack oficial e decisões técnicas](STACK.md).
 
@@ -35,8 +35,12 @@ No PowerShell, use New-Item -ItemType Directory -Force game/build/web e python e
 
 Game CI · Godot Web importa e valida a arena, gera export Web, testa Chromium desktop e viewport mobile, guarda relatórios/capturas e pacote Web como artefatos por sete dias. Não publica automaticamente. Os resultados devem ser confirmados na execução do SHA correspondente; configuração não significa aprovação.
 
+## Escopo e salvamento futuro
+
+Jogo local-first; salvamento local e backup exportável planejados, ainda não implementados. Backend fitness opcional para sincronização de progresso autorizada. Nenhum servidor de jogo dedicado, PvP, ranking ou troca entre jogadores. Se hospedado online, exigir controle de acesso antes de publicar. Os GLBs definitivos serão fornecidos depois pelo responsável.
+
 ## Segurança
 
-O projeto continua offline. Os dois GLBs V2 são cópias dos blobs existentes no frontend. Não há V3 integrado, API conectada, progresso real ou multiplayer. Não conectar ao Neon diretamente nem alterar IDs do Arsenal. Não modificar o aplicativo fitness, o banco ou a produção. Sem novas dependências do app.
+O projeto continua offline. Os dois GLBs V2 são cópias dos blobs existentes no frontend. Não há V3 integrado, API conectada, progresso real; multiplayer não será desenvolvido. Não conectar ao Neon diretamente nem alterar IDs do Arsenal. Não modificar o aplicativo fitness, o banco ou a produção. Sem novas dependências do app.
 
 Próximos gates: aprovar CI e export, testar navegador físico e registrar orçamento gráfico antes de evoluir jogabilidade.
