@@ -28,3 +28,16 @@ test('perfis e sockets são explícitos; rig antigo não passa no contrato novo'
     expect(()=>inspectAccurig(new THREE.Group(),[],style,'high')).toThrow()
   }
 })
+
+import { CHEST_FAMILIES, chestFilename, readChestManifest, inspectChest, CHEST_TRIANGLES } from '../lib/avatar-accurig-chest'
+test('manifesto de peitorais exige 24 peças, socket correto e SHA256',()=>{
+  const manifest=Object.fromEntries((['murim','cacador'] as const).flatMap(style=>CHEST_FAMILIES.map(family=>[chestFilename(style,family),{bytes:8000,sha256:'a'.repeat(64),triangles:240,socket:'SOCKET_TESTE_'+style+'_peitoral'}])))
+  expect(Object.keys(readChestManifest(manifest))).toHaveLength(24)
+  const key=chestFilename('murim','couraca')
+  expect(()=>readChestManifest({...manifest,[key]:{...manifest[key],socket:'SOCKET_TESTE_cacador_peitoral'}})).toThrow()
+  expect(()=>readChestManifest({...manifest,[key]:{...manifest[key],sha256:'bad'}})).toThrow()
+  expect(()=>readChestManifest({...manifest,[key]:{...manifest[key],triangles:241}})).toThrow()
+  expect(()=>readChestManifest({})).toThrow()
+  expect(CHEST_TRIANGLES).toBe(240)
+  expect(()=>inspectChest(new THREE.Group(),[])).toThrow()
+})

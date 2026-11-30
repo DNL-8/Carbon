@@ -8,6 +8,9 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { Button } from './ui/button'
 import { NativeSelect } from './ui/native-select'
 import { Alert } from './ui/alert'
+import { AccurigChestPicker } from './avatar-accurig-chest-picker'
+import { readChestGLB, inspectChest, type ChestSelection } from '../lib/avatar-accurig-chest'
+import { QUALITY_BUDGETS } from '../lib/avatar-v3-quality'
 import { ACCURIG_MAX_BYTES, ACCURIG_CLIPS, assertLocalGLB, inspectAccurig, disposeAccurig, type AccurigClip } from '../lib/avatar-accurig-contract'
 import { QUALITY_LABELS, QUALITY_ORDER, type AvatarQuality } from '../lib/avatar-v3-quality'
 import { avatarFraming, AVATAR_FOV } from '../lib/avatar-v3-framing'
@@ -18,6 +21,37 @@ class LabError extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
   render() { return this.state.failed ? <Alert severity="error">WebGL indisponível. Remova o modelo para tentar novamente.</Alert> : this.props.children }
+}
+type ChestStatus = {name:string;triangles:number;error:string}
+function ChestAttachment({loaded,selection,onStatus}:{loaded:Loaded;selection:ChestSelection;onStatus:(value:ChestStatus|null)=>void}) {
+  const invalidate=useThree(s=>s.invalidate)
+  useEffect(()=>{
+    let cancelled=false
+    let owned:GLTF|undefined
+    const attach=async()=>{
+      try{
+        const buffer=await readChestGLB(selection)
+        if(cancelled)return
+        owned=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(buffer,'')
+        if(cancelled){disposeAccurig(owned.scene);owned=undefined;return}
+        const triangles=inspectChest(owned.scene,owned.animations)
+        if(loaded.metrics.triangles+triangles>QUALITY_BUDGETS.high)throw new Error('Orçamento gráfico excedido.')
+        const socket=loaded.metrics.sockets.get(selection.entry.socket)
+        if(!socket)throw new Error('Socket do peitoral ausente.')
+        socket.add(owned.scene)
+        loaded.gltf.scene.updateWorldMatrix(true,true)
+        onStatus({name:selection.family,triangles,error:''})
+        invalidate()
+      }catch(err){
+        if(owned){owned.scene.removeFromParent();disposeAccurig(owned.scene);owned=undefined}
+        if(!cancelled)onStatus({name:'',triangles:0,error:err instanceof Error?err.message:'Falha ao carregar peitoral.'})
+      }
+    }
+    onStatus(null)
+    void attach()
+    return ()=>{cancelled=true;if(owned){owned.scene.removeFromParent();disposeAccurig(owned.scene);owned=undefined}invalidate()}
+  },[loaded,selection,onStatus,invalidate])
+  return null
 }
 function LabScene({ loaded, motion, angle, socket }: { loaded: Loaded; motion: AccurigClip | null; angle: number; socket: string }) {
   const mixer = useRef<THREE.AnimationMixer | null>(null)
@@ -80,8 +114,10 @@ export function AvatarAccurigLab() {
   const [socket,setSocket] = useState('')
   const [reduced,setReduced] = useState(false)
   const [loading,setLoading] = useState(false)
+  const [chest,setChest] = useState<ChestSelection|null>(null)
+  const [chestStatus,setChestStatus] = useState<ChestStatus|null>(null)
   const input = useRef<HTMLInputElement>(null)
-  const reset = () => { setFile(null);setLoaded(null);setMotion(null);setSocket('');setError('');setLoading(false);if(input.current)input.current.value='' }
+  const reset = () => { setChest(null);setChestStatus(null);setFile(null);setLoaded(null);setMotion(null);setSocket('');setError('');setLoading(false);if(input.current)input.current.value='' }
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const sync = () => { setReduced(media.matches); if(media.matches)setMotion(null) }
@@ -115,7 +151,7 @@ export function AvatarAccurigLab() {
     <Alert severity="warning">Experimento local. Os arquivos não são enviados ao servidor. Equipamentos, inventário e produção não são alterados.</Alert>
     <label className="profile-field">Personagem<NativeSelect value={style} onChange={e=>{reset();setStyle(e.target.value as StyleV3)}}><option value="murim">Murim V12</option><option value="cacador">Caçador V7</option></NativeSelect></label>
     <label className="profile-field">Qualidade gráfica<NativeSelect value={quality} onChange={e=>{reset();setQuality(e.target.value as AvatarQuality)}}>{QUALITY_ORDER.map(q=><option key={q} value={q}>{QUALITY_LABELS[q]}</option>)}</NativeSelect></label>
-    <label className="profile-field">Arquivo GLB local<input ref={input} type="file" accept=".glb,model/gltf-binary" onChange={e=>{const next=e.target.files?.[0];setLoaded(null);setMotion(null);setSocket('');setError('');setLoading(Boolean(next));setFile(next??null)}}/></label>
+    <label className="profile-field">Arquivo GLB local<input ref={input} type="file" accept=".glb,model/gltf-binary" onChange={e=>{const next=e.target.files?.[0];setChest(null);setChestStatus(null);setLoaded(null);setMotion(null);setSocket('');setError('');setLoading(Boolean(next));setFile(next??null)}}/></label>
     <Button variant="outline" onClick={reset}>Remover modelo</Button>
     {loading && <p role="status">Carregando GLB…</p>}
     {error && <Alert severity="error">{error}</Alert>}
@@ -131,6 +167,9 @@ export function AvatarAccurigLab() {
         <Button variant="outline" onClick={()=>setAngle(a=>a+Math.PI/4)}>Girar direita</Button>
       </div>
       <label className="profile-field">Inspecionar socket (marcador, não equipamento)<NativeSelect value={socket} onChange={e=>setSocket(e.target.value)}><option value="">Nenhum</option>{[...loaded.metrics.sockets.keys()].map(s=><option key={s} value={s}>{s}</option>)}</NativeSelect></label>
+      {quality==='high'?<AccurigChestPicker key={style} style={style} onSelection={setChest}/>:<p className="avatar-caption">Peitorais V13 disponíveis somente no perfil Alto durante a homologação.</p>}
+      {chest&&chestStatus?.error&&<Alert severity="error">{chestStatus.error}</Alert>}
+      {chest&&!chestStatus&&<p role="status">Verificando peitoral local…</p>}
       <LabError><div className="avatar-v3-stage carbon-avatar-stage">
         <Canvas frameloop="demand" dpr={1} camera={{position:[0,.99,3.8],fov:AVATAR_FOV,near:.01,far:30}} fallback={<p>WebGL indisponível.</p>}>
           <color attach="background" args={['#15171d']}/>
@@ -138,8 +177,10 @@ export function AvatarAccurigLab() {
           <directionalLight position={[3,4,4]} intensity={2.1}/>
           <directionalLight position={[-3,2,3]} intensity={.85}/>
           <LabScene loaded={loaded} motion={motion} angle={angle} socket={socket}/>
+          {quality==='high'&&chest&&<ChestAttachment loaded={loaded} selection={chest} onStatus={setChestStatus}/>}
         </Canvas>
       </div></LabError>
+      {chest&&chestStatus?.name===chest.family&&!chestStatus.error&&<p role="status" data-accurig-chest={chestStatus.name}>Peitoral equipado: {chestStatus.name} · {(loaded.metrics.triangles+chestStatus.triangles).toLocaleString('pt-BR')} triângulos totais</p>}
       <p role="status">{loaded.metrics.triangles.toLocaleString('pt-BR')} triângulos · {loaded.metrics.bones} ossos · {loaded.metrics.sockets.size} sockets</p>
     </>}
   </section>
