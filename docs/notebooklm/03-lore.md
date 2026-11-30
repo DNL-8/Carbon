@@ -2,6 +2,9 @@
 
 Data: 30/11/2026. **Proposta narrativa inicial, não cânone aprovado nem conteúdo implementado.** Origem: planejamento criativo na conversa ChatGPT; os documentos do repositório confirmam apenas as duas trilhas, a identidade visual e as regras RPG existentes. Nomes, cosmologia, campanha e recompensas propostas podem mudar após aprovação do responsável. Não confundir ficção com saúde real.
 
+## Escopo aprovado
+Um único jogador humano, protagonista da campanha. Facções, guildas, comércio, alianças e companheiros são NPCs. Sem PvP, cooperação humana ou economia entre jogadores. A estrutura narrativa continua proposta, não cânone.
+
 ## Premissa
 Dois caminhos. Uma origem. Um destino. Carbon é a energia primordial que sustentava o equilíbrio dos mundos. A Grande Ruptura dividiu-a em Qi e Mana, dando origem a duas civilizações isoladas por séculos. Fendas começam a uni-las e a libertar criaturas. O jogador descobre seu poder e precisa decidir como enfrentar a ameaça que afeta os dois povos.
 
@@ -11,9 +14,9 @@ Dois caminhos. Uma origem. Um destino. Carbon é a energia primordial que susten
 | Murim | Cultivadores, artes marciais, Qi; seitas, templos, florestas espirituais e montanhas |
 | Caçadores | Guerreiros despertos, Mana; guildas, fortalezas, masmorras e portais |
 | Nexus | Cidade neutra de encontro, comércio e missões |
-| O Abismo | Região corrompida, chefes e eventual cooperação |
+| O Abismo | Região corrompida, chefes individuais e possíveis companheiros NPC |
 
-Conflito central: os dois povos interpretam a Ruptura de modos diferentes. A ameaça comum leva à aliança, à exploração do Abismo e à descoberta da origem do Carbon. PvP, troca e multiplayer são possibilidades futuras, não requisitos atuais.
+Conflito central: os dois povos interpretam a Ruptura de modos diferentes. A ameaça comum leva à aliança, à exploração do Abismo e à descoberta da origem do Carbon. PvP, troca entre jogadores e multiplayer estão fora do escopo.
 
 ## Campanha proposta
 1. O Despertar — o poder se manifesta.
@@ -21,8 +24,8 @@ Conflito central: os dois povos interpretam a Ruptura de modos diferentes. A ame
 3. A Primeira Fenda — portais aparecem.
 4. A Guerra das Seitas — conflitos de facções.
 5. A Invasão — criaturas cruzam as fendas.
-6. A Aliança — Murim e Caçadores cooperam.
-7. O Abismo — chefes e raids.
+6. A Aliança — Murim e Caçadores cooperam por meio de NPCs e da campanha.
+7. O Abismo — chefes e desafios solo.
 8. A Origem — verdade sobre Carbon.
 
 ## Progressão: separar cânone e sistema
@@ -35,7 +38,7 @@ Identidade autoral: contraste entre cultivo marcial e caçadores de portais, sem
 - [README: trilhas e funcionalidades](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/README.md)
 - [Arsenal legado e diretriz V3](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/docs/plano-arsenal.md)
 - [Roteiro visual](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/docs/roteiro-visual-murim.md)
-- [Fundação do jogo](https://github.com/DNL-8/Carbon/blob/2588b3b1948126ecd99f6aa962ff6be65d368f13/game/STACK.md)
+- [Fundação do jogo](https://github.com/DNL-8/Carbon/blob/e08c96fa51c27554e0ca7cf8aae2c2abd540a705/game/STACK.md)
 
 ## Perguntas para o notebook
 - Organize uma bíblia de lore, separando proposta, decisão e dúvida.

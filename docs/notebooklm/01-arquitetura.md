@@ -3,7 +3,7 @@
 Data de referência: 30/11/2026. Este documento é um recorte documental, não um relatório de produção em tempo real. Diferencie código versionado, testes comprovados, proposta e pendência. Não deduza que uma branch experimental esteja publicada. Não inclua credenciais, registros de saúde ou dados de contas reais.
 
 ## Objetivo e escopo
-Carbon (Murim — Fitness RPG & Saúde) integra registro de treinos, indicadores informativos de saúde e progressão RPG de duas trilhas: Caçador (XP) e cultivo Murim (Qi). Público inicial: dez usuários. Prioridades: simplicidade, baixo custo, segurança e manutenção. O Carbon Game é um laboratório separado, não uma reescrita do aplicativo fitness.
+Carbon (Murim — Fitness RPG & Saúde) integra registro de treinos, indicadores informativos de saúde e progressão RPG de duas trilhas: Caçador (XP) e cultivo Murim (Qi). Público inicial do aplicativo fitness: dez usuários. O jogo pessoal é para um único jogador, sem multiplayer. Prioridades: simplicidade, baixo custo, segurança e manutenção. O Carbon Game é um laboratório separado, não uma reescrita do aplicativo fitness. Godot deve funcionar local-first; FastAPI/Neon são opcionais para sincronização e XP/Qi autorizados. Acesso online privado depende de controle de acesso, não apenas do endereço do site.
 
 ## Stack do aplicativo (main 6868fa8)
 | Camada | Tecnologia e responsabilidade |
@@ -31,6 +31,8 @@ Banco: DATABASE_URL para runtime e MURIM_MIGRATION_DATABASE_URL (conexão direta
 - [Autenticação](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/docs/python-auth-cutover.md)
 - [Segurança](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/SECURITY.md) e [privacidade](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/PRIVACY.md)
 - [Publicação e rollback](https://github.com/DNL-8/Carbon/blob/6868fa888994d982fafc269107866792883bc3db/docs/publicacao-segura.md)
+
+- [Decisão single-player](https://github.com/DNL-8/Carbon/blob/e08c96fa51c27554e0ca7cf8aae2c2abd540a705/game/STACK.md)
 
 ## Perguntas para o notebook
 - Desenhe as fronteiras de confiança e identifique responsabilidades de cada camada.
