@@ -59,7 +59,7 @@ flowchart TD
 | Regras e automação | `src/` · regras RPG compartilhadas; `scripts/` · testes, backup e publicação |
 | Infraestrutura | Vercel (web/API), Neon, GitHub Actions; Bun, uv e Gradle |
 
-**Stack-alvo aprovada:** Next.js/React, shadcn/ui, Tailwind CSS 4, Radix, Motion, Recharts e Sonner, mantendo FastAPI e Android. Modelagem 3D centrada em Blender e sem Meshy; Rust/WASM ou PyO3 apenas se houver necessidade medida. A tabela descreve a branch `feature/shadcn-migration`; a produção/main ainda não recebeu esta migração. A remoção das seis dependências legadas e o typecheck foram validados no runner Bun; CI 8/8 aprovada no SHA 0964d8a; investigação das violações CSP observadas e homologação física ainda pendentes. Consulte [AGENTS.md](AGENTS.md) e o [roadmap](docs/ROADMAP-MIGRACAO.md) para distinguir destino de implementação.
+**Stack-alvo aprovada:** Next.js/React, shadcn/ui, Tailwind CSS 4, Radix, Motion, Recharts e Sonner, mantendo FastAPI e Android. Modelagem 3D centrada em Blender e sem Meshy; Rust/WASM ou PyO3 apenas se houver necessidade medida. A tabela descreve a branch `feature/shadcn-migration`; a produção/main ainda não recebeu esta migração. A remoção das seis dependências legadas e o typecheck foram validados no runner Bun; CI 8/8 aprovada no SHA a0eb665, inclusive o gate CSP desktop/mobile sem violações nos cenários testados; homologação física e produção pendentes. Consulte [AGENTS.md](AGENTS.md) e o [roadmap](docs/ROADMAP-MIGRACAO.md) para distinguir destino de implementação.
 
 O FastAPI concentra autenticação, autorização, regras de negócio e persistência. O diagrama representa a arquitetura, não uma certificação de homologação funcional.
 

@@ -82,3 +82,5 @@ CI completa concentrada no SHA final; manter workflows intermediários ativos e 
 ## Gate CSP da migração UI
 
 O diagnóstico de 0964d8a detectou diretivas script-src e style-src-elem em desktop/mobile durante a suíte com axe. A nova verificação isolada sem axe percorre login, ficha, início e diálogo de personalização até salvar; registra somente categorias de violação, estágio, caminho de chunk estático e linha/coluna (sem conteúdo, parâmetros, nonces ou identificadores), publica JSON em murim-web-homologacao e reprova se houver violação CSP efetiva. Não desativar o teste nem flexibilizar CSP para obter verde. Se a suíte com axe continuar sinalizando violações após o teste dedicado passar, identificar a origem e documentar o resultado antes da publicação.
+
+Resultado do gate CSP: SHA `a0eb665`, [Frontend CI](https://github.com/DNL-8/Carbon/actions/runs/46391081092), 44 aprovados e 8 pulados. Relatórios desktop/mobile isolados e com axe sem violações. Os demais sete workflows também passaram. Manter patch Sonner, Zod jitless e nonce Radix; validar novamente ao atualizar dependências. Registro documental não substitui checks do SHA posterior.
