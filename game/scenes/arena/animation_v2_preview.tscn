@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/arena/animation_v2_preview.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/game-animation-v2/murim-game-animation-v2.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/game-animation-v2/cacador-game-animation-v2.glb" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector2(8, 8)
+
+[node name="AnimationV2Preview" type="Node3D"]
+script = ExtResource("3")
+
+[node name="Murim" parent="." instance=ExtResource("1")]
+position = Vector3(-1.1, 0, 0)
+
+[node name="Cacador" parent="." instance=ExtResource("2")]
+position = Vector3(1.1, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, -25, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-20, 150, 0)
+light_energy = 0.6
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 1.5, 6)
+rotation_degrees = Vector3(-5, 0, 0)
+projection = 1
+size = 3.5
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Caption" type="Label" parent="HUD"]
+anchor_right = 1.0
+offset_left = 8.0
+offset_right = -8.0
+offset_top = 12.0
+offset_bottom = 65.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "CARBON ANIMATION V2"

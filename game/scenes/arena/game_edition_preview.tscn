@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/game-edition-v1/murim-game-v1.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/game-edition-v1/cacador-game-v1.glb" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector2(8, 8)
+
+[node name="GameEditionPreview" type="Node3D"]
+
+[node name="Murim" parent="." instance=ExtResource("1")]
+position = Vector3(-1.1, 0, 0)
+
+[node name="Cacador" parent="." instance=ExtResource("2")]
+position = Vector3(1.1, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, -25, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-20, 150, 0)
+light_energy = 0.6
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 1.5, 6)
+rotation_degrees = Vector3(-5, 0, 0)
+projection = 1
+size = 3.5
+current = true
