@@ -1,5 +1,7 @@
 # Carbon — Murim | Instruções para agentes
 
+> **Decisão de migração de 04/12/2026 (somente nesta branch):** o destino aprovado passa a ser React + Vite + TypeScript, Rust + Axum + SQLx, Cloudflare Pages + Render + Neon. Consulte [docs/MIGRACAO-RUST-VITE.md](docs/MIGRACAO-RUST-VITE.md). As seções históricas abaixo descrevem a stack legada e continuam válidas para sua manutenção durante a transição; a proibição anterior de substituir Next.js/FastAPI não se aplica à migração autorizada. Preserve os sistemas legados e as regras de segurança até homologação; não faça deploy, merge na main ou alterações no banco de produção sem aprovação explícita.
+
 Aplicativo privado de saúde, atividades físicas e progressão RPG inspirado em Murim, destinado inicialmente a dez usuários. Priorize simplicidade, segurança, desempenho, baixo custo e manutenção. Este arquivo orienta o Codex e outros agentes a trabalhar no repositório, inclusive no Windows com PowerShell.
 
 ## 1. Regras de trabalho
