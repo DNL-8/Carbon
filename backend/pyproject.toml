@@ -12,7 +12,7 @@ dependencies = [
   "cryptography>=50,<51",
   "alembic>=1.16,<2",
   "tzdata>=2025.2",
-  "authlib>=1.6,<2",
+  "authlib>=1.9.11,<2",
   "joserfc>=1.8,<2",
 ]
 
